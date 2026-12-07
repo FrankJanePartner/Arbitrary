@@ -4,6 +4,7 @@ import asyncio
 import getpass
 import json
 import signal
+from datetime import date
 from pathlib import Path
 from decimal import Decimal
 import typer
@@ -246,9 +247,22 @@ def serve(config: Path = DEFAULT, port: int = 8000, dashboard_only: bool = False
 
 
 @app.command()
-def report(out: Path = Path("data/report.json"), format: str = "json", config: Path = DEFAULT):
-    c, s = context(config)
-    typer.echo(str(export_report(s, out, format)))
+def report(
+    out: Path = Path("data/report.json"),
+    format: str = "json",
+    since: str | None = typer.Option(None, help="Include activity on/after this UTC date (YYYY-MM-DD)."),
+    until: str | None = typer.Option(None, help="Include activity on/before this UTC date (YYYY-MM-DD)."),
+    config: Path = DEFAULT,
+):
+    try:
+        since_date = date.fromisoformat(since) if since else None
+        until_date = date.fromisoformat(until) if until else None
+    except ValueError:
+        raise typer.BadParameter("Dates must use YYYY-MM-DD format") from None
+    if since_date and until_date and since_date > until_date:
+        raise typer.BadParameter("--since must not be later than --until")
+    _, s = context(config)
+    typer.echo(str(export_report(s, out, format, since_date, until_date)))
     s.close()
 
 

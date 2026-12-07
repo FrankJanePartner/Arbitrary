@@ -18,11 +18,12 @@ class _PrivateRotatingFileHandler(RotatingFileHandler):
 
 
 class ActivityReporter:
-    def __init__(self, path: Path, console=False):
+    def __init__(self, path: Path, console=False, store=None):
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         self.path = path
         self.console = console
+        self.store = store
         self._lock = threading.RLock()
         self._counts = Counter()
         self._rejections = Counter()
@@ -81,6 +82,8 @@ class ActivityReporter:
                 print(self._human(record), file=sys.stdout, flush=True)
             self._handler.stream.write(json.dumps(record, default=str, sort_keys=True) + "\n")
             self._handler.flush()
+            if self.store is not None:
+                self.store.activity(record)
 
     def session_summary(self, financial=None):
         self.emit(

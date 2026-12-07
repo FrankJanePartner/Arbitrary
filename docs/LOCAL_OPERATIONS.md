@@ -37,6 +37,7 @@ uv run flasharb resume
 uv run flasharb observe --once
 uv run flasharb report --out data/report.json
 uv run flasharb report --format csv --out data/report.csv
+uv run flasharb report --since 2026-12-01 --until 2026-12-07 --out data/weekly-report.json
 uv run flasharb backup data/backup.db
 ```
 
@@ -54,7 +55,7 @@ The live worker starts only through the explicit `flasharb run --live --keystore
 
 Live scans use the conservative defaults in `config/app.yaml`: a four-minute interval, up to six routes and two loan-size samples per route, further limited by a per-scan RPC budget. Routes rotate across scans, and consecutive swaps on one DEX are batched into one sizing quote where the router supports it. These settings reduce RPC exhaustion but make coverage slower; they do not provide a low-latency MEV searcher or guarantee profitable trades. You can adjust `live_poll_seconds`, `live_max_route_quotes`, and `live_size_samples` after checking the provider allowance. The dashboard's minimum net profit and safety buffer are configurable. `min_profit_usd` is evaluated after estimated flash-loan premium, merchant share, gas, slippage allowance and safety buffer. Router quotes already include DEX trading fees and price impact.
 
-Live terminal output and persistent JSONL logs are written to `data/logs/worker.jsonl`, with five rotated backups. `flasharb report` includes event counts and rejection reasons in JSON alongside receipt-based execution accounting. These records reflect actual worker events and do not generate synthetic scan progress.
+Worker events are written to `data/logs/worker.jsonl` with five rotated backups and printed to the terminal. SQLite stores compact daily event and rejection-reason counters for 180 days, so date-filtered `flasharb report` summaries outlive detailed log rotation. Report dates are UTC. These records reflect actual worker events and do not generate synthetic scan progress; finalized profit is based on reconciled receipts, while observation counts and estimated opportunities are not earnings.
 
 ## Local data and recovery
 

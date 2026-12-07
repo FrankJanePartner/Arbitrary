@@ -585,6 +585,7 @@ class Worker:
             self.reporter = ActivityReporter(
                 Path(self.config.data_dir) / "logs" / "worker.jsonl",
                 console=self.mode == "live",
+                store=self.store,
             )
             self.store.set_state("mode", self.mode)
             self.store.set_state("worker", "running")

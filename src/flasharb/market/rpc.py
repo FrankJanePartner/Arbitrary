@@ -230,7 +230,11 @@ class RpcClient:
         return decode(outputs, bytes.fromhex(result[2:]))
 
     async def check_chain(self, force=False):
-        if not force and time.monotonic() - self._last_chain_check < self.chain_check_seconds:
+        if (
+            not force
+            and self._last_chain_check
+            and time.monotonic() - self._last_chain_check < self.chain_check_seconds
+        ):
             return
         if int(await self.call("eth_chainId", []), 16) != self.chain_id:
             raise RpcError("wrong chain_id")

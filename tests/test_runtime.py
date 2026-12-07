@@ -89,6 +89,48 @@ def test_activity_reporter_persists_structured_events_and_summary(tmp_path):
     assert path.stat().st_mode & 0o777 == 0o600
 
 
+def test_daily_activity_report_survives_detail_log_rotation_and_filters_dates(tmp_path, monkeypatch):
+    import json
+    from flasharb.observability import ActivityReporter
+    from flasharb.storage.ledger import export_report
+
+    store = Store(tmp_path / "db")
+    timestamps = iter(
+        [
+            "2026-12-06T23:59:59+00:00",
+            "2026-12-07T00:00:01+00:00",
+            "2026-12-07T00:00:02+00:00",
+        ]
+    )
+    monkeypatch.setattr(ActivityReporter, "_now", staticmethod(lambda: next(timestamps)))
+    log = tmp_path / "logs" / "worker.jsonl"
+    reporter = ActivityReporter(log, store=store)
+    reporter.emit("scan_complete", network="Ethereum", chain_id=1, block=100)
+    reporter.emit(
+        "opportunity_rejected",
+        network="Ethereum",
+        chain_id=1,
+        reasons=["insufficient_profit", "safety_buffer"],
+    )
+    reporter.emit("scan_complete", network="Avalanche", chain_id=43114, block=200)
+    reporter.close()
+    log.unlink()
+
+    report = tmp_path / "report.json"
+    export_report(store, report, since="2026-12-07", until="2026-12-07")
+    result = json.loads(report.read_text())
+    assert result["activity"]["event_counts"] == {"opportunity_rejected": 1, "scan_complete": 1}
+    assert result["activity"]["event_counts_by_chain"] == {
+        "1": {"opportunity_rejected": 1},
+        "43114": {"scan_complete": 1},
+    }
+    assert result["activity"]["rejection_reasons"] == {
+        "insufficient_profit": 1,
+        "safety_buffer": 1,
+    }
+    store.close()
+
+
 def test_backup_restores_pending_reservation_and_pause(tmp_path):
     from decimal import Decimal
 
