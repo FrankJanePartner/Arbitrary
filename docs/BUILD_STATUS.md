@@ -1,6 +1,6 @@
 # Build status — 7 December 2026
 
-**Production release: BLOCKED.** Commercial wallet splitting and the listed reliability fixes are implemented. No mainnet funds have been spent. This status does not claim every original acceptance gate is complete.
+**Production release: BLOCKED.** Commercial wallet splitting and the listed reliability fixes are implemented. No mainnet arbitrage trade or profit has been demonstrated; earlier contract deployments and configuration transactions did spend mainnet gas. This status does not claim every original acceptance gate is complete.
 
 ## Implemented and locally tested
 
