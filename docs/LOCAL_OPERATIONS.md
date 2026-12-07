@@ -37,6 +37,7 @@ uv run flasharb resume
 uv run flasharb observe --once
 uv run flasharb report --out data/report.json
 uv run flasharb report --format csv --out data/report.csv
+uv run flasharb report --since 2026-12-01 --until 2026-12-07 --out data/weekly-report.json
 uv run flasharb backup data/backup.db
 ```
 
@@ -51,6 +52,10 @@ To prepare one unsigned contract deployment plan per configured network, use `uv
 `apply-plan` can spend gas after a local encrypted-keystore unlock and explicit confirmation. Its fee figures are estimates, particularly on OP-stack chains; this command is not certified for deployment yet. Do not use it for funded deployment until the remaining checklist gates are resolved. No keys or funding are needed to inspect the code, run unit tests or open the disconnected dashboard.
 
 The live worker starts only through the explicit `flasharb run --live --keystore PATH` command, an interactive start confirmation, and a local signer matching the configured operator. It verifies the current chain registry before scanning and checks the deployed executor, roles, token settings, router allowlists and pause state before considering a live transaction. The initial live-trial gas ceilings are enforced in code: at most $0.10 per transaction, $1 per network per day and $1 globally per day. Failed or reverted transactions still consume gas. This is not an independent security audit or a profitability guarantee. Keep the computer and RPC connection running; stop live submissions with `flasharb pause` or Ctrl+C. To watch it in the dashboard, use `flasharb serve --dashboard-only` in a second terminal so it does not start a competing worker.
+
+Live scans use the conservative defaults in `config/app.yaml`: a four-minute interval, up to six routes and two loan-size samples per route, further limited by a per-scan RPC budget. Routes rotate across scans, and consecutive swaps on one DEX are batched into one sizing quote where the router supports it. These settings reduce RPC exhaustion but make coverage slower; they do not provide a low-latency MEV searcher or guarantee profitable trades. You can adjust `live_poll_seconds`, `live_max_route_quotes`, and `live_size_samples` after checking the provider allowance. The dashboard's minimum net profit and safety buffer are configurable. `min_profit_usd` is evaluated after estimated flash-loan premium, merchant share, gas, slippage allowance and safety buffer. Router quotes already include DEX trading fees and price impact.
+
+Worker events are written to `data/logs/worker.jsonl` with five rotated backups and printed to the terminal. SQLite stores compact daily event and rejection-reason counters for 180 days, so date-filtered `flasharb report` summaries outlive detailed log rotation. Report dates are UTC. These records reflect actual worker events and do not generate synthetic scan progress; finalized profit is based on reconciled receipts, while observation counts and estimated opportunities are not earnings.
 
 ## Local data and recovery
 

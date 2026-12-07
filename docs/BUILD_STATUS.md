@@ -1,6 +1,6 @@
-# Build status — 20 October 2026
+# Build status — 7 December 2026
 
-**Production release: BLOCKED.** Commercial wallet splitting and the listed reliability fixes are implemented. No mainnet funds have been spent. This status does not claim every original acceptance gate is complete.
+**Production release: BLOCKED.** Commercial wallet splitting and the listed reliability fixes are implemented. No mainnet arbitrage trade or profit has been demonstrated; earlier contract deployments and configuration transactions did spend mainnet gas. This status does not claim every original acceptance gate is complete.
 
 ## Implemented and locally tested
 
@@ -17,9 +17,10 @@
 
 ## Verification evidence
 
-- **71 Python tests pass**, including signed local EVM execution, merchant/customer payouts, canonical receipt accounting, authenticated export, local-fork harness guards, and the V2 quote path.
+- **82 Python tests pass** on the current development branch, including signed local EVM execution, merchant/customer payouts, authenticated export, RPC rate-limit retry and chain-ID caching, and durable UTC daily activity summaries.
 - **15 Solidity unit tests pass**, including 256 randomized treasury-preservation runs, merchant split/minimum, failed merchant payout and router reentry.
-- Python lint and format checks pass. Python distribution builds successfully and installs in a clean environment; the CLI help runs from that installation.
+- `ruff check src tests` and `git diff --check` pass. CLI help confirms `flasharb report` accepts UTC `--since` and `--until` filters.
+- No live transactions, RPC-provider checks, network fork tests, or deployment were run as part of the 7 December monitoring/reporting update.
 - Slither 0.11.3 completed with 13 findings (0 High); triage is in [SECURITY.md](SECURITY.md).
 - Fresh-context AI code review completed; identified implementation defects were fixed with regression tests. This is not an independent security audit.
 - **Two merchant-aware Solidity protocol fork tests pass on each of all six networks (12 cases)**. These are controlled synthetic-market tests, not naturally occurring profit.

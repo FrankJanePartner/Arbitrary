@@ -2,6 +2,7 @@ import json
 import os
 import sqlite3
 import threading
+from datetime import datetime, timedelta, timezone
 from contextlib import contextmanager
 from decimal import Decimal
 from pathlib import Path
@@ -24,6 +25,7 @@ CREATE TABLE IF NOT EXISTS budgets(id TEXT PRIMARY KEY,chain_id INTEGER,reserved
 CREATE TABLE IF NOT EXISTS executions(id TEXT PRIMARY KEY,chain_id INTEGER,operator TEXT,nonce INTEGER,tx_hash TEXT,raw_tx TEXT,status TEXT,payload TEXT,metadata TEXT,receipt TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS tx_hashes(hash TEXT PRIMARY KEY,intent_id TEXT,raw_tx TEXT,kind TEXT DEFAULT 'trade');
 CREATE TABLE IF NOT EXISTS observations(id INTEGER PRIMARY KEY,chain_id INTEGER,block INTEGER,payload TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS activity_daily(day_utc TEXT,chain_id INTEGER,event TEXT,reason TEXT DEFAULT '',count INTEGER NOT NULL,first_at TEXT NOT NULL,last_at TEXT NOT NULL,PRIMARY KEY(day_utc,chain_id,event,reason));
 CREATE TABLE IF NOT EXISTS state(key TEXT PRIMARY KEY,value TEXT);
 """)
 
@@ -137,6 +139,27 @@ CREATE TABLE IF NOT EXISTS state(key TEXT PRIMARY KEY,value TEXT);
                 "INSERT INTO observations(chain_id,block,payload) VALUES(?,?,?)",
                 (chain, block, json.dumps(payload, default=str)),
             )
+
+    def activity(self, record):
+        """Keep durable daily counters after detailed worker logs rotate."""
+        timestamp = str(record["timestamp"])
+        day = timestamp[:10]
+        chain_id = int(record.get("chain_id") or 0)
+        event = str(record["event"])
+        reasons = [""]
+        if event == "opportunity_rejected":
+            reasons.extend(str(x) for x in record.get("reasons", []) if str(x))
+        with self.atomic():
+            for reason in reasons:
+                self.db.execute(
+                    """INSERT INTO activity_daily(day_utc,chain_id,event,reason,count,first_at,last_at)
+                       VALUES(?,?,?,?,1,?,?)
+                       ON CONFLICT(day_utc,chain_id,event,reason) DO UPDATE SET
+                       count=count+1,first_at=min(first_at,excluded.first_at),last_at=max(last_at,excluded.last_at)""",
+                    (day, chain_id, event, reason, timestamp, timestamp),
+                )
+            cutoff = (datetime.now(timezone.utc).date() - timedelta(days=180)).isoformat()
+            self.db.execute("DELETE FROM activity_daily WHERE day_utc < ?", (cutoff,))
 
     def backup(self, path):
         target = sqlite3.connect(path)
