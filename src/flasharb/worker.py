@@ -114,8 +114,15 @@ class Worker:
         self._heads = {}
         self._deployment_verified_at = {}
         self._skip_until = {}
-        self._route_cursor = {}
         self.reporter = None
+
+    def get_route_cursor(self, chain_id):
+        """Resume the route window after a worker restart."""
+        key = "route_cursor:" + str(chain_id)
+        return int(self.store.get_state(key, 0))
+
+    def _save_route_cursor(self, chain_id, cursor):
+        self.store.set_state("route_cursor:" + str(chain_id), int(cursor))
 
     async def load_pools(self, chain, rpc, block):
         now = time.monotonic()
@@ -280,19 +287,19 @@ class Worker:
         routes = [r for r in routes if r.hops[0].token_in.lower() in loans]
         routes_found = len(routes)
         quote_budget = planned_quotes = None
+        cursor = self.get_route_cursor(chain.chain_id)
         if mode == "live":
-            routes, self._route_cursor[chain.chain_id], quote_budget, planned_quotes = select_live_routes(
+            routes, cursor, quote_budget, planned_quotes = select_live_routes(
                 routes,
                 route_limit,
                 sample_count,
                 self.config.rpc_daily_calls,
                 max(self.config.poll_seconds, self.config.live_poll_seconds),
-                self._route_cursor.get(chain.chain_id, 0),
+                cursor,
             )
         elif routes:
-            routes, self._route_cursor[chain.chain_id] = rotate_routes(
-                routes, route_limit, self._route_cursor.get(chain.chain_id, 0)
-            )
+            routes, cursor = rotate_routes(routes, route_limit, cursor)
+        self._save_route_cursor(chain.chain_id, cursor)
         token_symbols = {t.address.lower(): t.symbol for t in chain.tokens}
         venue_names = {v.router.lower(): v.name for v in chain.venues}
         self._emit(
@@ -566,6 +573,10 @@ class Worker:
                 "block": block,
                 "pools": len(pools),
                 "routes": len(routes),
+                "routes_found": routes_found,
+                "routes_selected": len(routes),
+                "routes_considered": len(routes),
+                "quotes": qs.quotes,
                 "time": int(time.time()),
                 "rpc_calls": rpc.calls,
                 "rpc": usage,
@@ -584,7 +595,7 @@ class Worker:
         with WorkerLock(self.store.path.resolve().with_suffix(".worker.lock")):
             self.reporter = ActivityReporter(
                 Path(self.config.data_dir) / "logs" / "worker.jsonl",
-                console=self.mode == "live",
+                console=True,
                 store=self.store,
             )
             self.store.set_state("mode", self.mode)
