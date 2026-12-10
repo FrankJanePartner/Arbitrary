@@ -72,6 +72,19 @@ def test_route_window_rotates_without_starving_later_routes():
     assert chosen + later == mixed and final_cursor == 0
 
 
+def test_route_cursor_persists_across_worker_restarts(tmp_path):
+    from flasharb.worker import Worker
+
+    app = load_config(Path("config/app.yaml"))
+    store = Store(tmp_path / "db")
+    first_worker = Worker(app, store)
+    first_worker._save_route_cursor(137, 48)
+
+    restarted_worker = Worker(app, store)
+    assert restarted_worker.get_route_cursor(137) == 48
+    assert restarted_worker.get_route_cursor(1) == 0
+
+
 def test_live_trial_enforces_operator_approved_gas_caps():
     from decimal import Decimal
     from flasharb.worker import validate_live_policy
