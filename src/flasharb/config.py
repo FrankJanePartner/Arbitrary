@@ -90,12 +90,14 @@ def validate_route(route: Route, tokens, routers):
             raise ValueError("route outside allowlist")
 
 
-async def verify_chain(config: ChainConfig, rpc) -> VerificationReport:
+async def verify_chain(config: ChainConfig, rpc, block=None) -> VerificationReport:
     r = VerificationReport(chain_id=config.chain_id)
-    if int(await rpc.call("eth_chainId", []), 16) != config.chain_id:
+    if hasattr(rpc, "check_chain"):
+        await rpc.check_chain()
+    elif int(await rpc.call("eth_chainId", []), 16) != config.chain_id:
         r.blockers.append("chain_id")
         return r
-    r.block_number = int(await rpc.call("eth_blockNumber", []), 16)
+    r.block_number = block if block is not None else int(await rpc.call("eth_blockNumber", []), 16)
     addresses = {"provider": config.provider, "pool": config.pool, "oracle": config.oracle}
     for t in config.tokens:
         addresses["token:" + t.symbol] = t.address

@@ -1,0 +1,3956 @@
+{
+  "chain_id": 137,
+  "broadcast": false,
+  "status": "SCAN_COMPLETED",
+  "last_scan": {
+    "time": 1796899723,
+    "block": 98796116,
+    "pools": 15,
+    "routes_considered": 48,
+    "quotes": 96,
+    "rpc_attempts": 201,
+    "rpc_used": 539,
+    "rpc_limit": 10000,
+    "rpc_remaining": 9461,
+    "provider_rate_limits": 0,
+    "rpc_methods": {
+      "eth_chainId": 1,
+      "eth_getBlockByNumber": 1,
+      "eth_getCode": 15,
+      "eth_call": 186
+    },
+    "rpc_failures": 0
+  },
+  "last_quote": {
+    "time": 1796899723,
+    "block": 98796116,
+    "route": "USDC -> WPOL -> WETH -> USDC",
+    "dexes": [
+      "Uniswap V3",
+      "Uniswap V3",
+      "Uniswap V3"
+    ],
+    "pools": [
+      "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+      "0x9F2b55f290fb1dd0c80d685284dbeF91ebEEA480",
+      "0x80CdADE01Ff626B7CcE4772E3C2d56db14f384fA"
+    ],
+    "amount_in": "100000000",
+    "amount_out": "14110616",
+    "gross_surplus_token": "-85889384",
+    "gross_usd": null,
+    "flash_loan_fee_usd": null,
+    "after_flash_loan_usd": null,
+    "pool_fees_in_quote": true,
+    "loan_premium_bps": 5
+  },
+  "last_rejection": {
+    "time": 1796899723,
+    "route": "USDC -> WPOL -> WETH -> USDC",
+    "reasons": [
+      "gross_does_not_cover_flash_loan_fee"
+    ]
+  },
+  "warning": "Scan completion does not imply a passing executor simulation or profit",
+  "route_outcomes": [
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 500,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> USDC",
+      "route_id": "f3086ac8e131d8e0b9727802a017d8f9051d8b5e4dbfc712b8e9b2210fcaa9a1",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "56804668",
+      "gross_surplus": "-43195332",
+      "quote_costs": {
+        "gross_usd": "-43.19144830769988",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.22697104452643127952",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-43.56841485672631127952",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899698
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x2DB87C4831B2fec2E35591221455834193b50D1B",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 3000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> USDC",
+      "route_id": "dff98f184049c1df6580f273a6ac5ca202fe83276c66a3d0be04ee7ef585d359",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "53381909",
+      "gross_surplus": "-46618091",
+      "quote_costs": {
+        "gross_usd": "-46.61389956743819",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.21329492929251699276",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-46.97719000123070699276",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899699
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xc9F9F6E0D776eed0d53f96Ba29247832e2C4D91d",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 10000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> USDC",
+      "route_id": "4400b2c3ae95d9cc819c92a754f8bfec865c07f30a0a5d90b6341cb1c0c00930",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "25542175",
+      "gross_surplus": "-74457825",
+      "quote_costs": {
+        "gross_usd": "-74.45113049695425",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.102057354498170817",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-74.703183355952420817",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899699
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x33C4F0043E2e988b3c2e9C77e2C670eFe709Bfe3",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x80CdADE01Ff626B7CcE4772E3C2d56db14f384fA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 100,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "63c80aa8d5873d3a409441569289d3f7c776a24eab5c021076378353d17a2d7d",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "13969713",
+      "gross_surplus": "-86030287",
+      "quote_costs": {
+        "gross_usd": "-86.02255201689583",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.08364323216248363479336",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-86.25619075355831363479336",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899700
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x33C4F0043E2e988b3c2e9C77e2C670eFe709Bfe3",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xA4D8c89f0c20efbe54cBa9e7e7a7E509056228D9",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 500,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "e4ffed7c987243b209a7dafc7ea30d8c6379cc5438ef367593599cef2601b15e",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "36157431",
+      "gross_surplus": "-63842569",
+      "quote_costs": {
+        "gross_usd": "-63.83682891462121",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.21649151958468887755032",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-64.20331593870589887755032",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899700
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x33C4F0043E2e988b3c2e9C77e2C670eFe709Bfe3",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x19C5505638383337D2972Ce68B493aD78E315147",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 3000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "f73a043080bb9304bee36236e187d036f140829ddfe01403fa0aee649bdc8cfe",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "33552642",
+      "gross_surplus": "-66447358",
+      "quote_costs": {
+        "gross_usd": "-66.44138371804222",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.20089542458536544230224",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-66.79227464712758544230224",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899701
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x33C4F0043E2e988b3c2e9C77e2C670eFe709Bfe3",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x12bD7Ae45ACF2504BED144Eabc6FF5bBEbd91563",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 10000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "6c141611acb2f82846b942ab8f71966736cac1f44e5dd35c7a78f0b0250d9701",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "988287",
+      "gross_surplus": "-99011713",
+      "quote_costs": {
+        "gross_usd": "-99.00281085688417",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.00591733838656273496664",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-99.15872369977073273496664",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899701
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x33C4F0043E2e988b3c2e9C77e2C670eFe709Bfe3",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 0,
+            "router": "0xedf6066a2b290C185783862C7F4776A2C8077AD1",
+            "pool": "0x67473ebdBFD1e6Fc4367462d55eD1eE56e1963FA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 0,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "5f34bb501fbd59b8717111957d9d81fd71d83095de0349d7a8840a76dc2f6e0c",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "18233645",
+      "gross_surplus": "-81766355",
+      "quote_costs": {
+        "gross_usd": "-81.75900338702195",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.1091733954665574672244",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-82.0181722869885074672244",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899702
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x86f1d8390222A3691C28938eC7404A1661E618e0",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x80CdADE01Ff626B7CcE4772E3C2d56db14f384fA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 100,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "29a3c53e1fd01302e3b0903cf1a6a10d1c8019ab6ec4a2312fff21c4308f2136",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "16170910",
+      "gross_surplus": "-83829090",
+      "quote_costs": {
+        "gross_usd": "-83.8215529265181",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.0968228323236582050552",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-84.0683712633417582050552",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899702
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x86f1d8390222A3691C28938eC7404A1661E618e0",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xA4D8c89f0c20efbe54cBa9e7e7a7E509056228D9",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 500,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "1f5d07e95e8c4a188e6d1f39cf0ab00f9a665c873015465f3d8e00a963ff332a",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "56766909",
+      "gross_surplus": "-43233091",
+      "quote_costs": {
+        "gross_usd": "-43.22920391278819",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.33989014295666501597448",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-43.71908956024485501597448",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899703
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x86f1d8390222A3691C28938eC7404A1661E618e0",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x19C5505638383337D2972Ce68B493aD78E315147",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 3000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "2149378994a2eb7624e8ce44ba2360285f37646b8e6e3c4db087802b862a3845",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "52056534",
+      "gross_surplus": "-47943466",
+      "quote_costs": {
+        "gross_usd": "-47.93915540297194",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.31168691575383279950448",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-48.40083782322577279950448",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899703
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x86f1d8390222A3691C28938eC7404A1661E618e0",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x12bD7Ae45ACF2504BED144Eabc6FF5bBEbd91563",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 10000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "6796101a6d632bbb0cd8cf552b6296d0d2301efbf219616059ae2f1e351d197b",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "990436",
+      "gross_surplus": "-99009564",
+      "quote_costs": {
+        "gross_usd": "-99.00066205010076",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.00593020545877224831392",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-99.15658776005953224831392",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899704
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x86f1d8390222A3691C28938eC7404A1661E618e0",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 0,
+            "router": "0xedf6066a2b290C185783862C7F4776A2C8077AD1",
+            "pool": "0x67473ebdBFD1e6Fc4367462d55eD1eE56e1963FA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 0,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "27db53a68331680c18b8257bba17e6b233d7f4914512cb219edec689b2ea0957",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "22336680",
+      "gross_surplus": "-77663320",
+      "quote_costs": {
+        "gross_usd": "-77.6563372908988",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.1337401928714716584096",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-77.9400729882702716584096",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899705
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x167384319B41F7094e62f7506409Eb38079AbfF8",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 3000,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x80CdADE01Ff626B7CcE4772E3C2d56db14f384fA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 100,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "0e54f4f72f3039126151aaa62f711a72bb90aced64b0c424398d4962201a2e57",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "16160917",
+      "gross_surplus": "-83839083",
+      "quote_costs": {
+        "gross_usd": "-83.83154502804747",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.09676299953976352526024",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-84.07830353208723352526024",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899705
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x167384319B41F7094e62f7506409Eb38079AbfF8",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 3000,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xA4D8c89f0c20efbe54cBa9e7e7a7E509056228D9",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 500,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "a4aef3f8942a9389a89c8d23f0f74926ef8206be7b50a68b2193060a808192d4",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "56639719",
+      "gross_surplus": "-43360281",
+      "quote_costs": {
+        "gross_usd": "-43.35638247713529",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.33912859669592606639768",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-43.84550657833121606639768",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899706
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x167384319B41F7094e62f7506409Eb38079AbfF8",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 3000,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x19C5505638383337D2972Ce68B493aD78E315147",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 3000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "6658f74cadf26a50fa3d6360ef14ef94023b1a712ef18053b705e550df1df440",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "51942369",
+      "gross_surplus": "-48057631",
+      "quote_costs": {
+        "gross_usd": "-48.05331013839679",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.31100335628487091430568",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-48.51430899918166091430568",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899706
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x167384319B41F7094e62f7506409Eb38079AbfF8",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 3000,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x12bD7Ae45ACF2504BED144Eabc6FF5bBEbd91563",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 10000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "c8b3c2b7fc961dcd2941958b17795719b553ed3cec8a327b47a4369958ce33d1",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "990427",
+      "gross_surplus": "-99009573",
+      "quote_costs": {
+        "gross_usd": "-99.00067104929157",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.00593015157154568450744",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-99.15659670536311568450744",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899707
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x167384319B41F7094e62f7506409Eb38079AbfF8",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 3000,
+            "min_out": 0
+          },
+          {
+            "kind": 0,
+            "router": "0xedf6066a2b290C185783862C7F4776A2C8077AD1",
+            "pool": "0x67473ebdBFD1e6Fc4367462d55eD1eE56e1963FA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 0,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "9ac4f6bdc915725018aa1fe8aec333cae105c022adc0ac7d302a70fccb87ce62",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "22316895",
+      "gross_surplus": "-77683105",
+      "quote_costs": {
+        "gross_usd": "-77.67612051202945",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.1336217307850755571644",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-77.9597377473145255571644",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899707
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x9F2b55f290fb1dd0c80d685284dbeF91ebEEA480",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 10000,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x80CdADE01Ff626B7CcE4772E3C2d56db14f384fA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 100,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "74b2459296b067a951c3cfab0068577ede279a13b834c145f85bb9323f3d41a6",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "12767656",
+      "gross_surplus": "-87232344",
+      "quote_costs": {
+        "gross_usd": "-87.22450093995096",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.07644595239563813191232",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-87.45094239684659813191232",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899708
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x9F2b55f290fb1dd0c80d685284dbeF91ebEEA480",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 10000,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xA4D8c89f0c20efbe54cBa9e7e7a7E509056228D9",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 500,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "7620af6354d49aa89b1bdf36eb9cf4e711f53693d81c5c0ff598c121a0ca9613",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "28937770",
+      "gross_surplus": "-71062230",
+      "quote_costs": {
+        "gross_usd": "-71.0558407949007",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.1732640186934802491944",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-71.3791003180941802491944",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899708
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x9F2b55f290fb1dd0c80d685284dbeF91ebEEA480",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 10000,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x19C5505638383337D2972Ce68B493aD78E315147",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 3000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "5228592b1ee5eb442259fa4972f89f347d414d5f93fba0f70b783128861c06fe",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "27068308",
+      "gross_surplus": "-72931692",
+      "quote_costs": {
+        "gross_usd": "-72.92513471157228",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.16207067176609949478176",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-73.23720088783837949478176",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899709
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x9F2b55f290fb1dd0c80d685284dbeF91ebEEA480",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 10000,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x12bD7Ae45ACF2504BED144Eabc6FF5bBEbd91563",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 10000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "5940a7f36f96e836dc6783cb54a76dee9e046e76fb383ef8305687f68ceb0f5d",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "986799",
+      "gross_surplus": "-99013201",
+      "quote_costs": {
+        "gross_usd": "-99.00429872309809",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.00590842903177085229528",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-99.16020265662986085229528",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899709
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x9F2b55f290fb1dd0c80d685284dbeF91ebEEA480",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 10000,
+            "min_out": 0
+          },
+          {
+            "kind": 0,
+            "router": "0xedf6066a2b290C185783862C7F4776A2C8077AD1",
+            "pool": "0x67473ebdBFD1e6Fc4367462d55eD1eE56e1963FA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 0,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "ab28087691559c8722447675c81c57cff3bce5f8f3811c54715f52617a7b2c3d",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "16189967",
+      "gross_surplus": "-83810033",
+      "quote_costs": {
+        "gross_usd": "-83.80249763993297",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.09693693553217225617624",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-84.04943007996514225617624",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899710
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 0,
+            "router": "0xedf6066a2b290C185783862C7F4776A2C8077AD1",
+            "pool": "0x1f0c5400A3C7E357CC7c9A3D2f7Fe6DDF629D868",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 0,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> USDC",
+      "route_id": "8df398632e9e1a8d1742a12c0640085e0f08dc10c4b3322ba6d37040e006953c",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "38983584",
+      "gross_surplus": "-61016416",
+      "quote_costs": {
+        "gross_usd": "-61.01093001403744",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.15576439562790638976",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-61.31668991416534638976",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899711
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 0,
+            "router": "0xedf6066a2b290C185783862C7F4776A2C8077AD1",
+            "pool": "0x711B6f6788E4cB0f7034bF02b149118A46e500c2",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 0,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x80CdADE01Ff626B7CcE4772E3C2d56db14f384fA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 100,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "e46ee0e9db282f4172984d8cb1d20ca16d5334a52b77487211b738e42bb5ead7",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "15120157",
+      "gross_surplus": "-84879843",
+      "quote_costs": {
+        "gross_usd": "-84.87221145331587",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.09053148065992494391304",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-85.11273843847579494391304",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899712
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 0,
+            "router": "0xedf6066a2b290C185783862C7F4776A2C8077AD1",
+            "pool": "0x711B6f6788E4cB0f7034bF02b149118A46e500c2",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 0,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xA4D8c89f0c20efbe54cBa9e7e7a7E509056228D9",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 500,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "a93ba1b430ff3f7a7a360ea6f376487ba7b1448e63e3da8ac1666d00e781478d",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "45343695",
+      "gross_surplus": "-54656305",
+      "quote_costs": {
+        "gross_usd": "-54.65139085161745",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.2714939961894598964604",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-55.0728803523069098964604",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899712
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 0,
+            "router": "0xedf6066a2b290C185783862C7F4776A2C8077AD1",
+            "pool": "0x711B6f6788E4cB0f7034bF02b149118A46e500c2",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 0,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x19C5505638383337D2972Ce68B493aD78E315147",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 3000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "3f5ebd1d7b2499b5b868ce43a8475a44bded04a86905f92f95cdc941f1a751fe",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "41801571",
+      "gross_surplus": "-58198429",
+      "quote_costs": {
+        "gross_usd": "-58.19319637924861",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.25028563635556028933112",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-58.59347752010417028933112",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899713
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 0,
+            "router": "0xedf6066a2b290C185783862C7F4776A2C8077AD1",
+            "pool": "0x711B6f6788E4cB0f7034bF02b149118A46e500c2",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 0,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x12bD7Ae45ACF2504BED144Eabc6FF5bBEbd91563",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 10000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "208ffc374f9600fa868bc5ffd9b22ac924efee34c0d0b876e13bca6520b6c02c",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "989489",
+      "gross_surplus": "-99010511",
+      "quote_costs": {
+        "gross_usd": "-99.00160896495599",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.00592453532504381223208",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-99.15752900478103381223208",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899713
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 0,
+            "router": "0xedf6066a2b290C185783862C7F4776A2C8077AD1",
+            "pool": "0x711B6f6788E4cB0f7034bF02b149118A46e500c2",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 0,
+            "min_out": 0
+          },
+          {
+            "kind": 0,
+            "router": "0xedf6066a2b290C185783862C7F4776A2C8077AD1",
+            "pool": "0x67473ebdBFD1e6Fc4367462d55eD1eE56e1963FA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 0,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "2e300e8439d2b79029593faf92bd929a59400479dc1d4d222ac976020318062a",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "20316109",
+      "gross_surplus": "-79683891",
+      "quote_costs": {
+        "gross_usd": "-79.67672662136019",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.12164208539755421139848",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-79.94836421125774421139848",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899713
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 100,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> USDC",
+      "route_id": "6999d03fff5ead77ff05d0b182e63984ecef6c1215f8b452fdb7a255cd1c426b",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "51156917",
+      "gross_surplus": "-48843083",
+      "quote_costs": {
+        "gross_usd": "-48.83869151840747",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.20440466065644374988",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-49.19309168356391374988",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899714
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x2DB87C4831B2fec2E35591221455834193b50D1B",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 3000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> USDC",
+      "route_id": "1a2982343cbf6d5d538ae8ede9af8686655bd276a34761da7f305903e90c0bbd",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "89472337",
+      "gross_surplus": "-10527663",
+      "quote_costs": {
+        "gross_usd": "-10.52671645781967",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.35749931299855259868",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-11.03421127531822259868",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899714
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xc9F9F6E0D776eed0d53f96Ba29247832e2C4D91d",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 10000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> USDC",
+      "route_id": "d5a7b8c49e79b6e3d3071cedcfb5924dc680e26a94b808db647576300ce814be",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "31610939",
+      "gross_surplus": "-68389061",
+      "quote_costs": {
+        "gross_usd": "-68.38291213952549",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.12630595505445614196",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-68.65921359907994614196",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899715
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x33C4F0043E2e988b3c2e9C77e2C670eFe709Bfe3",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x80CdADE01Ff626B7CcE4772E3C2d56db14f384fA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 100,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "c6bdc7ba9626402ab6e63358ddc4be10fddafcefcb90b82b293d71185ae14367",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "15558218",
+      "gross_surplus": "-84441782",
+      "quote_costs": {
+        "gross_usd": "-84.43418983938038",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.09315435758834356951696",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-84.67733970146872356951696",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899715
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x33C4F0043E2e988b3c2e9C77e2C670eFe709Bfe3",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xA4D8c89f0c20efbe54cBa9e7e7a7E509056228D9",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 500,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "6c0b18a8e23bdd90eb52bf2e863f4a8baa989ac5cabe23319f19027fd7dacda1",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "49670680",
+      "gross_surplus": "-50329320",
+      "quote_costs": {
+        "gross_usd": "-50.3247948908388",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.2974016874153701388896",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-50.7721920827541701388896",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899716
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x33C4F0043E2e988b3c2e9C77e2C670eFe709Bfe3",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x19C5505638383337D2972Ce68B493aD78E315147",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 3000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "1c796e39835f913654518a2430ba8924471d0cbc8e7652c7eb94d012f04b0a3e",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "45686383",
+      "gross_surplus": "-54313617",
+      "quote_costs": {
+        "gross_usd": "-54.30873366269553",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.27354583017798186479576",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-54.73227499737351186479576",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899716
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x33C4F0043E2e988b3c2e9C77e2C670eFe709Bfe3",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x12bD7Ae45ACF2504BED144Eabc6FF5bBEbd91563",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 10000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "9107b64a0c769bbe1a274e3f35d2a1a8829ffa3b50d687599168eb123d1137d3",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "989899",
+      "gross_surplus": "-99010101",
+      "quote_costs": {
+        "gross_usd": "-99.00119900181909",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.00592699018758727452728",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-99.15712149650667727452728",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899716
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x33C4F0043E2e988b3c2e9C77e2C670eFe709Bfe3",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 100,
+            "min_out": 0
+          },
+          {
+            "kind": 0,
+            "router": "0xedf6066a2b290C185783862C7F4776A2C8077AD1",
+            "pool": "0x67473ebdBFD1e6Fc4367462d55eD1eE56e1963FA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 0,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "d157f5a71b783d939e43d718e54b9b2358ea0eec6aa35bf527f661b69ebd041f",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "21144122",
+      "gross_surplus": "-78855878",
+      "quote_costs": {
+        "gross_usd": "-78.84878806800902",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.12659978807852944416784",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-79.12538336058754944416784",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899717
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x86f1d8390222A3691C28938eC7404A1661E618e0",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x80CdADE01Ff626B7CcE4772E3C2d56db14f384fA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 100,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "b5d20868f69c2edcc6e0642a2d57618531c88a55a7c659da5b48bf268b543bf2",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "18338362",
+      "gross_surplus": "-81661638",
+      "quote_costs": {
+        "gross_usd": "-81.65429580212742",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.10980038532256659202064",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-81.91409169194998659202064",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899718
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x86f1d8390222A3691C28938eC7404A1661E618e0",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xA4D8c89f0c20efbe54cBa9e7e7a7E509056228D9",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 500,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "72f09aad220de2b243e61ce5de0f7ac7d59aa3240a0c4b282054a913cfc7c97f",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "99666157",
+      "gross_surplus": "-333843",
+      "quote_costs": {
+        "gross_usd": "-0.33381298417587",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.59674808700032301703304",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-1.08055657567619301703304",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899718
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x86f1d8390222A3691C28938eC7404A1661E618e0",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x19C5505638383337D2972Ce68B493aD78E315147",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 3000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "bf0fd489123a82305d9c3e496ef18a571a08baec18bf5936eb662bebe65f9877",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "90542121",
+      "gross_surplus": "-9457879",
+      "quote_costs": {
+        "gross_usd": "-9.45702864209911",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.54211819865495339252712",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-10.14914234525406339252712",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899719
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x86f1d8390222A3691C28938eC7404A1661E618e0",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x12bD7Ae45ACF2504BED144Eabc6FF5bBEbd91563",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 10000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "7e74d98d4a960bd17a7713977230432617260c636c332225889ccd0abdf95019",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "992045",
+      "gross_surplus": "-99007955",
+      "quote_costs": {
+        "gross_usd": "-98.99905319476595",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.0059398392973879332724",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-99.1549885385633379332724",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899719
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x86f1d8390222A3691C28938eC7404A1661E618e0",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 0,
+            "router": "0xedf6066a2b290C185783862C7F4776A2C8077AD1",
+            "pool": "0x67473ebdBFD1e6Fc4367462d55eD1eE56e1963FA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 0,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "1babf95418efa22b5119cf8540ae0e5de2b1bd7297528f8d1d1c9f31f6c19a46",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "26909320",
+      "gross_surplus": "-73090680",
+      "quote_costs": {
+        "gross_usd": "-73.0841084169612",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.1611187359464409987104",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-73.3952226574076409987104",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899720
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x167384319B41F7094e62f7506409Eb38079AbfF8",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 3000,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x80CdADE01Ff626B7CcE4772E3C2d56db14f384fA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 100,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "3c49393f3c1d8d9d16a7aa10206288615e920297206fb37c264779408476dcec",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "18329260",
+      "gross_surplus": "-81670740",
+      "quote_costs": {
+        "gross_usd": "-81.6633969837666",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.1097458873741017290672",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-81.9231383756407017290672",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899720
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x167384319B41F7094e62f7506409Eb38079AbfF8",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 3000,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xA4D8c89f0c20efbe54cBa9e7e7a7E509056228D9",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 500,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "0be69c64c7e04dfbb75e2dfba5a0c172b8641873b41968cd536c53d8a67b655a",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "99387098",
+      "gross_surplus": "-612902",
+      "quote_costs": {
+        "gross_usd": "-0.61284689398118",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.59507722971613754231056",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-1.35791962819731754231056",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899721
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x167384319B41F7094e62f7506409Eb38079AbfF8",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 3000,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x19C5505638383337D2972Ce68B493aD78E315147",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 3000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "61d38a7ec438c049777451f5c0cfb211dc374c7e257b5aafeca92f8c17cc3b8e",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "90291908",
+      "gross_surplus": "-9708092",
+      "quote_costs": {
+        "gross_usd": "-9.70721914544828",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.54062005591937453577376",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-10.39783470586765453577376",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899721
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x167384319B41F7094e62f7506409Eb38079AbfF8",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 3000,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x12bD7Ae45ACF2504BED144Eabc6FF5bBEbd91563",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 10000,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "72e9214b7fe6985cb83006f958f362c2ccf7268551487bf40f672c8a40c95df9",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "992039",
+      "gross_surplus": "-99007961",
+      "quote_costs": {
+        "gross_usd": "-98.99905919422649",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.00593980337257022406808",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-99.15499450209906022406808",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899722
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x167384319B41F7094e62f7506409Eb38079AbfF8",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 3000,
+            "min_out": 0
+          },
+          {
+            "kind": 0,
+            "router": "0xedf6066a2b290C185783862C7F4776A2C8077AD1",
+            "pool": "0x67473ebdBFD1e6Fc4367462d55eD1eE56e1963FA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 0,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "15af8e27061888415327fc94160bf98db3e0100ee16d881422bc0eb504f49966",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "26888868",
+      "gross_surplus": "-73111132",
+      "quote_costs": {
+        "gross_usd": "-73.10455857812188",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.16099628021780955758496",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-73.41555036283968955758496",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899722
+    },
+    {
+      "mode": "simulate",
+      "route": {
+        "chain_id": 137,
+        "hops": [
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB",
+            "token_in": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "token_out": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "fee": 500,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x9F2b55f290fb1dd0c80d685284dbeF91ebEEA480",
+            "token_in": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+            "token_out": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "fee": 10000,
+            "min_out": 0
+          },
+          {
+            "kind": 2,
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "pool": "0x80CdADE01Ff626B7CcE4772E3C2d56db14f384fA",
+            "token_in": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+            "token_out": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "fee": 100,
+            "min_out": 0
+          }
+        ]
+      },
+      "route_label": "USDC -> WPOL -> WETH -> USDC",
+      "route_id": "9bde017d60fed644a2ea41dca1a3ecf3d9fdb93909683d5eb4c2f249f8137995",
+      "block": 98796116,
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics_status": "not_evaluated",
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      },
+      "amount_in": "100000000",
+      "amount_out": "14110616",
+      "gross_surplus": "-85889384",
+      "quote_costs": {
+        "gross_usd": "-85.88166168548456",
+        "flash_loan_fee_usd": "0.0499955045",
+        "merchant_fee_usd": "0E-8",
+        "slippage_allowance_usd": "0.08448688459409697084352",
+        "safety_buffer_usd": "0.10",
+        "dex_fees_in_quote": true,
+        "gas_usd": null,
+        "net_before_gas_usd": "-86.11614407457865697084352",
+        "valuation_timestamp": 1796899663,
+        "note": "Upper bound before unmeasured gas; not executable expected net profit"
+      },
+      "recorded_at": 1796899723
+    }
+  ],
+  "decisions": [
+    {
+      "route_id": "f3086ac8e131d8e0b9727802a017d8f9051d8b5e4dbfc712b8e9b2210fcaa9a1",
+      "route": "USDC -> WPOL -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "dff98f184049c1df6580f273a6ac5ca202fe83276c66a3d0be04ee7ef585d359",
+      "route": "USDC -> WPOL -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "4400b2c3ae95d9cc819c92a754f8bfec865c07f30a0a5d90b6341cb1c0c00930",
+      "route": "USDC -> WPOL -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "63c80aa8d5873d3a409441569289d3f7c776a24eab5c021076378353d17a2d7d",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "e4ffed7c987243b209a7dafc7ea30d8c6379cc5438ef367593599cef2601b15e",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "f73a043080bb9304bee36236e187d036f140829ddfe01403fa0aee649bdc8cfe",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "6c141611acb2f82846b942ab8f71966736cac1f44e5dd35c7a78f0b0250d9701",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "5f34bb501fbd59b8717111957d9d81fd71d83095de0349d7a8840a76dc2f6e0c",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "29a3c53e1fd01302e3b0903cf1a6a10d1c8019ab6ec4a2312fff21c4308f2136",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "1f5d07e95e8c4a188e6d1f39cf0ab00f9a665c873015465f3d8e00a963ff332a",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "2149378994a2eb7624e8ce44ba2360285f37646b8e6e3c4db087802b862a3845",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "6796101a6d632bbb0cd8cf552b6296d0d2301efbf219616059ae2f1e351d197b",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "27db53a68331680c18b8257bba17e6b233d7f4914512cb219edec689b2ea0957",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "0e54f4f72f3039126151aaa62f711a72bb90aced64b0c424398d4962201a2e57",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "a4aef3f8942a9389a89c8d23f0f74926ef8206be7b50a68b2193060a808192d4",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "6658f74cadf26a50fa3d6360ef14ef94023b1a712ef18053b705e550df1df440",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "c8b3c2b7fc961dcd2941958b17795719b553ed3cec8a327b47a4369958ce33d1",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "9ac4f6bdc915725018aa1fe8aec333cae105c022adc0ac7d302a70fccb87ce62",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "74b2459296b067a951c3cfab0068577ede279a13b834c145f85bb9323f3d41a6",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "7620af6354d49aa89b1bdf36eb9cf4e711f53693d81c5c0ff598c121a0ca9613",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "5228592b1ee5eb442259fa4972f89f347d414d5f93fba0f70b783128861c06fe",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "5940a7f36f96e836dc6783cb54a76dee9e046e76fb383ef8305687f68ceb0f5d",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "ab28087691559c8722447675c81c57cff3bce5f8f3811c54715f52617a7b2c3d",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "8df398632e9e1a8d1742a12c0640085e0f08dc10c4b3322ba6d37040e006953c",
+      "route": "USDC -> WPOL -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "e46ee0e9db282f4172984d8cb1d20ca16d5334a52b77487211b738e42bb5ead7",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "a93ba1b430ff3f7a7a360ea6f376487ba7b1448e63e3da8ac1666d00e781478d",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "3f5ebd1d7b2499b5b868ce43a8475a44bded04a86905f92f95cdc941f1a751fe",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "208ffc374f9600fa868bc5ffd9b22ac924efee34c0d0b876e13bca6520b6c02c",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "2e300e8439d2b79029593faf92bd929a59400479dc1d4d222ac976020318062a",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "6999d03fff5ead77ff05d0b182e63984ecef6c1215f8b452fdb7a255cd1c426b",
+      "route": "USDC -> WPOL -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "1a2982343cbf6d5d538ae8ede9af8686655bd276a34761da7f305903e90c0bbd",
+      "route": "USDC -> WPOL -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "d5a7b8c49e79b6e3d3071cedcfb5924dc680e26a94b808db647576300ce814be",
+      "route": "USDC -> WPOL -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "c6bdc7ba9626402ab6e63358ddc4be10fddafcefcb90b82b293d71185ae14367",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "6c0b18a8e23bdd90eb52bf2e863f4a8baa989ac5cabe23319f19027fd7dacda1",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "1c796e39835f913654518a2430ba8924471d0cbc8e7652c7eb94d012f04b0a3e",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "9107b64a0c769bbe1a274e3f35d2a1a8829ffa3b50d687599168eb123d1137d3",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "d157f5a71b783d939e43d718e54b9b2358ea0eec6aa35bf527f661b69ebd041f",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "b5d20868f69c2edcc6e0642a2d57618531c88a55a7c659da5b48bf268b543bf2",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "72f09aad220de2b243e61ce5de0f7ac7d59aa3240a0c4b282054a913cfc7c97f",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "bf0fd489123a82305d9c3e496ef18a571a08baec18bf5936eb662bebe65f9877",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "7e74d98d4a960bd17a7713977230432617260c636c332225889ccd0abdf95019",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "1babf95418efa22b5119cf8540ae0e5de2b1bd7297528f8d1d1c9f31f6c19a46",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "3c49393f3c1d8d9d16a7aa10206288615e920297206fb37c264779408476dcec",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "0be69c64c7e04dfbb75e2dfba5a0c172b8641873b41968cd536c53d8a67b655a",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "61d38a7ec438c049777451f5c0cfb211dc374c7e257b5aafeca92f8c17cc3b8e",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "72e9214b7fe6985cb83006f958f362c2ccf7268551487bf40f672c8a40c95df9",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "15af8e27061888415327fc94160bf98db3e0100ee16d881422bc0eb504f49966",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    },
+    {
+      "route_id": "9bde017d60fed644a2ea41dca1a3ecf3d9fdb93909683d5eb4c2f249f8137995",
+      "route": "USDC -> WPOL -> WETH -> USDC",
+      "status": "rejected",
+      "stage": "gross_profit_check",
+      "reasons": [
+        "gross_does_not_cover_flash_loan_fee"
+      ],
+      "economics": {
+        "status": "not_evaluated",
+        "expected_net_usd": null,
+        "reason": "gross_does_not_cover_flash_loan_fee"
+      },
+      "executor_simulation": {
+        "initial": "not_attempted",
+        "final": "not_attempted"
+      }
+    }
+  ],
+  "executor_simulation_routes": 0,
+  "positive_net_routes": 0,
+  "requested_routes": 48,
+  "route_offset": 0,
+  "rpc_usage": {
+    "scope": "local_per_chain_utc_day",
+    "day_utc": "2026-12-10",
+    "used": 539,
+    "limit": 10000,
+    "remaining": 9461,
+    "resets_at": "2026-12-11T00:00:00+00:00",
+    "http_attempts": 203,
+    "successful": 203,
+    "failed": 0,
+    "retries": 0,
+    "provider_rate_limits": 0,
+    "cached_reads": 16,
+    "methods": {
+      "eth_chainId": 1,
+      "eth_getBlockByNumber": 1,
+      "eth_getCode": 15,
+      "eth_call": 186
+    }
+  }
+}

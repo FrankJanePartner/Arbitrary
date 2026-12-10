@@ -2,6 +2,12 @@ from decimal import Decimal
 from ..models import PricePoint
 
 
+class OracleRoundError(ValueError):
+    def __init__(self, details):
+        super().__init__("stale or invalid oracle round")
+        self.details = details
+
+
 async def read_price(rpc, token, block, now, max_age):
     if not token.oracle:
         raise ValueError("missing verified price feed")
@@ -14,8 +20,25 @@ async def read_price(rpc, token, block, now, max_age):
         block,
     )
     decimals = (await rpc.contract_call(token.oracle, "decimals()", [], [], ["uint8"], block))[0]
-    if rd[1] <= 0 or rd[3] == 0 or rd[3] > now or now - rd[3] > max_age or rd[4] < rd[0]:
-        raise ValueError("stale or invalid oracle round")
+    reasons = []
+    if rd[1] <= 0:
+        reasons.append("nonpositive_answer")
+    if rd[3] == 0:
+        reasons.append("missing_timestamp")
+    elif rd[3] > now:
+        reasons.append("future_timestamp")
+    elif now - rd[3] > max_age:
+        reasons.append("stale")
+    if rd[4] < rd[0]:
+        reasons.append("incomplete_round")
+    if reasons:
+        raise OracleRoundError({
+            "token": token.symbol, "feed": token.oracle, "block": block,
+            "round_id": str(rd[0]), "answer": str(rd[1]), "started_at": rd[2],
+            "updated_at": rd[3], "answered_in_round": str(rd[4]), "decimals": decimals,
+            "reference_timestamp": now, "age_seconds": now - rd[3],
+            "max_age_seconds": max_age, "reasons": reasons,
+        })
     if decimals > 36:
         raise ValueError("invalid price decimals")
     return Decimal(rd[1]) / 10**decimals, rd[3]

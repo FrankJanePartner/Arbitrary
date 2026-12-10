@@ -1,0 +1,74 @@
+{
+  "chain_id": 137,
+  "broadcast": false,
+  "status": "SCAN_COMPLETED",
+  "last_scan": {
+    "time": 1796898521,
+    "block": 98795331,
+    "pools": 15,
+    "routes_considered": 2,
+    "quotes": 4,
+    "rpc_attempts": 91,
+    "rpc_used": 227,
+    "rpc_limit": 10000,
+    "rpc_remaining": 9773,
+    "provider_rate_limits": 0,
+    "rpc_methods": {
+      "eth_chainId": 1,
+      "eth_getBlockByNumber": 1,
+      "eth_getCode": 15,
+      "eth_call": 76
+    },
+    "rpc_failures": 0
+  },
+  "last_quote": {
+    "time": 1796898521,
+    "block": 98795331,
+    "route": "USDC -> WPOL -> USDC",
+    "dexes": [
+      "Uniswap V3",
+      "Uniswap V3"
+    ],
+    "pools": [
+      "0x504E73e75e5e88500F632fFe130FC91fcE1559DA",
+      "0x2DB87C4831B2fec2E35591221455834193b50D1B"
+    ],
+    "amount_in": "100000000",
+    "amount_out": "53550023",
+    "gross_surplus_token": "-46449977",
+    "gross_usd": "-46.44626100184",
+    "flash_loan_fee_usd": "0.049996",
+    "after_flash_loan_usd": "-46.49625700184",
+    "pool_fees_in_quote": true,
+    "loan_premium_bps": 5
+  },
+  "last_rejection": {
+    "time": 1796898521,
+    "route": "USDC -> WPOL -> USDC",
+    "reasons": [
+      "gross_does_not_cover_flash_loan_fee"
+    ]
+  },
+  "decisions": [],
+  "warning": "Scan completion does not imply a passing executor simulation or profit",
+  "rpc_usage": {
+    "scope": "local_per_chain_utc_day",
+    "day_utc": "2026-12-10",
+    "used": 227,
+    "limit": 10000,
+    "remaining": 9773,
+    "resets_at": "2026-12-11T00:00:00+00:00",
+    "http_attempts": 93,
+    "successful": 93,
+    "failed": 0,
+    "retries": 0,
+    "provider_rate_limits": 0,
+    "cached_reads": 0,
+    "methods": {
+      "eth_chainId": 1,
+      "eth_getBlockByNumber": 1,
+      "eth_getCode": 15,
+      "eth_call": 76
+    }
+  }
+}

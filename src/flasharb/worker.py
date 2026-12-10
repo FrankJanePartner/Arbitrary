@@ -8,10 +8,11 @@ from zoneinfo import ZoneInfo
 from web3 import Web3
 from .config import verify_chain, validate_route
 from .models import Intent, Policy
-from .market.rpc import from_config, RpcClient, RpcError, RpcQuotaExceeded, RpcRateLimited, validate_head
+from .market.rpc import (from_config, RpcClient, RpcError, RpcQuotaExceeded, RpcRateLimited,
+                         RpcProviderQuotaExceeded, validate_head)
 from .market.pools import discover_pools
 from .market.quotes import QuoteService
-from .market.prices import prices, loan_terms
+from .market.prices import prices, loan_terms, OracleRoundError
 from .strategy.cycles import find_cycles
 from .strategy.sizing import optimize_size
 from .strategy.economics import evaluate_profit
@@ -29,6 +30,26 @@ POOL_CACHE_SECONDS = 900
 POOL_CACHE_BLOCKS = 100_000
 LIVE_MAX_TX_USD = Decimal("0.10")
 LIVE_DAILY_USD = Decimal("1.00")
+
+
+def rejection_reason(error):
+    # Only application-owned fixed messages may enter logs. Provider/transport text
+    # and arbitrary exception strings can contain credentials.
+    known = {
+        "insufficient flash liquidity", "stale chain head", "pool token mismatch",
+        "stale or invalid oracle round", "missing verified price feed", "invalid price decimals",
+        "missing sequencer feed", "sequencer unavailable or recovery grace period",
+        "reserve inactive, paused or flash loans disabled", "operator signer mismatch",
+        "executor and roles are not configured", "executor runtime mismatch",
+        "executor codehash drift", "token decimals mismatch", "token/loan permissions mismatch",
+        "router permission mismatch", "contract is paused", "integration verification failed",
+        "low gas balance", "daily budget exceeded", "execution paused",
+        "private submission endpoint missing; no fallback",
+        "live requires local signer unlock and explicit process start",
+        "live OP-stack fee ceilings await certification; observe/simulate available",
+    }
+    message = str(error)
+    return message.replace(" ", "_") if message in known else type(error).__name__
 
 
 def validate_live_policy(policy):
@@ -115,6 +136,7 @@ class Worker:
         self._deployment_verified_at = {}
         self._skip_until = {}
         self._route_cursor = {}
+        self._failures = {}
         self.reporter = None
 
     async def load_pools(self, chain, rpc, block):
@@ -152,6 +174,8 @@ class Worker:
     async def reconcile(self, chain, rpc):
         head = await rpc.head(chain.max_head_age)
         self._heads[chain.chain_id] = head
+        self.store.set_state(f"last_head:{chain.chain_id}",
+                             {"block": int(head["number"], 16), "time": int(time.time())})
         before = {row["id"]: row["status"] for row in self.store.pending(chain.chain_id)}
         await reconcile_chain(self.store, chain, rpc, int(head["number"], 16), self.config.timezone)
         for intent_id, old_status in before.items():
@@ -195,10 +219,12 @@ class Worker:
             return
         try:
             await self.tick(chain, rpc)
+            self._failures[chain.chain_id] = 0
         except Exception as error:
             usage = rpc.usage_snapshot() if hasattr(rpc, "usage_snapshot") else {}
             status = (
                 "quota_exhausted" if isinstance(error, RpcQuotaExceeded) else
+                "provider_quota_exhausted" if isinstance(error, RpcProviderQuotaExceeded) else
                 "rate_limited" if isinstance(error, RpcRateLimited) else
                 "rpc_error" if isinstance(error, RpcError) else "error"
             )
@@ -207,15 +233,21 @@ class Worker:
                 self._skip_until[chain.chain_id] = datetime.fromisoformat(
                     usage["resets_at"]
                 ).timestamp()
-            elif status == "rate_limited":
+            elif status in ("rate_limited", "provider_quota_exhausted"):
                 self._skip_until[chain.chain_id] = time.time() + max(30, retry_after or 0)
+            else:
+                failures = self._failures.get(chain.chain_id, 0) + 1
+                self._failures[chain.chain_id] = failures
+                self._skip_until[chain.chain_id] = time.time() + min(900, 30 * 2**min(failures-1, 5))
+            previous = self.store.get_state("health:" + str(chain.chain_id), {})
             self.store.set_state(
                 "health:" + str(chain.chain_id),
-                {
+                previous | {
                     "status": status,
-                    "reason": str(error)[:180] if isinstance(error, RpcError) else type(error).__name__,
+                    "reason": str(error)[:180] if isinstance(error, RpcError) else rejection_reason(error),
                     "time": int(time.time()),
                     "rpc": usage,
+                    "retry_at": self._skip_until.get(chain.chain_id),
                     **({"retry_after_seconds": round(retry_after, 2)} if retry_after else {}),
                 },
             )
@@ -223,7 +255,7 @@ class Worker:
                 "rpc_health" if isinstance(error, RpcError) else "worker_error",
                 chain,
                 status=status,
-                reason=(str(error)[:180] if isinstance(error, RpcError) else type(error).__name__),
+                reason=(str(error)[:180] if isinstance(error, RpcError) else rejection_reason(error)),
                 retry_after_seconds=round(retry_after, 2) if retry_after else None,
                 rpc_used=usage.get("used"),
                 rpc_limit=usage.get("limit"),
@@ -257,7 +289,7 @@ class Worker:
         )
         self._emit("network_status", chain, status="connected", block=block, last_update=now)
         if chain.chain_id not in self._verified:
-            check = await verify_chain(chain, rpc)
+            check = await verify_chain(chain, rpc, block)
             if not check.ok:
                 raise ValueError("integration verification failed")
             self._verified[chain.chain_id] = check.checks
@@ -312,16 +344,32 @@ class Worker:
             rpc_limit=(rpc.usage_snapshot().get("limit") if hasattr(rpc, "usage_snapshot") else None),
         )
         qs = QuoteService(chain, rpc)
+        if not routes:
+            self._emit("opportunity_rejected", chain, block=block, reasons=["no_closed_routes"])
         loan_terms_cache = {}
         quote_price_cache = {}
+        considered = 0
         for route in routes:
             if self.stop.is_set() or self.store.get_state("paused", False):
                 break
+            considered += 1
             loan = loans[route.hops[0].token_in.lower()]
             route_label = " -> ".join(
                 [token_symbols.get(route.hops[0].token_in.lower(), route.hops[0].token_in[:10])]
                 + [token_symbols.get(h.token_out.lower(), h.token_out[:10]) for h in route.hops]
             )
+            payload = {
+                "mode": mode, "route": route.model_dump(), "route_label": route_label,
+                "route_id": Web3.keccak(text=route.model_dump_json()).hex(),
+                "block": block, "status": "evaluating", "stage": "loan_terms", "reasons": [],
+                "economics_status": "not_evaluated",
+                "executor_simulation": {"initial": "not_attempted", "final": "not_attempted"},
+            }
+
+            def reject(reasons, **fields):
+                payload.update(status="rejected", reasons=reasons)
+                self._emit("opportunity_rejected", chain, route=route_label, reasons=reasons, **fields)
+
             try:
                 if loan.address.lower() not in loan_terms_cache:
                     loan_terms_cache[loan.address.lower()] = await loan_terms(
@@ -334,6 +382,7 @@ class Worker:
                         candidate_route, candidate_amount, candidate_block, detailed=False
                     )
 
+                payload["stage"] = "quoting"
                 q = await optimize_size(
                     route,
                     policy,
@@ -343,33 +392,16 @@ class Worker:
                     premium_bps,
                     sample_count=sample_count,
                 )
-                payload = {
+                payload.update({
                     "mode": mode,
                     "route": route.model_dump(),
                     "amount_in": str(q.amount_in),
                     "amount_out": str(q.amount_out),
                     "gross_surplus": str(q.amount_out - q.amount_in),
                     "status": "observed",
-                }
+                })
                 quote_gross_usd = None
                 quote_premium_usd = None
-                if mode != "observe":
-                    if loan.address.lower() not in quote_price_cache:
-                        quote_price_cache[loan.address.lower()] = await prices(
-                            chain, rpc, loan, block, now, policy.price_max_age
-                        )
-                    quote_price = quote_price_cache[loan.address.lower()]
-                    quote_gross_usd = (
-                        Decimal(q.amount_out - q.amount_in)
-                        * quote_price.loan_usd
-                        / 10**quote_price.loan_decimals
-                    )
-                    quote_premium = (q.amount_in * premium_bps + 9999) // 10000
-                    quote_premium_usd = (
-                        Decimal(quote_premium)
-                        * quote_price.loan_usd
-                        / 10**quote_price.loan_decimals
-                    )
                 self._emit(
                     "quote_evaluated",
                     chain,
@@ -387,21 +419,57 @@ class Worker:
                     loan_premium_bps=premium_bps,
                 )
                 if mode == "observe":
-                    self.store.observation(chain.chain_id, block, payload)
+                    payload["stage"] = "observed"
                     continue
+                payload["stage"] = "price_validation"
+                # The quote/search can take seconds. Never validate a newer round
+                # against the wall-clock snapshot captured before discovery.
+                now = int(time.time())
+                cached_price = quote_price_cache.get(loan.address.lower())
+                if (cached_price is None or cached_price.updated_at > now
+                        or now - cached_price.updated_at > policy.price_max_age):
+                    quote_price_cache[loan.address.lower()] = await prices(
+                        chain, rpc, loan, block, now, policy.price_max_age
+                    )
+                quote_price = quote_price_cache[loan.address.lower()]
+                quote_gross_usd = (
+                    Decimal(q.amount_out - q.amount_in) * quote_price.loan_usd
+                    / 10**quote_price.loan_decimals
+                )
+                quote_premium = (q.amount_in * premium_bps + 9999) // 10000
+                quote_premium_usd = Decimal(quote_premium) * quote_price.loan_usd / 10**quote_price.loan_decimals
+                raw_surplus = q.amount_out - q.amount_in - quote_premium
+                merchant = max(0, raw_surplus) * chain.merchant_fee_bps // 10000
+                slippage = (Decimal(q.amount_out) * (1 - (1 - Decimal(policy.slippage_bps) / 10000)**len(route.hops))
+                            * quote_price.loan_usd / 10**quote_price.loan_decimals)
+                payload["quote_costs"] = {
+                    "gross_usd": str(quote_gross_usd), "flash_loan_fee_usd": str(quote_premium_usd),
+                    "merchant_fee_usd": str(Decimal(merchant) * quote_price.loan_usd / 10**quote_price.loan_decimals),
+                    "slippage_allowance_usd": str(slippage), "safety_buffer_usd": str(policy.safety_buffer_usd),
+                    "dex_fees_in_quote": True, "gas_usd": None,
+                    "net_before_gas_usd": str(quote_gross_usd - quote_premium_usd
+                        - Decimal(merchant) * quote_price.loan_usd / 10**quote_price.loan_decimals
+                        - slippage - policy.safety_buffer_usd),
+                    "valuation_timestamp": quote_price.updated_at,
+                    "note": "Upper bound before unmeasured gas; not executable expected net profit",
+                }
+                payload["stage"] = "gross_profit_check"
                 if q.amount_out <= q.amount_in + (q.amount_in * premium_bps + 9999) // 10000:
-                    self._emit("opportunity_rejected", chain, route=route_label, reasons=["gross_does_not_cover_flash_loan_fee"])
+                    reject(reasons=["gross_does_not_cover_flash_loan_fee"])
                     continue
                 # Refresh the winning candidate after bounded size search; never execute an old scan quote.
+                payload["stage"] = "candidate_refresh"
                 fresh = await rpc.head(chain.max_head_age)
                 b = int(fresh["number"], 16)
                 now = int(time.time())
                 block_timestamp = int(fresh["timestamp"], 16)
                 q = await qs.quote_route(route, q.amount_in, b)
+                payload["refreshed_quote"] = q.model_dump(mode="json")
                 premium_bps, liquidity = await loan_terms(chain, rpc, loan.address, b)
                 if q.amount_in > liquidity:
-                    self._emit("opportunity_rejected", chain, route=route_label, reasons=["flash_loan_liquidity"])
+                    reject(reasons=["flash_loan_liquidity"])
                     continue
+                now = int(time.time())
                 price = await prices(chain, rpc, loan, b, now, policy.price_max_age)
                 r = route.model_copy(deep=True)
                 for h, out in zip(r.hops, q.hop_outputs):
@@ -426,15 +494,20 @@ class Worker:
                     block_number=b,
                 )
                 if intent.deadline <= now + 3:
-                    self._emit("opportunity_rejected", chain, route=route_label, reasons=["execution_deadline_too_close"])
+                    reject(reasons=["execution_deadline_too_close"])
                     continue
                 validate_route(r, chain.tokens, [v.router for v in chain.venues])
+                payload["stage"] = "initial_executor_simulation"
+                payload["executor_simulation"]["initial"] = "attempted"
                 simulation = await simulate(intent, rpc)
+                payload["executor_simulation"]["initial"] = "passed" if simulation.ok else "rejected"
                 if not simulation.ok:
                     self._emit("simulation", chain, status="rejected", route=route_label, reason=simulation.reason or "initial_simulation_failed")
-                    self._emit("opportunity_rejected", chain, route=route_label, reasons=["initial_simulation_failed"])
+                    reject(reasons=["initial_simulation_failed"])
                     continue
+                payload["stage"] = "net_profit_evaluation"
                 fees = await estimate_fees(transaction(intent), chain, rpc, b)
+                payload["fee_estimate"] = fees.model_dump(mode="json")
                 premium = (q.amount_in * premium_bps + 9999) // 10000
                 decision = evaluate_profit(
                     q,
@@ -450,23 +523,29 @@ class Worker:
                         "decision": decision.model_dump(mode="json"),
                         "status": "eligible" if decision.eligible else "rejected",
                         "block": b,
+                        "economics_status": "evaluated",
+                        "reasons": decision.reasons,
                     }
                 )
-                self.store.observation(chain.chain_id, b, payload)
                 self._emit("economics", chain, route=route_label, gross_usd=str(decision.gross_usd), flash_loan_fee_usd=str(decision.flash_loan_fee_usd), merchant_fee_usd=str(decision.merchant_fee_usd), gas_usd=str(decision.gas_usd), slippage_allowance_usd=str(decision.slippage_allowance_usd), safety_buffer_usd=str(decision.safety_buffer_usd), min_profit_usd=str(decision.min_profit_usd), expected_net_usd=str(decision.expected_net_usd), slippage_tolerance_bps=decision.slippage_tolerance_bps, eligible=decision.eligible, reasons=decision.reasons)
                 if not decision.eligible:
-                    self._emit("opportunity_rejected", chain, route=route_label, reasons=decision.reasons, expected_net_usd=str(decision.expected_net_usd))
+                    reject(reasons=decision.reasons, expected_net_usd=str(decision.expected_net_usd))
                     continue
                 intent.min_profit_token = decision.min_profit_token
+                payload["stage"] = "final_executor_simulation"
+                payload["executor_simulation"]["final"] = "attempted"
                 final = await simulate(intent, rpc)
+                payload["executor_simulation"]["final"] = "passed" if final.ok else "rejected"
                 if not final.ok or int(time.time()) >= intent.deadline - 3:
                     self._emit("simulation", chain, status="rejected", route=route_label, reason=final.reason or "final_simulation_or_deadline_failed")
-                    self._emit("opportunity_rejected", chain, route=route_label, reasons=["final_simulation_or_deadline_failed"])
+                    reject(reasons=["final_simulation_or_deadline_failed"])
                     continue
                 self._emit("simulation", chain, status="passed", route=route_label, block=b, expected_net_usd=str(decision.expected_net_usd))
                 if mode == "simulate":
+                    payload.update(status="simulated", stage="completed")
                     continue
                 if self.store.pending(chain.chain_id):
+                    reject(reasons=["pending_transaction"])
                     continue
                 balance = int(await rpc.call("eth_getBalance", [chain.operator, "pending"]), 16)
                 floor = int(policy.low_balance_usd / price.native_usd * 10**18)
@@ -517,6 +596,7 @@ class Worker:
                         self.store, rpc, self.signer, chain.chain_id, private
                     )
                     if not self.submission_allowed(chain, policy):
+                        reject(reasons=["submission_controls_changed"])
                         break
                     await manager.submit_transaction(
                         id,
@@ -532,24 +612,30 @@ class Worker:
                         ),
                     )
                     self._emit("trade_submitted", chain, route=route_label, tx_hash=self.store.execution(id).get("tx_hash"), expected_net_usd=str(decision.expected_net_usd), block=b)
+                    payload.update(status="submitted", stage="submitted")
                     break
                 finally:
                     if private:
                         await private.close()
             except Exception as error:
+                if isinstance(error, OracleRoundError):
+                    payload["oracle_error"] = error.details
+                reject(reasons=[str(error) if isinstance(error, RpcError) else rejection_reason(error)])
                 if isinstance(error, RpcError):
                     raise
+            finally:
+                payload["recorded_at"] = int(time.time())
                 self.store.observation(
-                    chain.chain_id, block, {"status": "rejected", "reason": type(error).__name__}
+                    chain.chain_id, payload.get("block", block), payload
                 )
-                self._emit("opportunity_rejected", chain, route=locals().get("route_label", "unknown"), reasons=[type(error).__name__])
         usage = rpc.usage_snapshot() if hasattr(rpc, "usage_snapshot") else {}
         self._emit(
             "scan_complete",
             chain,
             block=block,
             pools=len(pools),
-            routes_considered=len(routes),
+            routes_selected=len(routes),
+            routes_considered=considered,
             quotes=qs.quotes,
             rpc_attempts=max(0, getattr(rpc, "calls", 0) - calls_before),
             rpc_used=usage.get("used"),
@@ -573,6 +659,10 @@ class Worker:
         )
 
     def _emit(self, event, chain, **fields):
+        key = {"quote_evaluated": "last_quote", "scan_complete": "last_scan",
+               "opportunity_rejected": "last_rejection"}.get(event)
+        if key:
+            self.store.set_state(f"{key}:{chain.chain_id}", {"time": int(time.time()), **fields})
         if self.reporter:
             self.reporter.emit(event, network=chain.name, chain_id=chain.chain_id, **fields)
 
@@ -610,12 +700,13 @@ class Worker:
                         except Exception as error:
                             self.store.set_state(
                                 "health:" + str(chain.chain_id),
-                                {"status": "error", "reason": type(error).__name__},
+                                {"status": "error", "reason": str(error) if isinstance(error, RpcError)
+                                 else rejection_reason(error), "time": int(time.time())},
                             )
                             self._emit(
                                 "network_connection_failed",
                                 chain,
-                                reason=type(error).__name__,
+                                reason=str(error) if isinstance(error, RpcError) else rejection_reason(error),
                             )
                     if (
                         not enabled

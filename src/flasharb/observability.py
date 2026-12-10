@@ -10,6 +10,22 @@ from pathlib import Path
 from logging.handlers import RotatingFileHandler
 
 
+def network_activity(store, chain_id, daily_limit=10000):
+    from .market.rpc import RpcClient
+    day = RpcClient.utc_day()
+    used = store.get_state(f"rpc-quota:{chain_id}:{day}", 0)
+    return store.get_state(f"health:{chain_id}", {"status": "not connected"}) | {
+        "rpc_current": {"used": used, "limit": daily_limit,
+                        "remaining": max(0, daily_limit - used),
+                        "resets_at": RpcClient.quota_reset_timestamp(day)},
+        "provider_cooldown": store.get_state(f"rpc-cooldown:{chain_id}"),
+        "last_successful_head": store.get_state(f"last_head:{chain_id}"),
+        "last_scan": store.get_state(f"last_scan:{chain_id}"),
+        "last_quote": store.get_state(f"last_quote:{chain_id}"),
+        "last_rejection": store.get_state(f"last_rejection:{chain_id}"),
+    }
+
+
 class _PrivateRotatingFileHandler(RotatingFileHandler):
     def _open(self):
         stream = super()._open()

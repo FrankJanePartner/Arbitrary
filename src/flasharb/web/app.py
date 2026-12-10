@@ -14,6 +14,8 @@ from ..models import Policy
 from ..worker import Worker
 from ..storage.ledger import summary, report_rows
 from .auth import verify_password
+from ..runtime import worker_status
+from ..observability import network_activity
 
 ROOT = Path(__file__).parent
 
@@ -121,15 +123,14 @@ def create_app(config, store, password_digest, launch_worker=True, signer=None, 
                 {
                     "config": c,
                     "enabled": store.get_state("enabled:" + str(c.chain_id), c.enabled),
-                    "health": store.get_state(
-                        "health:" + str(c.chain_id), {"status": "not connected"}
-                    ),
+                    "health": network_activity(store, c.chain_id, config.rpc_daily_calls),
                 }
                 for c in config.chains
             ],
             "observations": observations,
             "transactions": report_rows(store)[:100],
             "mode": store.get_state("mode", "observe"),
+            "worker": worker_status(store),
             "paused": store.get_state("paused", False),
             "policy": Policy(**store.get_state("policy", config.policy.model_dump(mode="json"))),
         }

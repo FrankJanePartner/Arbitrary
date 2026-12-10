@@ -1,0 +1,28 @@
+{
+  "chain_id": 137,
+  "checked_at": 1796898339,
+  "status": "PROTOCOL_FORK_PASS",
+  "synthetic_market": true,
+  "production_authorized": false,
+  "suites": [
+    {
+      "suite": "ProtocolForkTest",
+      "passed": true,
+      "cases": [
+        "[PASS] testRealLoanRouterRepaymentAndPayout()",
+        "[PASS] testUnprofitableRouteRevertsAtomically()"
+      ]
+    },
+    {
+      "suite": "ProtocolV2ForkTest",
+      "passed": true,
+      "cases": [
+        "[PASS] testRealLoanV2V3RepaymentAndPayout()",
+        "[PASS] testUnprofitableV2V3RouteRevertsAtomically()"
+      ]
+    }
+  ],
+  "block": 98795224,
+  "requests": 114,
+  "request_limit": 200
+}

@@ -4,6 +4,11 @@ Python and Solidity flash-loan arbitrage system under active development.
 
 **Status: implementation in progress; not ready for live funds.** See [build status](docs/BUILD_STATUS.md).
 
+See the [10 December readiness audit and bounded recheck commands](docs/READINESS_2026-12-10.md)
+for current per-chain blockers, native balances, worker liveness and RPC quota findings.
+The [Polygon oracle and broader route-search follow-up](docs/POLYGON_ORACLE_SEARCH_2026-12-10.md)
+records feed validity, reporting fixes and the bounded 48-route result.
+
 ## Code
 
 - [`contracts/src`](contracts/src): flash-loan executor and typed exchange adapters

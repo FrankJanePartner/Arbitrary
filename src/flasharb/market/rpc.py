@@ -1,5 +1,5 @@
 import asyncio
-from collections import Counter
+from collections import Counter, OrderedDict
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 import os
@@ -22,6 +22,10 @@ class RpcRateLimited(RpcError):
     def __init__(self, message, retry_after=0):
         super().__init__(message)
         self.retry_after = max(0.0, float(retry_after))
+
+
+class RpcProviderQuotaExceeded(RpcRateLimited):
+    """Provider credits exhausted; retry only after the persisted cooldown."""
 
 
 def _retry_delay(attempt, headers=None):
@@ -50,19 +54,28 @@ def validate_head(block, max_age, now=None):
 
 
 class RpcClient:
-    def __init__(self, url, chain_id, rps=5, daily_calls=10000, transport=None, store=None):
+    def __init__(self, url, chain_id, rps=5, daily_calls=10000, transport=None, store=None,
+                 max_attempts=3):
         self.store = store
         self.owns_store = False
         self._url = url
         self.chain_id = chain_id
         self.rps = rps
         self.daily_calls = daily_calls
+        if not 1 <= max_attempts <= 3:
+            raise ValueError("RPC attempts must be between 1 and 3")
+        self.max_attempts = max_attempts
+        self.session_call_limit = None
+        self._session_calls = 0
         # calls counts actual HTTP request attempts, including provider retries.
         self.calls = 0
         self.successful_calls = 0
         self.failed_calls = 0
         self.retries = 0
         self.rate_limited_calls = 0
+        self.cached_reads = 0
+        self._read_cache = OrderedDict()
+        self._head_hash = None
         self.methods = Counter()
         self.last_error = None
         self._day = int(time.time() // 86400)
@@ -107,11 +120,20 @@ class RpcClient:
             "failed": self.failed_calls,
             "retries": self.retries,
             "provider_rate_limits": self.rate_limited_calls,
+            "cached_reads": self.cached_reads,
             "methods": dict(self.methods),
         }
 
     async def _reserve_request(self, method):
         async with self._lock:
+            if self.session_call_limit is not None and self._session_calls >= self.session_call_limit:
+                raise RpcQuotaExceeded("RPC session request limit reached")
+            if self.store is not None:
+                cooldown = self.store.get_state(f"rpc-cooldown:{self.chain_id}", {})
+                remaining = cooldown.get("until", 0) - time.time()
+                if remaining > 0:
+                    error = RpcProviderQuotaExceeded if cooldown.get("quota") else RpcRateLimited
+                    raise error("RPC provider cooldown active", retry_after=remaining)
             now_mono = time.monotonic()
             if now_mono < self._provider_cooldown_until:
                 raise RpcRateLimited(
@@ -134,28 +156,56 @@ class RpcClient:
             await asyncio.sleep(max(0, self._next - time.monotonic()))
             self._next = time.monotonic() + 1 / self.rps
             self.calls += 1
+            self._session_calls += 1
             self.methods[method] += 1
 
     async def _backoff(self, delay):
         self.retries += 1
         await asyncio.sleep(delay)
 
+    def _cooldown(self, delay, quota=False):
+        if self.store is not None:
+            with self.store.atomic():
+                now = time.time()
+                current = self.store.get_state(f"rpc-cooldown:{self.chain_id}", {})
+                delay = max(delay, current.get("until", 0) - now)
+                quota = quota or (current.get("quota", False) and current.get("until", 0) > now)
+                self.store.set_state(f"rpc-cooldown:{self.chain_id}",
+                                     {"until": now + delay, "quota": quota})
+        self._provider_cooldown_until = max(
+            self._provider_cooldown_until, time.monotonic() + delay
+        )
+
     async def call(self, method, params):
-        for attempt in range(3):
+        for attempt in range(self.max_attempts):
             await self._reserve_request(method)
             try:
                 response = await self.client.post(
                     self._url,
                     json={"jsonrpc": "2.0", "id": self.calls, "method": method, "params": params},
                 )
+                try:
+                    body = response.json()
+                except ValueError:
+                    body = {}
+                provider_error = body.get("error") if isinstance(body, dict) else None
+                if isinstance(provider_error, dict):
+                    message = str(provider_error.get("message", "")).lower()
+                    if any(term in message for term in (
+                        "daily", "monthly", "quota", "credits exhausted", "credits exceeded",
+                        "compute units exceeded", "request limit reached", "request limit exceeded",
+                    )):
+                        delay = max(3600, _retry_delay(attempt, response.headers))
+                        self._cooldown(delay, quota=True)
+                        self.last_error = "provider_quota_exhausted"
+                        self.failed_calls += 1
+                        raise RpcProviderQuotaExceeded("RPC provider quota exhausted", delay)
                 if response.status_code == 429:
                     self.rate_limited_calls += 1
                     delay = _retry_delay(attempt, response.headers)
-                    self._provider_cooldown_until = max(
-                        self._provider_cooldown_until, time.monotonic() + delay
-                    )
+                    self._cooldown(delay)
                     self.last_error = "provider_http_429"
-                    if attempt == 2:
+                    if attempt == self.max_attempts - 1 or delay > 30:
                         self.failed_calls += 1
                         raise RpcRateLimited(
                             "RPC provider rate limit (HTTP 429)", retry_after=delay
@@ -163,7 +213,7 @@ class RpcClient:
                     await self._backoff(delay)
                     continue
                 if response.status_code >= 500:
-                    if attempt == 2:
+                    if attempt == self.max_attempts - 1:
                         self.failed_calls += 1
                         self.last_error = f"provider_http_{response.status_code}"
                         raise RpcError(f"{method} RPC provider unavailable (HTTP {response.status_code})")
@@ -173,19 +223,20 @@ class RpcClient:
                     self.failed_calls += 1
                     self.last_error = f"provider_http_{response.status_code}"
                     raise RpcError(f"{method} RPC provider rejected request (HTTP {response.status_code})")
-                body = response.json()
+                if not isinstance(body, dict):
+                    raise ValueError("invalid JSON-RPC response")
                 if "error" in body:
                     # Do not expose provider messages which may echo credential-bearing URLs.
-                    code = body["error"].get("code", "unknown")
-                    message = str(body["error"].get("message", "")).lower()
+                    provider_error = body["error"] if isinstance(body["error"], dict) else {}
+                    code = provider_error.get("code", "unknown")
+                    code = code if isinstance(code, int) else "unknown"
+                    message = str(provider_error.get("message", "")).lower()
                     if code in (-32005, -32016, 429) or "rate limit" in message or "too many requests" in message:
                         self.rate_limited_calls += 1
                         delay = _retry_delay(attempt)
-                        self._provider_cooldown_until = max(
-                            self._provider_cooldown_until, time.monotonic() + delay
-                        )
+                        self._cooldown(delay)
                         self.last_error = "provider_jsonrpc_rate_limit"
-                        if attempt == 2:
+                        if attempt == self.max_attempts - 1 or delay > 30:
                             self.failed_calls += 1
                             raise RpcRateLimited(
                                 f"{method} RPC provider rate limit (JSON-RPC code {code})",
@@ -204,7 +255,7 @@ class RpcClient:
             except RpcError:
                 raise
             except httpx.HTTPStatusError as error:
-                if attempt == 2:
+                if attempt == self.max_attempts - 1:
                     self.failed_calls += 1
                     self.last_error = f"provider_http_{error.response.status_code}"
                     raise RpcError(
@@ -212,22 +263,33 @@ class RpcClient:
                     ) from None
                 await self._backoff(_retry_delay(attempt, error.response.headers))
             except (httpx.HTTPError, ValueError, KeyError):
-                if attempt == 2:
+                if attempt == self.max_attempts - 1:
                     self.failed_calls += 1
                     self.last_error = "provider_transport_or_response_error"
-                    raise RpcError(f"{method} unavailable after 3 attempts") from None
+                    raise RpcError(f"{method} unavailable after {self.max_attempts} attempts") from None
                 await self._backoff(_retry_delay(attempt))
 
     async def contract_call(self, to, signature, types, args, outputs, block="latest"):
         data = Web3.keccak(text=signature)[:4] + encode(types, args)
+        tag = hex(block) if isinstance(block, int) else block
+        key = (to.lower(), data, tuple(outputs), tag)
+        pinned = isinstance(block, int) or (isinstance(block, str) and block.startswith("0x"))
+        if pinned and key in self._read_cache:
+            self.cached_reads += 1
+            return self._read_cache[key]
         result = await self.call(
             "eth_call",
             [
                 {"to": Web3.to_checksum_address(to), "data": "0x" + data.hex()},
-                hex(block) if isinstance(block, int) else block,
+                tag,
             ],
         )
-        return decode(outputs, bytes.fromhex(result[2:]))
+        decoded = decode(outputs, bytes.fromhex(result[2:]))
+        if pinned:
+            self._read_cache[key] = decoded
+            if len(self._read_cache) > 512:
+                self._read_cache.popitem(last=False)
+        return decoded
 
     async def check_chain(self, force=False):
         if (
@@ -244,6 +306,9 @@ class RpcClient:
         await self.check_chain()
         head = await self.call("eth_getBlockByNumber", ["latest", False])
         validate_head(head, max_age)
+        if head.get("hash") != self._head_hash:
+            self._read_cache.clear()
+            self._head_hash = head.get("hash")
         return head
 
 

@@ -80,7 +80,9 @@ def match_runtime(code):
 async def verify_deployment(chain, rpc, block="latest"):
     if not all([chain.executor, chain.owner, chain.operator, chain.recipient]):
         raise ValueError("executor and roles are not configured")
-    if int(await rpc.call("eth_chainId", []), 16) != chain.chain_id:
+    if hasattr(rpc, "check_chain"):
+        await rpc.check_chain()
+    elif int(await rpc.call("eth_chainId", []), 16) != chain.chain_id:
         raise ValueError("wrong chain")
     code = await rpc.call(
         "eth_getCode", [chain.executor, hex(block) if isinstance(block, int) else block]

@@ -17,6 +17,8 @@ from .execution.fees import estimate_fees
 from .deployment import deploy_plan as make_plan, configuration_plan, verify_deployment as verify
 from .models import Policy
 from .worker import Worker, validate_live_policy
+from .runtime import worker_status
+from .observability import network_activity
 
 app = typer.Typer(no_args_is_help=True, help="Arbitrary · local flash-loan arbitrage controls")
 DEFAULT = Path("config/app.yaml")
@@ -117,18 +119,72 @@ def doctor(config: Path = DEFAULT, chain: int | None = None, out: Path | None = 
 @app.command()
 def status(config: Path = DEFAULT):
     c, s = context(config)
+    worker = worker_status(s)
     output(
         {
-            "mode": s.get_state("mode", "observe"),
+            "mode": worker["effective_mode"],
+            "stored_mode": worker["stored_mode"],
+            "worker": worker,
             "paused": s.get_state("paused", False),
             "summary": summary(s),
             "networks": {
-                x.chain_id: s.get_state("health:" + str(x.chain_id), {"status": "not connected"})
+                x.chain_id: network_activity(s, x.chain_id, c.rpc_daily_calls)
                 for x in c.chains
             },
         }
     )
     s.close()
+
+
+@app.command("rpc-probe")
+def rpc_probe(chain: int = typer.Option(...), config: Path = DEFAULT):
+    """One chain, no retries: chain ID, fresh head and operator native balance (3 calls)."""
+    c = load_config(config)
+    ch = selected(c, chain)
+
+    async def work():
+        rpc = None
+        result = {"chain_id": chain, "native_symbol": ch.native_symbol, "broadcast": False}
+        try:
+            rpc = from_config(ch, c)
+            rpc.max_attempts = 1
+            rpc.session_call_limit = 3
+            head = await rpc.head(ch.max_head_age)
+            result.update(chain_id_verified=True, block=int(head["number"], 16))
+            if ch.operator:
+                balance = int(await rpc.call("eth_getBalance", [ch.operator, head["number"]]), 16)
+                result["operator_native_balance"] = str(Decimal(balance) / 10**18)
+            else:
+                result["balance_blocker"] = "operator_not_configured"
+            result["status"] = "RPC_PASS"
+        except Exception as error:
+            result.update(status="BLOCKED", reason=str(error) if isinstance(error, RpcError)
+                          else type(error).__name__)
+        finally:
+            if rpc:
+                result["rpc_usage"] = rpc.usage_snapshot()
+                await rpc.close()
+        return result
+
+    output(asyncio.run(work()))
+
+
+@app.command("set-min-profit")
+def set_min_profit(amount: str, config: Path = DEFAULT):
+    """Change only the net profit floor and pause new trades for review."""
+    c, s = context(config)
+    try:
+        values = s.get_state("policy", c.policy.model_dump(mode="json"))
+        policy = Policy(**(values | {"min_profit_usd": amount}))
+        validate_live_policy(policy)
+        with s.atomic():
+            s.set_state("paused", True)
+            s.set_state("policy", policy.model_dump(mode="json"))
+        output({"min_profit_usd": policy.min_profit_usd, "paused": True, "broadcast": False})
+    except ValueError:
+        raise typer.BadParameter("Invalid profit floor or policy exceeds live trial caps") from None
+    finally:
+        s.close()
 
 
 @app.command()

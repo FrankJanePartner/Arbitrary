@@ -1,0 +1,139 @@
+{
+  "chain_id": 137,
+  "checked_at": "2026-12-10T10:44:05.953622+00:00",
+  "freshness_seconds": 300,
+  "feeds": [
+    {
+      "token": "USDC",
+      "feed": "0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7",
+      "round_id": "73786976294838561486",
+      "answer": "99989230",
+      "started_at": 1796899430,
+      "updated_at": 1796899432,
+      "updated_at_utc": "2026-12-10T10:43:52+00:00",
+      "answered_in_round": "73786976294838561486",
+      "decimals": 8,
+      "description": "USDC / USD",
+      "price": "0.9998923",
+      "age_seconds": 14,
+      "structurally_valid": true,
+      "fresh": true,
+      "reference_metadata": {
+        "source": "https://reference-data-directory.vercel.app/feeds-matic-mainnet.json",
+        "retrieved_at": "2026-12-10T10:48:41.244587+00:00",
+        "name": "USDC / USD",
+        "base_asset": "USDC",
+        "quote_asset": "USD",
+        "decimals": 8,
+        "heartbeat": 27,
+        "deviation_threshold_percent": 0.005
+      },
+      "intended_asset_match": true
+    },
+    {
+      "token": "WPOL",
+      "feed": "0xAB594600376Ec9fD91F8e885dADF0CE036862dE0",
+      "round_id": "55340232221133268303",
+      "answer": "6211400",
+      "started_at": 1796899443,
+      "updated_at": 1796899446,
+      "updated_at_utc": "2026-12-10T10:44:06+00:00",
+      "answered_in_round": "55340232221133268303",
+      "decimals": 8,
+      "description": "MATIC / USD",
+      "price": "0.062114",
+      "age_seconds": 0,
+      "structurally_valid": true,
+      "fresh": true,
+      "reference_metadata": {
+        "source": "https://reference-data-directory.vercel.app/feeds-matic-mainnet.json",
+        "retrieved_at": "2026-12-10T10:48:41.244635+00:00",
+        "name": "MATIC / USD",
+        "base_asset": "POL",
+        "quote_asset": "USD",
+        "decimals": 8,
+        "heartbeat": 27,
+        "deviation_threshold_percent": 0.25
+      },
+      "intended_asset_match": true
+    },
+    {
+      "token": "WETH",
+      "feed": "0xF9680D99D6C9589e2a93a78A04A279e509205945",
+      "round_id": "55340232221132770831",
+      "answer": "146434030000",
+      "started_at": 1796899424,
+      "updated_at": 1796899426,
+      "updated_at_utc": "2026-12-10T10:43:46+00:00",
+      "answered_in_round": "55340232221132770831",
+      "decimals": 8,
+      "description": "ETH / USD",
+      "price": "1464.3403",
+      "age_seconds": 20,
+      "structurally_valid": true,
+      "fresh": true,
+      "reference_metadata": {
+        "source": "https://reference-data-directory.vercel.app/feeds-matic-mainnet.json",
+        "retrieved_at": "2026-12-10T10:48:41.244660+00:00",
+        "name": "ETH / USD",
+        "base_asset": "ETH",
+        "quote_asset": "USD",
+        "decimals": 8,
+        "heartbeat": 27,
+        "deviation_threshold_percent": 0.1
+      },
+      "intended_asset_match": true
+    }
+  ],
+  "block": 98795961,
+  "block_timestamp": 1796899449,
+  "now": 1796899446,
+  "rpc_usage": {
+    "scope": "local_per_chain_utc_day",
+    "day_utc": "2026-12-10",
+    "used": 331,
+    "limit": 10000,
+    "remaining": 9669,
+    "resets_at": "2026-12-11T00:00:00+00:00",
+    "http_attempts": 11,
+    "successful": 11,
+    "failed": 0,
+    "retries": 0,
+    "provider_rate_limits": 0,
+    "cached_reads": 0,
+    "methods": {
+      "eth_chainId": 1,
+      "eth_getBlockByNumber": 1,
+      "eth_call": 9
+    }
+  },
+  "historical_report": {
+    "block": 98795818,
+    "block_timestamp": 1796899234,
+    "report_completed_at": 1796899251,
+    "feeds": [
+      {
+        "token": "USDC",
+        "updated_at": 1796899234,
+        "age_at_block_timestamp": 0,
+        "age_at_report_completion": 17,
+        "round_valid": true
+      },
+      {
+        "token": "WPOL",
+        "updated_at": 1796899215,
+        "age_at_block_timestamp": 19,
+        "age_at_report_completion": 36,
+        "round_valid": true
+      },
+      {
+        "token": "WETH",
+        "updated_at": 1796899228,
+        "age_at_block_timestamp": 6,
+        "age_at_report_completion": 23,
+        "round_valid": true
+      }
+    ],
+    "rpc_attempts": 5
+  }
+}
