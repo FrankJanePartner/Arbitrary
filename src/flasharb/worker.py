@@ -2,7 +2,7 @@ import asyncio
 import json
 import os
 import time
-from decimal import Decimal
+from decimal import Decimal, ROUND_CEILING
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from web3 import Web3
@@ -12,7 +12,8 @@ from .market.rpc import (from_config, RpcClient, RpcError, RpcQuotaExceeded, Rpc
                          RpcProviderQuotaExceeded, validate_head)
 from .market.pools import discover_pools
 from .market.quotes import QuoteService
-from .market.prices import prices, loan_terms, OracleRoundError
+from .market.prices import (prices, loan_terms, OracleRoundError, price_is_fresh,
+                           validate_price_point, price_bounds, price_expiry, price_diagnostics)
 from .strategy.cycles import find_cycles
 from .strategy.sizing import optimize_size
 from .strategy.economics import evaluate_profit
@@ -426,12 +427,15 @@ class Worker:
                 # against the wall-clock snapshot captured before discovery.
                 now = int(time.time())
                 cached_price = quote_price_cache.get(loan.address.lower())
-                if (cached_price is None or cached_price.updated_at > now
-                        or now - cached_price.updated_at > policy.price_max_age):
+                if cached_price is None or not price_is_fresh(cached_price, now, policy.price_max_age):
                     quote_price_cache[loan.address.lower()] = await prices(
                         chain, rpc, loan, block, now, policy.price_max_age
                     )
                 quote_price = quote_price_cache[loan.address.lower()]
+                validate_price_point(quote_price, now, policy.price_max_age)
+                payload["oracle"] = price_diagnostics(quote_price, now, policy.price_max_age)
+                self._emit("oracle_validation", chain, status="valid", **payload["oracle"])
+                quote_bounds = price_bounds(quote_price)
                 quote_gross_usd = (
                     Decimal(q.amount_out - q.amount_in) * quote_price.loan_usd
                     / 10**quote_price.loan_decimals
@@ -441,15 +445,19 @@ class Worker:
                 raw_surplus = q.amount_out - q.amount_in - quote_premium
                 merchant = max(0, raw_surplus) * chain.merchant_fee_bps // 10000
                 slippage = (Decimal(q.amount_out) * (1 - (1 - Decimal(policy.slippage_bps) / 10000)**len(route.hops))
-                            * quote_price.loan_usd / 10**quote_price.loan_decimals)
+                            * quote_bounds["loan_usd_upper"] / 10**quote_price.loan_decimals)
+                conservative_surplus = (Decimal(raw_surplus - merchant)
+                    * quote_bounds["loan_usd_lower" if raw_surplus >= 0 else "loan_usd_upper"]
+                    / 10**quote_price.loan_decimals)
                 payload["quote_costs"] = {
                     "gross_usd": str(quote_gross_usd), "flash_loan_fee_usd": str(quote_premium_usd),
                     "merchant_fee_usd": str(Decimal(merchant) * quote_price.loan_usd / 10**quote_price.loan_decimals),
                     "slippage_allowance_usd": str(slippage), "safety_buffer_usd": str(policy.safety_buffer_usd),
                     "dex_fees_in_quote": True, "gas_usd": None,
-                    "net_before_gas_usd": str(quote_gross_usd - quote_premium_usd
+                    "oracle_uncertainty_usd": str(quote_gross_usd - quote_premium_usd
                         - Decimal(merchant) * quote_price.loan_usd / 10**quote_price.loan_decimals
-                        - slippage - policy.safety_buffer_usd),
+                        - conservative_surplus),
+                    "net_before_gas_usd": str(conservative_surplus - slippage - policy.safety_buffer_usd),
                     "valuation_timestamp": quote_price.updated_at,
                     "note": "Upper bound before unmeasured gas; not executable expected net profit",
                 }
@@ -471,6 +479,7 @@ class Worker:
                     continue
                 now = int(time.time())
                 price = await prices(chain, rpc, loan, b, now, policy.price_max_age)
+                payload["oracle"] = price_diagnostics(price, now, policy.price_max_age)
                 r = route.model_copy(deep=True)
                 for h, out in zip(r.hops, q.hop_outputs):
                     h.min_out = max(1, out * (10000 - policy.slippage_bps) // 10000)
@@ -490,7 +499,8 @@ class Worker:
                     amount=q.amount_in,
                     route=r,
                     min_profit_token=1,
-                    deadline=min(now + policy.deadline_seconds, block_timestamp + 120),
+                    deadline=min(now + policy.deadline_seconds, block_timestamp + 120,
+                                 price_expiry(price, policy.price_max_age)),
                     block_number=b,
                 )
                 if intent.deadline <= now + 3:
@@ -498,6 +508,7 @@ class Worker:
                     continue
                 validate_route(r, chain.tokens, [v.router for v in chain.venues])
                 payload["stage"] = "initial_executor_simulation"
+                validate_price_point(price, int(time.time()), policy.price_max_age)
                 payload["executor_simulation"]["initial"] = "attempted"
                 simulation = await simulate(intent, rpc)
                 payload["executor_simulation"]["initial"] = "passed" if simulation.ok else "rejected"
@@ -515,7 +526,7 @@ class Worker:
                     fees,
                     price,
                     policy,
-                    now=now,
+                    now=int(time.time()),
                     merchant_fee_bps=chain.merchant_fee_bps,
                 )
                 payload.update(
@@ -531,8 +542,13 @@ class Worker:
                 if not decision.eligible:
                     reject(reasons=decision.reasons, expected_net_usd=str(decision.expected_net_usd))
                     continue
+                self._emit("oracle_valuation", chain, valuation=decision.valuation,
+                           oracle_uncertainty_usd=str(decision.oracle_uncertainty_usd),
+                           gas_valuation_buffer_usd=str(decision.gas_valuation_buffer_usd))
                 intent.min_profit_token = decision.min_profit_token
                 payload["stage"] = "final_executor_simulation"
+                validate_price_point(price, int(time.time()), policy.price_max_age)
+                payload["oracle"] = price_diagnostics(price, int(time.time()), policy.price_max_age)
                 payload["executor_simulation"]["final"] = "attempted"
                 final = await simulate(intent, rpc)
                 payload["executor_simulation"]["final"] = "passed" if final.ok else "rejected"
@@ -548,7 +564,9 @@ class Worker:
                     reject(reasons=["pending_transaction"])
                     continue
                 balance = int(await rpc.call("eth_getBalance", [chain.operator, "pending"]), 16)
-                floor = int(policy.low_balance_usd / price.native_usd * 10**18)
+                bounds = price_bounds(price)
+                floor = int((policy.low_balance_usd / bounds["native_usd_lower"] * 10**18
+                             ).to_integral_value(rounding=ROUND_CEILING))
                 if balance < floor + fees.max_native_cost:
                     raise ValueError("low gas balance")
                 private = None
@@ -589,6 +607,8 @@ class Worker:
                         "loan_usd": str(price.loan_usd),
                         "loan_decimals": loan.decimals,
                         "price_timestamp": price.updated_at,
+                        "native_usd_upper": str(bounds["native_usd_upper"]),
+                        "oracle": price_diagnostics(price, int(time.time()), policy.price_max_age),
                         "intent": intent.model_dump(mode="json"),
                     }
                     day = datetime.now(ZoneInfo(self.config.timezone)).date().isoformat()
@@ -608,6 +628,7 @@ class Worker:
                         metadata,
                         can_submit=lambda: (
                             self.submission_allowed(chain, policy)
+                            and price_is_fresh(price, int(time.time()), policy.price_max_age)
                             and int(time.time()) < intent.deadline - 3
                         ),
                     )

@@ -37,7 +37,8 @@ def normalize(value):
 
 
 @pytest.mark.asyncio
-async def test_signed_evm_execution_reconciliation_and_authenticated_export(tmp_path):
+@pytest.mark.parametrize("native_upper", [None, "1.2"])
+async def test_signed_evm_execution_reconciliation_and_authenticated_export(tmp_path, native_upper):
     w3 = Web3(EthereumTesterProvider())
     owner = w3.eth.accounts[0]
     recipient = w3.eth.accounts[1]
@@ -155,6 +156,8 @@ async def test_signed_evm_execution_reconciliation_and_authenticated_export(tmp_
         "loan_usd": "1",
         "loan_decimals": 0,
     }
+    if native_upper is not None:
+        meta["native_usd_upper"] = native_upper
     manager = TransactionManager(s, rpc, signer, w3.eth.chain_id)
     result = await manager.submit_transaction(
         intent.id, tx, Decimal(".01"), Decimal("1"), Decimal("1"), "2026-10-10", meta
@@ -166,6 +169,10 @@ async def test_signed_evm_execution_reconciliation_and_authenticated_export(tmp_
     await reconcile_chain(s, chain, rpc, w3.eth.block_number)
     await reconcile_chain(s, chain, rpc, w3.eth.block_number)
     assert s.execution(intent.id)["status"] == "confirmed" and s.reserved() == 0
+    accounting = json.loads(s.execution(intent.id)["receipt"])["accounting"]
+    conservative_cost = Decimal(accounting["gas_native"]) * Decimal(native_upper or "1") / 10**18
+    assert Decimal(accounting["gas_budget_usd"]) == conservative_cost
+    assert Decimal(s.rows("SELECT actual FROM budgets WHERE id=?", (intent.id,))[0]["actual"]) == conservative_cost
     assert a.functions.balanceOf(recipient).call() == 81
     assert a.functions.balanceOf(w3.eth.accounts[2]).call() == 9
     assert a.functions.balanceOf(executor.address).call() == 77

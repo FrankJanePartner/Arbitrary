@@ -13,7 +13,7 @@ from .storage.db import Store
 from .storage.ledger import summary, export_report
 from .market.rpc import RpcError, from_config
 from .execution.signer import Signer
-from .execution.fees import estimate_fees
+from .execution.fees import estimate_fees, budget_native_usd
 from .deployment import deploy_plan as make_plan, configuration_plan, verify_deployment as verify
 from .models import Policy
 from .worker import Worker, validate_live_policy
@@ -164,6 +164,58 @@ def rpc_probe(chain: int = typer.Option(...), config: Path = DEFAULT):
             if rpc:
                 result["rpc_usage"] = rpc.usage_snapshot()
                 await rpc.close()
+        return result
+
+    output(asyncio.run(work()))
+
+
+@app.command("oracle-status")
+def oracle_status(chain: int = typer.Option(...), config: Path = DEFAULT):
+    """Check one chain's loan/native feed ages and reviewed limits; never start a worker."""
+    from .market.prices import read_feed, prices, price_diagnostics, OracleRoundError
+    import time
+
+    c = load_config(config)
+    ch = selected(c, chain)
+
+    async def work():
+        rpc = None
+        result = {"chain_id": chain, "broadcast": False, "feeds": [], "status": "BLOCKED"}
+        try:
+            rpc = from_config(ch, c)
+            rpc.max_attempts = 1
+            rpc.session_call_limit = 8
+            head = await rpc.head(ch.max_head_age)
+            block = int(head["number"], 16)
+            result["block"] = block
+            for token in ch.tokens:
+                if not (token.loan or token.address.lower() == ch.native_token.lower()):
+                    continue
+                try:
+                    now = int(time.time())
+                    value, observation = await read_feed(rpc, token, block, now, c.policy.price_max_age)
+                    result["feeds"].append(observation.model_dump() | {
+                        "price_usd": str(value), "age_seconds": now - observation.updated_at,
+                        "valid_until": observation.updated_at + observation.max_age_seconds,
+                        "status": "PASS",
+                    })
+                except OracleRoundError as error:
+                    result["feeds"].append(error.details | {"status": "BLOCKED"})
+            if all(f["status"] == "PASS" for f in result["feeds"]):
+                loan = next(t for t in ch.tokens if t.loan)
+                now = int(time.time())
+                point = await prices(ch, rpc, loan, block, now, c.policy.price_max_age)
+                result["oracle"] = price_diagnostics(point, now, c.policy.price_max_age)
+                result["status"] = "ORACLE_CHECKS_PASS"
+        except Exception as error:
+            result["reason"] = str(error) if isinstance(error, RpcError) else type(error).__name__
+            if isinstance(error, OracleRoundError):
+                result["oracle_error"] = error.details
+        finally:
+            if rpc:
+                result["rpc_usage"] = rpc.usage_snapshot()
+                await rpc.close()
+        result["warning"] = "Feed availability and configured uncertainty allowances do not certify economic safety"
         return result
 
     output(asyncio.run(work()))
@@ -669,7 +721,7 @@ def recover_transaction(
             priority = max(fees.priority_fee, old["maxPriorityFeePerGas"] * 110 // 100 + 1)
             maximum = max(maximum, priority)
             meta = json.loads(row["metadata"])
-            cost = Decimal(fees.gas_limit * maximum) * Decimal(meta["native_usd"]) / 10**18
+            cost = Decimal(fees.gas_limit * maximum) * budget_native_usd(meta) / 10**18
             if cost > policy.max_tx_usd:
                 raise ValueError("Cancellation exceeds transaction budget")
             payload = {

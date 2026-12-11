@@ -1,28 +1,32 @@
 import time
 from decimal import Decimal, ROUND_CEILING
 from ..models import ProfitDecision
+from ..market.prices import price_bounds, price_is_fresh
 
 
 def evaluate_profit(quote, premium, fees, conversion, policy, now=None, merchant_fee_bps=0):
     now = int(time.time()) if now is None else now
-    gas = Decimal(fees.max_native_cost) * conversion.native_usd / 10**18
+    bounds = price_bounds(conversion)
+    gas = Decimal(fees.max_native_cost) * bounds["native_usd_upper"] / 10**18
     if not 0 <= merchant_fee_bps <= 1000:
         raise ValueError("merchant fee outside permitted range")
     raw_surplus = quote.amount_out - quote.amount_in - premium
     merchant_fee = max(0, raw_surplus) * merchant_fee_bps // 10000
     surplus = (
-        Decimal(raw_surplus - merchant_fee) * conversion.loan_usd / 10**conversion.loan_decimals
+        Decimal(raw_surplus - merchant_fee)
+        * bounds["loan_usd_lower" if raw_surplus >= 0 else "loan_usd_upper"]
+        / 10**conversion.loan_decimals
     )
     slip = Decimal(policy.slippage_bps) / 10000
     slippage_fraction = Decimal(1) - (Decimal(1) - slip) ** len(quote.route.hops)
     slippage_allowance = (
-        Decimal(quote.amount_out) * slippage_fraction * conversion.loan_usd
+        Decimal(quote.amount_out) * slippage_fraction * bounds["loan_usd_upper"]
         / 10**conversion.loan_decimals
     )
     net = surplus - gas - policy.safety_buffer_usd - slippage_allowance
     customer_threshold = (
         (gas + policy.safety_buffer_usd + slippage_allowance + policy.min_profit_usd)
-        / conversion.loan_usd
+        / bounds["loan_usd_lower"]
         * 10**conversion.loan_decimals
     ).to_integral_value(rounding=ROUND_CEILING)
     customer_threshold = int(customer_threshold)
@@ -39,7 +43,7 @@ def evaluate_profit(quote, premium, fees, conversion, policy, now=None, merchant
         ) >= customer_threshold:
             threshold -= 1
     reasons = []
-    if conversion.updated_at > now or now - conversion.updated_at > policy.price_max_age:
+    if not price_is_fresh(conversion, now, policy.price_max_age):
         reasons.append("stale_price")
     if gas > policy.max_tx_usd:
         reasons.append("transaction_budget")
@@ -59,4 +63,10 @@ def evaluate_profit(quote, premium, fees, conversion, policy, now=None, merchant
         safety_buffer_usd=policy.safety_buffer_usd,
         min_profit_usd=policy.min_profit_usd,
         slippage_tolerance_bps=policy.slippage_bps,
+        valuation={key: str(value) for key, value in bounds.items()},
+        oracle_uncertainty_usd=(
+            Decimal(raw_surplus - merchant_fee) * conversion.loan_usd
+            / 10**conversion.loan_decimals - surplus
+        ),
+        gas_valuation_buffer_usd=(gas - Decimal(fees.max_native_cost) * conversion.native_usd / 10**18),
     )

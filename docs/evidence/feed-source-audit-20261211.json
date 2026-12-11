@@ -1,0 +1,431 @@
+{
+  "checked_at": "2026-12-11T10:48:27.958962+00:00",
+  "scope": "off-chain source audit only; not automatically trusted configuration",
+  "chains": [
+    {
+      "chain_id": 1,
+      "source": "https://reference-data-directory.vercel.app/feeds-mainnet.json",
+      "feeds": [
+        {
+          "token": "USDC",
+          "proxy": "0x8fFfFfd4AfB6115b954Bd326cbe7B4BA576818f6",
+          "role": "loan",
+          "matched": true,
+          "metadata": {
+            "name": "USDC / USD",
+            "heartbeat": 82800,
+            "threshold": 0.25,
+            "decimals": 8,
+            "docs": {
+              "assetClass": "Crypto",
+              "assetSubClass": "Stablecoin",
+              "attributeType": "cex_price",
+              "baseAsset": "USDC",
+              "baseAssetClic": "USDC_CR",
+              "baseAssetEntityId": "crypto-USDC",
+              "blockchainName": "Ethereum",
+              "clicProductName": "USDC/USD-RefPrice-DF-Ethereum-001",
+              "deliveryChannelCode": "DF",
+              "marketHours": "Crypto",
+              "productSubType": "Reference",
+              "productType": "Price",
+              "productTypeCode": "RefPrice",
+              "quoteAsset": "USD",
+              "quoteAssetClic": "USD_FX",
+              "quoteAssetEntityId": "forex-USD",
+              "stablecoinCapped": true,
+              "underlyingAsset": "USD",
+              "underlyingAssetClic": "USD_FX"
+            }
+          }
+        },
+        {
+          "token": "WETH",
+          "proxy": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "role": "native",
+          "matched": true,
+          "metadata": {
+            "name": "ETH / USD",
+            "heartbeat": 3600,
+            "threshold": 0.5,
+            "decimals": 8,
+            "docs": {
+              "assetClass": "Crypto",
+              "attributeType": "cex_price",
+              "baseAsset": "ETH",
+              "baseAssetClic": "ETH_CR",
+              "baseAssetEntityId": "crypto-ETH",
+              "blockchainName": "Ethereum",
+              "clicProductName": "ETH/USD-RefPrice-DF-Ethereum-001",
+              "deliveryChannelCode": "DF",
+              "marketHours": "Crypto",
+              "productSubType": "Reference",
+              "productType": "Price",
+              "productTypeCode": "RefPrice",
+              "quoteAsset": "USD",
+              "quoteAssetClic": "USD_FX",
+              "quoteAssetEntityId": "forex-USD"
+            }
+          }
+        }
+      ],
+      "http_status": 200
+    },
+    {
+      "chain_id": 42161,
+      "source": "https://reference-data-directory.vercel.app/feeds-ethereum-mainnet-arbitrum-1.json",
+      "feeds": [
+        {
+          "token": "USDC",
+          "proxy": "0x50834F3163758fcC1Df9973b6e91f0F0F0434aD3",
+          "role": "loan",
+          "matched": true,
+          "metadata": {
+            "name": "USDC / USD",
+            "proxyAddress": "0x50834F3163758fcC1Df9973b6e91f0F0F0434aD3",
+            "secondaryProxyAddress": null,
+            "heartbeat": 255,
+            "threshold": 0.1,
+            "decimals": 8,
+            "docs": {
+              "assetClass": "Crypto",
+              "assetSubClass": "Stablecoin",
+              "attributeType": "cex_price",
+              "baseAsset": "USDC",
+              "baseAssetClic": "USDC_CR",
+              "baseAssetEntityId": "crypto-USDC",
+              "blockchainName": "Arbitrum",
+              "clicProductName": "USDC/USD-RefPrice-DF-Arbitrum-001",
+              "deliveryChannelCode": "DF",
+              "marketHours": "Crypto",
+              "productSubType": "Reference",
+              "productType": "Price",
+              "productTypeCode": "RefPrice",
+              "quoteAsset": "USD",
+              "quoteAssetClic": "USD_FX",
+              "quoteAssetEntityId": "forex-USD",
+              "stablecoinCapped": true,
+              "underlyingAsset": "USD",
+              "underlyingAssetClic": "USD_FX"
+            }
+          }
+        },
+        {
+          "token": "WETH",
+          "proxy": "0x639Fe6ab55C921f74e7fac1ee960C0B6293ba612",
+          "role": "native",
+          "matched": true,
+          "metadata": {
+            "name": "ETH / USD",
+            "proxyAddress": "0x639Fe6ab55C921f74e7fac1ee960C0B6293ba612",
+            "secondaryProxyAddress": null,
+            "heartbeat": 1755,
+            "threshold": 0.05,
+            "decimals": 8,
+            "docs": {
+              "assetClass": "Crypto",
+              "attributeType": "cex_price",
+              "baseAsset": "ETH",
+              "baseAssetClic": "ETH_CR",
+              "baseAssetEntityId": "crypto-ETH",
+              "blockchainName": "Arbitrum",
+              "clicProductName": "ETH/USD-RefPrice-DF-Arbitrum-001",
+              "deliveryChannelCode": "DF",
+              "marketHours": "Crypto",
+              "productSubType": "Reference",
+              "productType": "Price",
+              "productTypeCode": "RefPrice",
+              "quoteAsset": "USD",
+              "quoteAssetClic": "USD_FX",
+              "quoteAssetEntityId": "forex-USD"
+            }
+          }
+        }
+      ],
+      "http_status": 200
+    },
+    {
+      "chain_id": 8453,
+      "source": "https://reference-data-directory.vercel.app/feeds-ethereum-mainnet-base-1.json",
+      "feeds": [
+        {
+          "token": "USDC",
+          "proxy": "0x7e860098F58bBFC8648a4311b374B1D669a2bc6B",
+          "role": "loan",
+          "matched": true,
+          "metadata": {
+            "name": "USDC / USD",
+            "proxyAddress": "0x7e860098F58bBFC8648a4311b374B1D669a2bc6B",
+            "secondaryProxyAddress": null,
+            "heartbeat": 86400,
+            "threshold": 0.3,
+            "decimals": 8,
+            "docs": {
+              "assetClass": "Crypto",
+              "assetSubClass": "Stablecoin",
+              "attributeType": "cex_price",
+              "baseAsset": "USDC",
+              "baseAssetClic": "USDC_CR",
+              "baseAssetEntityId": "crypto-USDC",
+              "blockchainName": "Base",
+              "clicProductName": "USDC/USD-RefPrice-DF-Base-001",
+              "deliveryChannelCode": "DF",
+              "marketHours": "Crypto",
+              "productSubType": "Reference",
+              "productType": "Price",
+              "productTypeCode": "RefPrice",
+              "quoteAsset": "USD",
+              "quoteAssetClic": "USD_FX",
+              "quoteAssetEntityId": "forex-USD",
+              "stablecoinCapped": true,
+              "underlyingAsset": "USD",
+              "underlyingAssetClic": "USD_FX"
+            }
+          }
+        },
+        {
+          "token": "WETH",
+          "proxy": "0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70",
+          "role": "native",
+          "matched": true,
+          "metadata": {
+            "name": "ETH / USD",
+            "proxyAddress": "0x50015f8b17fb2C290Dde41fDc246ed0dcEE93a8b",
+            "secondaryProxyAddress": "0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70",
+            "heartbeat": 1200,
+            "threshold": 0.15,
+            "decimals": 8,
+            "docs": {
+              "assetClass": "Crypto",
+              "assetSubClass": "Crypto",
+              "attributeType": "cex_price",
+              "baseAsset": "ETH",
+              "baseAssetClic": "ETH_CR",
+              "baseAssetEntityId": "crypto-ETH",
+              "blockchainName": "Base",
+              "clicProductName": "ETH/USD-RefPrice-DF-Base-001",
+              "deliveryChannelCode": "DF",
+              "marketHours": "Crypto",
+              "productSubType": "Reference",
+              "productType": "Price",
+              "productTypeCode": "RefPrice",
+              "quoteAsset": "USD",
+              "quoteAssetClic": "USD_FX",
+              "quoteAssetEntityId": "forex-USD",
+              "underlyingAsset": "USD",
+              "underlyingAssetClic": "USD_FX"
+            }
+          }
+        }
+      ],
+      "http_status": 200
+    },
+    {
+      "chain_id": 10,
+      "source": "https://reference-data-directory.vercel.app/feeds-ethereum-mainnet-optimism-1.json",
+      "feeds": [
+        {
+          "token": "USDC",
+          "proxy": "0x16a9FA2FDa030272Ce99B29CF780dFA30361E0f3",
+          "role": "loan",
+          "matched": true,
+          "metadata": {
+            "name": "USDC / USD",
+            "heartbeat": 86400,
+            "threshold": 0.1,
+            "decimals": 8,
+            "docs": {
+              "assetClass": "Crypto",
+              "assetSubClass": "Stablecoin",
+              "attributeType": "cex_price",
+              "baseAsset": "USDC",
+              "baseAssetClic": "USDC_CR",
+              "baseAssetEntityId": "crypto-USDC",
+              "blockchainName": "Optimism",
+              "clicProductName": "USDC/USD-RefPrice-DF-Optimism-001",
+              "deliveryChannelCode": "DF",
+              "marketHours": "Crypto",
+              "productSubType": "Reference",
+              "productType": "Price",
+              "productTypeCode": "RefPrice",
+              "quoteAsset": "USD",
+              "quoteAssetClic": "USD_FX",
+              "quoteAssetEntityId": "forex-USD",
+              "stablecoinCapped": true,
+              "underlyingAsset": "USD",
+              "underlyingAssetClic": "USD_FX"
+            }
+          }
+        },
+        {
+          "token": "WETH",
+          "proxy": "0x13e3Ee699D1909E989722E753853AE30b17e08c5",
+          "role": "native",
+          "matched": true,
+          "metadata": {
+            "name": "ETH / USD",
+            "heartbeat": 1200,
+            "threshold": 0.15,
+            "decimals": 8,
+            "docs": {
+              "assetClass": "Crypto",
+              "attributeType": "cex_price",
+              "baseAsset": "ETH",
+              "baseAssetClic": "ETH_CR",
+              "baseAssetEntityId": "crypto-ETH",
+              "blockchainName": "Optimism",
+              "clicProductName": "ETH/USD-RefPrice-DF-Optimism-001",
+              "deliveryChannelCode": "DF",
+              "marketHours": "Crypto",
+              "productSubType": "Reference",
+              "productType": "Price",
+              "productTypeCode": "RefPrice",
+              "quoteAsset": "USD",
+              "quoteAssetClic": "USD_FX",
+              "quoteAssetEntityId": "forex-USD"
+            }
+          }
+        }
+      ],
+      "http_status": 200
+    },
+    {
+      "chain_id": 137,
+      "source": "https://reference-data-directory.vercel.app/feeds-matic-mainnet.json",
+      "feeds": [
+        {
+          "token": "USDC",
+          "proxy": "0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7",
+          "role": "loan",
+          "matched": true,
+          "metadata": {
+            "name": "USDC / USD",
+            "heartbeat": 27,
+            "threshold": 0.005,
+            "decimals": 8,
+            "docs": {
+              "assetClass": "Crypto",
+              "assetSubClass": "Stablecoin",
+              "attributeType": "cex_price",
+              "baseAsset": "USDC",
+              "baseAssetClic": "USDC_CR",
+              "baseAssetEntityId": "crypto-USDC",
+              "blockchainName": "Matic",
+              "clicProductName": "USDC/USD-RefPrice-DF-Matic-001",
+              "deliveryChannelCode": "DF",
+              "marketHours": "Crypto",
+              "productSubType": "Reference",
+              "productType": "Price",
+              "productTypeCode": "RefPrice",
+              "quoteAsset": "USD",
+              "quoteAssetClic": "USD_FX",
+              "quoteAssetEntityId": "forex-USD",
+              "stablecoinCapped": true,
+              "underlyingAsset": "USD",
+              "underlyingAssetClic": "USD_FX"
+            }
+          }
+        },
+        {
+          "token": "WPOL",
+          "proxy": "0xAB594600376Ec9fD91F8e885dADF0CE036862dE0",
+          "role": "native",
+          "matched": true,
+          "metadata": {
+            "name": "MATIC / USD",
+            "heartbeat": 27,
+            "threshold": 0.25,
+            "decimals": 8,
+            "docs": {
+              "assetClass": "Crypto",
+              "attributeType": "cex_price",
+              "baseAsset": "POL",
+              "baseAssetClic": "POL_CR",
+              "baseAssetEntityId": "crypto-POL",
+              "blockchainName": "Matic",
+              "clicProductName": "POL/USD-RefPrice-DF-Matic-001",
+              "deliveryChannelCode": "DF",
+              "marketHours": "Crypto",
+              "productSubType": "Reference",
+              "productType": "Price",
+              "productTypeCode": "RefPrice",
+              "quoteAsset": "USD",
+              "quoteAssetClic": "USD_FX",
+              "quoteAssetEntityId": "forex-USD"
+            }
+          }
+        }
+      ],
+      "http_status": 200
+    },
+    {
+      "chain_id": 43114,
+      "source": "https://reference-data-directory.vercel.app/feeds-avalanche-mainnet.json",
+      "feeds": [
+        {
+          "token": "USDC",
+          "proxy": "0xF096872672F44d6EBA71458D74fe67F9a77a23B9",
+          "role": "loan",
+          "matched": true,
+          "metadata": {
+            "name": "USDC / USD",
+            "heartbeat": 86400,
+            "threshold": 0.1,
+            "decimals": 8,
+            "docs": {
+              "assetClass": "Crypto",
+              "assetSubClass": "Stablecoin",
+              "attributeType": "cex_price",
+              "baseAsset": "USDC",
+              "baseAssetClic": "USDC_CR",
+              "baseAssetEntityId": "crypto-USDC",
+              "blockchainName": "Avalanche",
+              "clicProductName": "USDC/USD-RefPrice-DF-Avalanche-001",
+              "deliveryChannelCode": "DF",
+              "marketHours": "Crypto",
+              "productSubType": "Reference",
+              "productType": "Price",
+              "productTypeCode": "RefPrice",
+              "quoteAsset": "USD",
+              "quoteAssetClic": "USD_FX",
+              "quoteAssetEntityId": "forex-USD",
+              "stablecoinCapped": true,
+              "underlyingAsset": "USD",
+              "underlyingAssetClic": "USD_FX"
+            }
+          }
+        },
+        {
+          "token": "WAVAX",
+          "proxy": "0x0A77230d17318075983913bC2145DB16C7366156",
+          "role": "native",
+          "matched": true,
+          "metadata": {
+            "name": "AVAX / USD",
+            "heartbeat": 120,
+            "threshold": 0.1,
+            "decimals": 8,
+            "docs": {
+              "assetClass": "Crypto",
+              "attributeType": "cex_price",
+              "baseAsset": "AVAX",
+              "baseAssetClic": "AVAX_CR",
+              "baseAssetEntityId": "crypto-AVAX",
+              "blockchainName": "Avalanche",
+              "clicProductName": "AVAX/USD-RefPrice-DF-Avalanche-001",
+              "deliveryChannelCode": "DF",
+              "marketHours": "Crypto",
+              "productSubType": "Reference",
+              "productType": "Price",
+              "productTypeCode": "RefPrice",
+              "quoteAsset": "USD",
+              "quoteAssetClic": "USD_FX",
+              "quoteAssetEntityId": "forex-USD"
+            }
+          }
+        }
+      ],
+      "http_status": 200
+    }
+  ]
+}

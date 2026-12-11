@@ -8,12 +8,41 @@ class Model(BaseModel):
     model_config = ConfigDict(extra="forbid", validate_assignment=True)
 
 
+class OracleFeedPolicy(Model):
+    chain_id: int = Field(gt=0)
+    proxy: str
+    max_age_seconds: int = Field(gt=0, le=86400)
+    heartbeat_seconds: int = Field(gt=0, le=86400)
+    deviation_bps: Decimal = Field(ge=0, le=10000)
+    uncertainty_bps: int = Field(ge=100, le=2500)
+    expected_decimals: int = Field(ge=0, le=36)
+    sources: list[str] = Field(min_length=1)
+    verified_at: str
+    rationale: str = Field(min_length=1)
+
+    @field_validator("proxy")
+    @classmethod
+    def proxy_valid(cls, value):
+        if not Web3.is_address(value) or int(value, 16) == 0:
+            raise ValueError("invalid oracle proxy")
+        return Web3.to_checksum_address(value)
+
+    @model_validator(mode="after")
+    def reviewed_bounds(self):
+        if self.max_age_seconds > max(300, self.heartbeat_seconds):
+            raise ValueError("feed age exceeds reviewed heartbeat or legacy 300-second cap")
+        if self.uncertainty_bps < self.deviation_bps * 2:
+            raise ValueError("oracle uncertainty below twice published deviation")
+        return self
+
+
 class Token(Model):
     address: str
     symbol: str
     decimals: int = Field(ge=0, le=36)
     oracle: str | None = None
     loan: bool = False
+    oracle_policy: OracleFeedPolicy | None = None
 
     @field_validator("address", "oracle")
     @classmethod
@@ -167,6 +196,23 @@ class PricePoint(Model):
     loan_usd: Decimal = Field(gt=0)
     updated_at: int
     loan_decimals: int
+    native_feed: "FeedObservation | None" = None
+    loan_feed: "FeedObservation | None" = None
+
+
+class FeedObservation(Model):
+    token: str
+    feed: str
+    updated_at: int
+    max_age_seconds: int = Field(gt=0)
+    uncertainty_bps: int = Field(default=0, ge=0, le=2500)
+    round_id: str
+    answered_in_round: str
+    decimals: int
+    limit_source: str
+
+
+PricePoint.model_rebuild()
 
 
 class ProfitDecision(Model):
@@ -182,6 +228,9 @@ class ProfitDecision(Model):
     safety_buffer_usd: Decimal = Decimal("0")
     min_profit_usd: Decimal = Decimal("0")
     slippage_tolerance_bps: int = 0
+    valuation: dict[str, str] = Field(default_factory=dict)
+    oracle_uncertainty_usd: Decimal = Decimal("0")
+    gas_valuation_buffer_usd: Decimal = Decimal("0")
 
 
 class Intent(Model):

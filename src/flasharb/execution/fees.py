@@ -1,6 +1,16 @@
 from ..models import FeeEstimate
+from decimal import Decimal
 
 OP_ORACLE = "0x420000000000000000000000000000000000000F"
+
+
+def budget_native_usd(metadata):
+    """Use the same conservative snapshot for new reservations and settlement."""
+    point = Decimal(metadata["native_usd"])
+    upper = Decimal(metadata.get("native_usd_upper", point))
+    if not point.is_finite() or not upper.is_finite() or point <= 0 or upper <= 0:
+        raise ValueError("invalid native budget valuation")
+    return max(point, upper)
 
 
 async def estimate_fees(tx, chain, rpc, block="latest"):

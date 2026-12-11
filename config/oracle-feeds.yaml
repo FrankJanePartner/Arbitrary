@@ -1,0 +1,170 @@
+# Reviewed policy only. Never regenerate automatically from remote metadata.
+feeds:
+- chain_id: 1
+  proxy: '0x8fFfFfd4AfB6115b954Bd326cbe7B4BA576818f6'
+  max_age_seconds: 82800
+  heartbeat_seconds: 82800
+  deviation_bps: '25'
+  uncertainty_bps: 500
+  expected_decimals: 8
+  sources:
+  - https://reference-data-directory.vercel.app/feeds-mainnet.json
+  - https://docs.chain.link/data-feeds/overview
+  verified_at: '2026-12-11'
+  rationale: Reviewed exact proxy/asset/decimals and source heartbeat; cap at heartbeat
+    with no added grace. Long-heartbeat stablecoin uses a 5% valuation uncertainty
+    allowance. These are risk buffers, not guaranteed price bounds.
+- chain_id: 1
+  proxy: '0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419'
+  max_age_seconds: 3600
+  heartbeat_seconds: 3600
+  deviation_bps: '50'
+  uncertainty_bps: 200
+  expected_decimals: 8
+  sources:
+  - https://reference-data-directory.vercel.app/feeds-mainnet.json
+  - https://docs.chain.link/data-feeds/overview
+  verified_at: '2026-12-11'
+  rationale: Reviewed exact proxy/asset/decimals and source heartbeat; cap at heartbeat
+    with no added grace. Use a 2% valuation uncertainty allowance, above twice the
+    published deviation. These are risk buffers, not guaranteed price bounds.
+- chain_id: 42161
+  proxy: '0x50834F3163758fcC1Df9973b6e91f0F0F0434aD3'
+  max_age_seconds: 300
+  heartbeat_seconds: 255
+  deviation_bps: '10'
+  uncertainty_bps: 200
+  expected_decimals: 8
+  sources:
+  - https://reference-data-directory.vercel.app/feeds-ethereum-mainnet-arbitrum-1.json
+  - https://docs.chain.link/data-feeds/overview
+  verified_at: '2026-12-11'
+  rationale: Retain the previously selected 300-second application cap; no increase
+    for short-heartbeat feeds. Use a 2% valuation uncertainty allowance, above twice
+    the published deviation. These are risk buffers, not guaranteed price bounds.
+- chain_id: 42161
+  proxy: '0x639Fe6ab55C921f74e7fac1ee960C0B6293ba612'
+  max_age_seconds: 1755
+  heartbeat_seconds: 1755
+  deviation_bps: '5'
+  uncertainty_bps: 200
+  expected_decimals: 8
+  sources:
+  - https://reference-data-directory.vercel.app/feeds-ethereum-mainnet-arbitrum-1.json
+  - https://docs.chain.link/data-feeds/overview
+  verified_at: '2026-12-11'
+  rationale: Reviewed exact proxy/asset/decimals and source heartbeat; cap at heartbeat
+    with no added grace. Use a 2% valuation uncertainty allowance, above twice the
+    published deviation. These are risk buffers, not guaranteed price bounds.
+- chain_id: 8453
+  proxy: '0x7e860098F58bBFC8648a4311b374B1D669a2bc6B'
+  max_age_seconds: 86400
+  heartbeat_seconds: 86400
+  deviation_bps: '30'
+  uncertainty_bps: 500
+  expected_decimals: 8
+  sources:
+  - https://reference-data-directory.vercel.app/feeds-ethereum-mainnet-base-1.json
+  - https://docs.chain.link/data-feeds/overview
+  verified_at: '2026-12-11'
+  rationale: Reviewed exact proxy/asset/decimals and source heartbeat; cap at heartbeat
+    with no added grace. Long-heartbeat stablecoin uses a 5% valuation uncertainty
+    allowance. These are risk buffers, not guaranteed price bounds.
+- chain_id: 8453
+  proxy: '0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70'
+  max_age_seconds: 1200
+  heartbeat_seconds: 1200
+  deviation_bps: '15'
+  uncertainty_bps: 200
+  expected_decimals: 8
+  sources:
+  - https://reference-data-directory.vercel.app/feeds-ethereum-mainnet-base-1.json
+  - https://docs.chain.link/data-feeds/overview
+  verified_at: '2026-12-11'
+  rationale: Reviewed exact proxy/asset/decimals and source heartbeat; cap at heartbeat
+    with no added grace. Use a 2% valuation uncertainty allowance, above twice the
+    published deviation. These are risk buffers, not guaranteed price bounds.
+- chain_id: 10
+  proxy: '0x16a9FA2FDa030272Ce99B29CF780dFA30361E0f3'
+  max_age_seconds: 86400
+  heartbeat_seconds: 86400
+  deviation_bps: '10'
+  uncertainty_bps: 500
+  expected_decimals: 8
+  sources:
+  - https://reference-data-directory.vercel.app/feeds-ethereum-mainnet-optimism-1.json
+  - https://docs.chain.link/data-feeds/overview
+  verified_at: '2026-12-11'
+  rationale: Reviewed exact proxy/asset/decimals and source heartbeat; cap at heartbeat
+    with no added grace. Long-heartbeat stablecoin uses a 5% valuation uncertainty
+    allowance. These are risk buffers, not guaranteed price bounds.
+- chain_id: 10
+  proxy: '0x13e3Ee699D1909E989722E753853AE30b17e08c5'
+  max_age_seconds: 1200
+  heartbeat_seconds: 1200
+  deviation_bps: '15'
+  uncertainty_bps: 200
+  expected_decimals: 8
+  sources:
+  - https://reference-data-directory.vercel.app/feeds-ethereum-mainnet-optimism-1.json
+  - https://docs.chain.link/data-feeds/overview
+  verified_at: '2026-12-11'
+  rationale: Reviewed exact proxy/asset/decimals and source heartbeat; cap at heartbeat
+    with no added grace. Use a 2% valuation uncertainty allowance, above twice the
+    published deviation. These are risk buffers, not guaranteed price bounds.
+- chain_id: 137
+  proxy: '0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7'
+  max_age_seconds: 300
+  heartbeat_seconds: 27
+  deviation_bps: '0.5'
+  uncertainty_bps: 200
+  expected_decimals: 8
+  sources:
+  - https://reference-data-directory.vercel.app/feeds-matic-mainnet.json
+  - https://docs.chain.link/data-feeds/overview
+  verified_at: '2026-12-11'
+  rationale: Retain the previously selected 300-second application cap; no increase
+    for short-heartbeat feeds. Use a 2% valuation uncertainty allowance, above twice
+    the published deviation. These are risk buffers, not guaranteed price bounds.
+- chain_id: 137
+  proxy: '0xAB594600376Ec9fD91F8e885dADF0CE036862dE0'
+  max_age_seconds: 300
+  heartbeat_seconds: 27
+  deviation_bps: '25'
+  uncertainty_bps: 200
+  expected_decimals: 8
+  sources:
+  - https://reference-data-directory.vercel.app/feeds-matic-mainnet.json
+  - https://docs.chain.link/data-feeds/overview
+  verified_at: '2026-12-11'
+  rationale: Retain the previously selected 300-second application cap; no increase
+    for short-heartbeat feeds. Use a 2% valuation uncertainty allowance, above twice
+    the published deviation. These are risk buffers, not guaranteed price bounds.
+- chain_id: 43114
+  proxy: '0xF096872672F44d6EBA71458D74fe67F9a77a23B9'
+  max_age_seconds: 86400
+  heartbeat_seconds: 86400
+  deviation_bps: '10'
+  uncertainty_bps: 500
+  expected_decimals: 8
+  sources:
+  - https://reference-data-directory.vercel.app/feeds-avalanche-mainnet.json
+  - https://docs.chain.link/data-feeds/overview
+  verified_at: '2026-12-11'
+  rationale: Reviewed exact proxy/asset/decimals and source heartbeat; cap at heartbeat
+    with no added grace. Long-heartbeat stablecoin uses a 5% valuation uncertainty
+    allowance. These are risk buffers, not guaranteed price bounds.
+- chain_id: 43114
+  proxy: '0x0A77230d17318075983913bC2145DB16C7366156'
+  max_age_seconds: 300
+  heartbeat_seconds: 120
+  deviation_bps: '10'
+  uncertainty_bps: 200
+  expected_decimals: 8
+  sources:
+  - https://reference-data-directory.vercel.app/feeds-avalanche-mainnet.json
+  - https://docs.chain.link/data-feeds/overview
+  verified_at: '2026-12-11'
+  rationale: Retain the previously selected 300-second application cap; no increase
+    for short-heartbeat feeds. Use a 2% valuation uncertainty allowance, above twice
+    the published deviation. These are risk buffers, not guaranteed price bounds.

@@ -1,0 +1,192 @@
+{
+  "checked_at": "2026-12-11T10:51:46.805320+00:00",
+  "scope": "bounded sequential read-only feed audit; no signer",
+  "chains": [
+    {
+      "chain_id": 1,
+      "feeds": [
+        {
+          "token": "USDC",
+          "feed": "0x8fFfFfd4AfB6115b954Bd326cbe7B4BA576818f6",
+          "description": "USDC / USD",
+          "decimals": 8,
+          "round_id": "73786976294838206556",
+          "answer": "99984206",
+          "updated_at": 1796940383,
+          "age_seconds": 45926,
+          "answered_in_round": "73786976294838206556",
+          "structurally_valid": true
+        },
+        {
+          "token": "WETH",
+          "feed": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "description": "ETH / USD",
+          "decimals": 8,
+          "round_id": "129127208515966898754",
+          "answer": "146008635351",
+          "updated_at": 1796986199,
+          "age_seconds": 111,
+          "answered_in_round": "129127208515966898754",
+          "structurally_valid": true
+        }
+      ],
+      "block": 26606488,
+      "rpc_attempts": 8
+    },
+    {
+      "chain_id": 42161,
+      "feeds": [
+        {
+          "token": "USDC",
+          "feed": "0x50834F3163758fcC1Df9973b6e91f0F0F0434aD3",
+          "description": "USDC / USD",
+          "decimals": 8,
+          "round_id": "55340232221128690871",
+          "answer": "99988989",
+          "updated_at": 1796986155,
+          "age_seconds": 157,
+          "answered_in_round": "55340232221128690871",
+          "structurally_valid": true
+        },
+        {
+          "token": "WETH",
+          "feed": "0x639Fe6ab55C921f74e7fac1ee960C0B6293ba612",
+          "description": "ETH / USD",
+          "decimals": 8,
+          "round_id": "36893488147419292453",
+          "answer": "146091330000",
+          "updated_at": 1796986285,
+          "age_seconds": 28,
+          "answered_in_round": "36893488147419292453",
+          "structurally_valid": true
+        }
+      ],
+      "block": 532332665,
+      "rpc_attempts": 8
+    },
+    {
+      "chain_id": 8453,
+      "feeds": [
+        {
+          "token": "USDC",
+          "feed": "0x7e860098F58bBFC8648a4311b374B1D669a2bc6B",
+          "description": "USDC / USD",
+          "decimals": 8,
+          "round_id": "55340232221128654961",
+          "answer": "99984343",
+          "updated_at": 1796908072,
+          "age_seconds": 78243,
+          "answered_in_round": "55340232221128654961",
+          "structurally_valid": true
+        },
+        {
+          "token": "WETH",
+          "feed": "0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70",
+          "description": "ETH / USD",
+          "decimals": 8,
+          "round_id": "55340232221128678343",
+          "answer": "145846000000",
+          "updated_at": 1796986003,
+          "age_seconds": 312,
+          "answered_in_round": "55340232221128678343",
+          "structurally_valid": true
+        }
+      ],
+      "block": 68979695,
+      "rpc_attempts": 8
+    },
+    {
+      "chain_id": 10,
+      "feeds": [
+        {
+          "token": "USDC",
+          "feed": "0x16a9FA2FDa030272Ce99B29CF780dFA30361E0f3",
+          "description": "USDC / USD",
+          "decimals": 8,
+          "round_id": "55340232221128654978",
+          "answer": "99979788",
+          "updated_at": 1796932565,
+          "age_seconds": 53753,
+          "answered_in_round": "55340232221128654978",
+          "structurally_valid": true
+        },
+        {
+          "token": "WETH",
+          "feed": "0x13e3Ee699D1909E989722E753853AE30b17e08c5",
+          "description": "ETH / USD",
+          "decimals": 8,
+          "round_id": "36893488147419140090",
+          "answer": "146111480517",
+          "updated_at": 1796986313,
+          "age_seconds": 6,
+          "answered_in_round": "36893488147419140090",
+          "structurally_valid": true
+        }
+      ],
+      "block": 160693770,
+      "rpc_attempts": 8
+    },
+    {
+      "chain_id": 137,
+      "feeds": [
+        {
+          "token": "USDC",
+          "feed": "0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7",
+          "description": "USDC / USD",
+          "decimals": 8,
+          "round_id": "73786976294838564232",
+          "answer": "99989260",
+          "updated_at": 1796986318,
+          "age_seconds": 3,
+          "answered_in_round": "73786976294838564232",
+          "structurally_valid": true
+        },
+        {
+          "token": "WPOL",
+          "feed": "0xAB594600376Ec9fD91F8e885dADF0CE036862dE0",
+          "description": "MATIC / USD",
+          "decimals": 8,
+          "round_id": "55340232221133270933",
+          "answer": "6193210",
+          "updated_at": 1796986303,
+          "age_seconds": 19,
+          "answered_in_round": "55340232221133270933",
+          "structurally_valid": true
+        }
+      ],
+      "block": 98853874,
+      "rpc_attempts": 8
+    },
+    {
+      "chain_id": 43114,
+      "feeds": [
+        {
+          "token": "USDC",
+          "feed": "0xF096872672F44d6EBA71458D74fe67F9a77a23B9",
+          "description": "USDC / USD",
+          "decimals": 8,
+          "round_id": "55340232221128654978",
+          "answer": "99988517",
+          "updated_at": 1796913818,
+          "age_seconds": 72507,
+          "answered_in_round": "55340232221128654978",
+          "structurally_valid": true
+        },
+        {
+          "token": "WAVAX",
+          "feed": "0x0A77230d17318075983913bC2145DB16C7366156",
+          "description": "AVAX / USD",
+          "decimals": 8,
+          "round_id": "36893488147420000783",
+          "answer": "562856910",
+          "updated_at": 1796986321,
+          "age_seconds": 4,
+          "answered_in_round": "36893488147420000783",
+          "structurally_valid": true
+        }
+      ],
+      "block": 102836556,
+      "rpc_attempts": 8
+    }
+  ]
+}

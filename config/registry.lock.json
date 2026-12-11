@@ -10,5 +10,9 @@
     "chains/10.yaml": "43bbf0e8a5c5137b8cd41dc653583e230996dc069edbbd659e983eedfea2e092",
     "chains/137.yaml": "d35f1ad8a7386ed6beb4c0efdec70cfd5cfdcf2b947075b7a2567d5453a64a35",
     "chains/43114.yaml": "6584f2674b9c79168a3ec67efcadcf98eba2ab507f0aef85a8d0f6a0f5618367"
+  },
+  "oracle_policy": {
+    "file": "oracle-feeds.yaml",
+    "sha256": "ead8d0938f7cc6bc3c276e8e6af146a688639fb9ddcd5bed651ebe2cbb80681a"
   }
 }

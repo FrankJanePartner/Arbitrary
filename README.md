@@ -9,6 +9,9 @@ for current per-chain blockers, native balances, worker liveness and RPC quota f
 The [Polygon oracle and broader route-search follow-up](docs/POLYGON_ORACLE_SEARCH_2026-12-10.md)
 records feed validity, reporting fixes and the bounded 48-route result.
 
+[Feed-specific freshness and valuation](docs/FEED_FRESHNESS_2026-12-11.md) documents the
+reviewed per-feed policy, conservative USD handling and [operator-only VPS update/rollback](docs/VPS_ORACLE_UPDATE.md).
+
 ## Code
 
 - [`contracts/src`](contracts/src): flash-loan executor and typed exchange adapters

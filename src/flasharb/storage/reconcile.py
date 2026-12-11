@@ -5,7 +5,7 @@ from decimal import Decimal
 from zoneinfo import ZoneInfo
 from eth_abi import decode
 from web3 import Web3
-from ..execution.fees import actual_cost
+from ..execution.fees import actual_cost, budget_native_usd
 
 EVENT = (
     "0x"
@@ -118,6 +118,9 @@ async def reconcile_chain(store, chain, rpc, head_number, timezone="Africa/Lagos
         loan_usd = Decimal(metadata["loan_usd"])
         decimals = int(metadata["loan_decimals"])
         gas_usd = Decimal(cost) * native_usd / 10**18
+        # Reserve/settle the conservative oracle upper valuation, while reports keep
+        # the original point-valued submission snapshot explicitly separate.
+        gas_budget_usd = Decimal(cost) * budget_native_usd(metadata) / 10**18
         profit_usd = Decimal(profit) * loan_usd / 10**decimals
         finalized = head_number - int(found["blockNumber"], 16) + 1 >= chain.confirmations
         status = (
@@ -139,6 +142,7 @@ async def reconcile_chain(store, chain, rpc, head_number, timezone="Africa/Lagos
                     "merchant_fee_usd": str(Decimal(merchant_fee) * loan_usd / 10**decimals),
                     "gas_native": str(cost),
                     "gas_usd": str(gas_usd),
+                    "gas_budget_usd": str(gas_budget_usd),
                     "profit_usd": str(profit_usd),
                     "net_usd": str(profit_usd - gas_usd),
                     "valuation_basis": "submission price snapshot",
@@ -153,4 +157,4 @@ async def reconcile_chain(store, chain, rpc, head_number, timezone="Africa/Lagos
                 (json.dumps(found), status, row["id"]),
             )
             if finalized:
-                store.settle(row["id"], gas_usd, day)
+                store.settle(row["id"], gas_budget_usd, day)

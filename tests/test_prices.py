@@ -26,9 +26,11 @@ async def test_sequencer_outage_or_grace_blocks_prices(answer, started):
     (9700, True, None), (9699, False, "stale"),
     (10001, False, "future_timestamp"), (0, False, "missing_timestamp"),
 ])
-async def test_round_freshness_boundary_and_diagnostics(updated, valid, reason):
+async def test_global_fallback_round_boundary_and_diagnostics(updated, valid, reason):
     from flasharb.market.prices import OracleRoundError
-    token = load_config(Path("config/app.yaml")).chains[0].tokens[0]
+    token = load_config(Path("config/app.yaml")).chains[0].tokens[0].model_copy(
+        update={"oracle_policy": None}
+    )
 
     class RPC:
         async def contract_call(self, to, signature, *args):

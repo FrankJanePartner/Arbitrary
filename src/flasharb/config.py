@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import yaml
 from web3 import Web3
-from .models import AppConfig, ChainConfig, Route, VerificationReport
+from .models import AppConfig, ChainConfig, Route, VerificationReport, OracleFeedPolicy
 
 
 def check_registry(path: Path, expected: str):
@@ -25,6 +25,31 @@ def load_config(path: Path) -> AppConfig:
         c = yaml.safe_load(f.read_text())
         c["registry_digest"] = digest
         chains.append(ChainConfig(**c))
+    # A second pinned registry keeps price policy separate from deployment addresses.
+    # No downloaded metadata is consulted at runtime.
+    oracle_lock = lock.get("oracle_policy")
+    if not oracle_lock or oracle_lock.get("file") != "oracle-feeds.yaml":
+        raise ValueError("missing reviewed oracle policy registry")
+    oracle_path = path.parent / oracle_lock["file"]
+    check_registry(oracle_path, oracle_lock["sha256"])
+    reviewed = {}
+    for raw in yaml.safe_load(oracle_path.read_text())["feeds"]:
+        policy = OracleFeedPolicy(**raw)
+        key = (policy.chain_id, policy.proxy.lower())
+        if key in reviewed:
+            raise ValueError("duplicate reviewed oracle policy")
+        reviewed[key] = policy
+    required = set()
+    for chain in chains:
+        for token in chain.tokens:
+            if token.loan or token.address.lower() == chain.native_token.lower():
+                key = (chain.chain_id, (token.oracle or "").lower())
+                if key not in reviewed:
+                    raise ValueError("missing reviewed loan/native oracle policy")
+                token.oracle_policy = reviewed[key]
+                required.add(key)
+    if required != set(reviewed):
+        raise ValueError("reviewed oracle policy outside configured loan/native feeds")
     # Runtime overrides never replace trusted addresses or registry provenance.
     for c in chains:
         overrides = data.get("networks", {}).get(str(c.chain_id), {})

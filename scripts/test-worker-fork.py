@@ -33,6 +33,14 @@ from flasharb.storage.ledger import export_report
 from flasharb.worker import Worker
 
 
+def local_fixture_tokens(tokens):
+    """Rebind reviewed feeds to the guarded local chain, without relaxing policy."""
+    return [token.model_copy(update={
+        "oracle_policy": token.oracle_policy.model_copy(update={"chain_id": 31337})
+        if token.oracle_policy else None,
+    }) for token in tokens]
+
+
 def require_local(w3):
     if w3.eth.chain_id != 31337 or "anvil" not in w3.client_version.lower():
         raise ValueError("Refusing endpoint: requires Anvil chain 31337")
@@ -114,6 +122,7 @@ async def exercise(w3, rpc, directory, fixture_artifact, source_chain_id):
     tokens = [loan, Token(address=intermediate, symbol="TEST", decimals=18)] + [
         t for t in source.tokens if t.address != loan.address
     ]
+    tokens = local_fixture_tokens(tokens)
     for token in tokens:
         send(executor.functions.setToken(token.address, True, token.loan))
     send(executor.functions.setRouter(Web3.to_checksum_address(venue.router), 2, True))

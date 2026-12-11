@@ -24,6 +24,19 @@ def test_worker_fork_accepts_local_anvil():
     )
 
 
+def test_local_fixture_rebinds_policy_identity_without_relaxing_limits():
+    from flasharb.config import load_config
+    harness = runpy.run_path(str(HARNESS))
+    source = next(c for c in load_config(Path("config/app.yaml")).chains if c.chain_id == 42161)
+    copied = harness["local_fixture_tokens"](source.tokens)
+    for original, local in zip(source.tokens, copied):
+        if original.oracle_policy:
+            assert original.oracle_policy.chain_id == 42161
+            assert local.oracle_policy.chain_id == 31337
+            assert local.oracle_policy.max_age_seconds == original.oracle_policy.max_age_seconds
+            assert local.oracle_policy.uncertainty_bps == original.oracle_policy.uncertainty_bps
+
+
 @pytest.mark.asyncio
 async def test_worker_fork_restores_snapshot_on_failure(tmp_path, monkeypatch):
     harness = runpy.run_path(str(HARNESS))
