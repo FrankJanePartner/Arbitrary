@@ -11,7 +11,7 @@ from .models import Intent, Policy
 from .market.rpc import (from_config, RpcClient, RpcError, RpcQuotaExceeded, RpcRateLimited,
                          RpcProviderQuotaExceeded, validate_head)
 from .market.pools import discover_pools
-from .market.quotes import QuoteService
+from .market.quotes import QuoteService, quote_evidence
 from .market.prices import (prices, loan_terms, OracleRoundError, price_is_fresh,
                            validate_price_point, price_bounds, price_expiry, price_diagnostics)
 from .strategy.cycles import find_cycles
@@ -365,6 +365,7 @@ class Worker:
                 "block": block, "status": "evaluating", "stage": "loan_terms", "reasons": [],
                 "economics_status": "not_evaluated",
                 "executor_simulation": {"initial": "not_attempted", "final": "not_attempted"},
+                "size_quotes": [],
             }
 
             def reject(reasons, **fields):
@@ -379,9 +380,11 @@ class Worker:
                 premium_bps, liquidity = loan_terms_cache[loan.address.lower()]
 
                 async def size_quote(candidate_route, candidate_amount, candidate_block):
-                    return await qs.quote_route(
+                    candidate = await qs.quote_route(
                         candidate_route, candidate_amount, candidate_block, detailed=False
                     )
+                    payload["size_quotes"].append(quote_evidence(candidate, loan, premium_bps))
+                    return candidate
 
                 payload["stage"] = "quoting"
                 q = await optimize_size(
@@ -418,6 +421,7 @@ class Worker:
                     after_flash_loan_usd=(str(quote_gross_usd - quote_premium_usd) if quote_gross_usd is not None else None),
                     pool_fees_in_quote=True,
                     loan_premium_bps=premium_bps,
+                    token_amounts=quote_evidence(q, loan, premium_bps),
                 )
                 if mode == "observe":
                     payload["stage"] = "observed"
@@ -665,6 +669,7 @@ class Worker:
             provider_rate_limits=usage.get("provider_rate_limits"),
             rpc_methods=usage.get("methods"),
             rpc_failures=usage.get("failed"),
+            search_segment_cache_hits=getattr(qs, "segment_cache_hits", 0),
         )
         self.store.set_state(
             "health:" + str(chain.chain_id),
