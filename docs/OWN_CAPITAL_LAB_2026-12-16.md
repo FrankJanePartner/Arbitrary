@@ -103,3 +103,39 @@ deprecation warnings and a harmless missing Foundry signature-cache warning rema
 No RPC credentials were available or used, no historical fork replay/current market
 probe occurred, and no mainnet deployment, approval, transfer or signing occurred.
 These results establish tested local behavior, not profit or a security audit.
+
+## Bounded real-market quote audit
+
+The next check requires no capital or approvals. From the original laptop repo
+(to use its .env and quota DB), after updating the lab checkout to this revision:
+
+```sh
+cd ~/Arbitrary
+../Arbitrary-own-capital-lab/.venv/bin/python \
+  ../Arbitrary-own-capital-lab/scripts/capital-quotes.py \
+  --config ../Arbitrary-own-capital-lab/config/app.yaml \
+  --chain 137 --amounts 1 2 5 --routes 4 --rpc-limit 160 \
+  --out ../Arbitrary-own-capital-lab/data/capital-quotes-137.json
+```
+
+This validates the configured integration and token decimals, discovers the
+configured pools and compares batched and detailed per-hop quotes at one numeric
+block. At the end it checks that block's canonical hash did not change. There is
+no automatic repeat on a reorg, rate limit or quota failure. Partial samples are
+preserved, including a batched result when the detailed comparison later fails.
+The request budget covers verification and discovery as well as quotes; it may
+stop before all requested routes are complete. No swaps, funds, wallet approvals,
+new executor deployment or mode/worker changes are involved. Requests count toward
+the persistent local allowance and may consume shared provider credits.
+
+The full JSON retains per-hop token-normalized amounts and raw route identities.
+Matching outputs establishes agreement of these two quote methods, not independent
+proof of market-price correctness or that liquidity is adequate. Loss cause can
+still require reserve/tick inspection and actual fork execution. Quoted surplus
+excludes gas, merchant share, slippage allowance, safety and oracle uncertainty.
+It is not executable or realized profit. Start-token amounts are USDC units, not
+a guaranteed USD valuation. Zero USDC holdings do not prevent this read-only check.
+
+This helper adds 15 synthetic test cases for small-size precision, mixed token
+units, mismatches, canonical-hash changes, request-budget handling and partial
+sample retention. No real RPC endpoint was contacted in development.
