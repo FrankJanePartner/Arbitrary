@@ -184,3 +184,73 @@ After adding pool-impact diagnostics and optional search diversity, all 171 Pyth
 tests passed, including 22 targeted quote/pool tests. Ruff and whitespace checks
 passed. No Solidity source changed in this follow-up; the prior 33 Solidity tests
 remain the latest contract run. No real RPC calls were made in development.
+
+## Saved positive Avalanche quote: ephemeral executor replay
+
+The operator's report at block 103269555 contains a quoted surplus of 0.001079
+USDC at input 1 USDC, and 0.000751 USDC at input 2 USDC, on the V3 500 -> 3000
+route. Input 5 USDC loses 0.008661 USDC. This is a positive quote, not earned net
+profit. Larger principal does not monotonically improve surplus. Current policy
+requires $0.25 net plus $0.10 safety, so those quotes cannot qualify under it even
+with free gas. No threshold has been changed to make the result appear eligible.
+
+`own-capital-replay.py` selects the largest saved positive quoted surplus, validates
+the configured chain/allowlists and canonical saved block, then launches an
+EPHEMERAL LOCAL ANVIL chain 31337. A quota-counted localhost proxy permits only
+read methods to the real upstream RPC; mainnet send methods cannot pass this gate.
+Anvil alone receives all synthetic deployment, configuration, funding, allowance
+and execution transactions. No real wallet, signer key or keystore is used.
+Temporary funding is transferred by impersonating the configured Aave aToken ON
+THE LOCAL FORK ONLY; no new pools or prices are manufactured. This reduces the
+local copy's Aave balance, not the real reserve and not the Uniswap pools.
+
+The test uses a one-raw-unit customer-profit requirement and minimum hop outputs
+of one solely to measure successful executor execution and gas. These deliberately
+minimal LOCAL diagnostic thresholds do NOT apply the production USD/slippage
+policy and must never become a live transaction template. The runner returns
+`live_eligible:false` and `production_thresholds_applied:false` explicitly. It
+checks that received customer surplus matches the saved quote after merchant fee.
+It retains estimated gas, local receipt gas and local deployment gas. Capital
+state, gas and protocol behavior can differ from a later real transaction.
+
+After replay, an optional fee scenario combines historical quote/gas with current
+fee and oracle snapshots using existing conservative economics. It is marked
+`not_executable_due_to_snapshot_mix:true`; even an eligible mathematical scenario
+cannot authorize trading. Oracle errors block the scenario, not silently relax
+freshness. A fresh current route and full end-to-end simulation are still required.
+Deployment/setup/approval costs and hosting are excluded from this per-trade
+scenario; account-level profitability must include them separately.
+
+Maximum 240 actual upstream HTTP attempts by default (including any fee/price
+reads), one attempt per upstream request, no provider retries. Provider credits
+and local daily quota are consumed. Startup/replay is time-bounded and the local
+node is killed afterward. A failed canonical recheck marks the replay unverified.
+Anvil stdout/stderr and raw provider errors are not printed; only fixed statuses
+or exception types are retained. The child receives no RPC secrets in environment
+or arguments, only the loopback gate URL.
+
+With the existing local node packages and compiled OwnCapital artifact from the
+successful contract tests, run from the original laptop repo:
+
+```sh
+cd ~/Arbitrary
+../Arbitrary-own-capital-lab/.venv/bin/python \
+  ../Arbitrary-own-capital-lab/scripts/own-capital-replay.py \
+  --config ../Arbitrary-own-capital-lab/config/app.yaml \
+  --report ../Arbitrary-own-capital-lab/data/capital-quotes-43114-diverse.json \
+  --rpc-limit 240 \
+  --out ../Arbitrary-own-capital-lab/data/own-capital-replay-43114.json
+```
+
+Development tests use a plain local Anvil with mock tokens/routers to test runner
+success, gas capture, rollback on a losing route, candidate selection, and rejection
+of historical mixed-snapshot economics as a live candidate. No real Avalanche
+replay has been run by the assistant. Missing node packages/artifacts explicitly
+skip the two local integration cases; prepare them with npm ci and contracts:test.
+No self-funded live service, independent contract audit or profitable transaction
+is asserted by these results.
+
+Validation after adding the replay runner: 175 Python tests passed, with both new
+local-node integration cases executed (no skips), Ruff and whitespace passed.
+No contract source was changed; 33 Solidity tests remain the latest contract run.
+The real candidate's historical execution and gas still await the operator run.
