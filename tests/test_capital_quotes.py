@@ -108,3 +108,19 @@ async def test_bounded_audit_detects_reorg_and_retains_quota_partial(monkeypatch
     else:
         assert result['status'] == ('BLOCK_CHANGED_REPEAT_AUDIT' if changed else 'QUOTE_AUDIT_COMPLETED')
         assert len(result['routes'][0]['samples']) == 2
+
+
+def test_diverse_starts_interleaves_without_losing_routes():
+    r = route()
+    groups=[]
+    for pool,n in [('0x'+'55'*20,4),('0x'+'66'*20,2),('0x'+'77'*20,1)]:
+        for i in range(n):
+            item=r.model_copy(deep=True)
+            item.hops[0].pool=pool
+            item.hops[1].pool='0x'+f'{100+i:040x}'
+            groups.append(item)
+    selected=module.diverse_starts(groups)
+    assert len(selected)==len(groups)
+    assert {id(r) for r in selected}=={id(r) for r in groups}
+    assert len({r.hops[0].pool for r in selected[:3]})==3
+    assert module.diverse_starts([])==[]

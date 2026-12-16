@@ -139,3 +139,48 @@ a guaranteed USD valuation. Zero USDC holdings do not prevent this read-only che
 This helper adds 15 synthetic test cases for small-size precision, mixed token
 units, mismatches, canonical-hash changes, request-budget handling and partial
 sample retention. No real RPC endpoint was contacted in development.
+
+## Follow-up: pool impact and search diversity
+
+Operator evidence from December 16 shows 48 negative samples in the first two
+Polygon windows. Both quote methods agree, but that is not an independent market
+verification. The printed best/worst routes share the same first pool, and the scanner
+orders routes by first-pool groups, concentrating early windows. One final
+WETH/USDC pool returns only ~0.61 to ~0.87 USDC as its input WETH increases from
+~0.000716 to ~0.003313; this suggests, but does not prove, severe price impact.
+We must inspect actual state before attributing those losses to liquidity.
+
+`pool-impact-audit.py` reads the retained block, verifies its canonical hash,
+validates pool tokens/fee/factory and factory getPool, checks decimals, reads slot0
+and active liquidity, and obtains a fresh single-hop quote at that historical block.
+It calculates a token-normalized spot benchmark from sqrtPriceX96 independently of
+the quote output, deducts nominal fee only from that benchmark and reports the
+shortfall versus it. The benchmark is NOT an executable price or profit estimate.
+Active liquidity's raw value is not USD depth; tick distribution and actual fork
+execution remain necessary for complete execution analysis. No pool is blacklisted
+or safety threshold relaxed from these diagnostics alone.
+
+Maximum 48 HTTP attempts, no retries, no signing/approvals/transfers. Provider
+archive restrictions may block the audit; do not bypass identity/hash checks or
+blindly rerun quota failures. Results preserve completed hops on partial failure.
+
+```sh
+cd ~/Arbitrary
+../Arbitrary-own-capital-lab/.venv/bin/python \
+  ../Arbitrary-own-capital-lab/scripts/pool-impact-audit.py \
+  --config ../Arbitrary-own-capital-lab/config/app.yaml \
+  --report ../Arbitrary-own-capital-lab/data/capital-quotes-137-window2.json \
+  --amount 5 --out ../Arbitrary-own-capital-lab/data/pool-impact-137.json
+```
+
+The quote auditor also gains an opt-in `--diverse-starts` flag, interleaving first
+pool groups without losing/duplicating routes. It does not change the production
+worker. Offsets under this alternate ordering are not disjoint with the earlier
+original-order windows; restart at offset zero and report the ordering explicitly.
+Summaries now identify the first pool and hop fee tiers so identically named token
+paths are not confused. This improves sampling coverage, not expected returns.
+
+After adding pool-impact diagnostics and optional search diversity, all 171 Python
+tests passed, including 22 targeted quote/pool tests. Ruff and whitespace checks
+passed. No Solidity source changed in this follow-up; the prior 33 Solidity tests
+remain the latest contract run. No real RPC calls were made in development.

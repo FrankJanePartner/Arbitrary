@@ -74,7 +74,19 @@ async def compare_quote(qs, route, amount, block, tokens):
     return row
 
 
-async def audit(config, chain, amounts, route_count, offset, limit, rpc):
+def diverse_starts(routes):
+    """Interleave first-pool groups without dropping or duplicating any route."""
+    groups = {}
+    for route in routes:
+        first = route.hops[0]
+        groups.setdefault((first.router.lower(), first.pool.lower()), []).append(route)
+    result = []
+    for index in range(max((len(g) for g in groups.values()), default=0)):
+        result.extend(group[index] for group in groups.values() if index < len(group))
+    return result
+
+
+async def audit(config, chain, amounts, route_count, offset, limit, rpc, diverse=False):
     result = {"chain_id": chain.chain_id, "network": chain.name, "broadcast": False,
               "status": "BLOCKED", "routes": [], "gas_estimated": False,
               "executor_simulated": False, "funding_required": False,
@@ -100,6 +112,9 @@ async def audit(config, chain, amounts, route_count, offset, limit, rpc):
         pools = await discover_pools(chain, rpc, block)
         routes = [r for r in find_cycles(pools, chain_id=chain.chain_id)
                   if r.hops[0].token_in.lower() == token.address.lower()]
+        if diverse:
+            routes = diverse_starts(routes)
+        result['route_selection'] = 'diverse_first_pools' if diverse else 'original_order'
         selected = (routes + routes)[offset % len(routes):offset % len(routes) + min(route_count, len(routes))] if routes else []
         result.update(pools_found=len(pools), routes_found=len(routes),
                       routes_selected=len(selected), route_offset=offset,
@@ -138,14 +153,15 @@ async def main(args):
     rpc = from_config(chain, config)
     try:
         result = await audit(config, chain, args.amounts, args.routes, args.route_offset,
-                             args.rpc_limit, rpc)
+                             args.rpc_limit, rpc, args.diverse_starts)
     finally:
         await rpc.close()
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(result, indent=2) + '\n')
     compact = {k: v for k, v in result.items() if k != 'routes'}
-    compact['route_summary'] = [{"route": r['label'], "samples": [
+    compact['route_summary'] = [{"route": r['label'], "first_pool": r['route']['hops'][0]['pool'],
+        "hop_fees": [h['fee'] for h in r['route']['hops']], "samples": [
         {k: s.get(k) for k in ('input_token', 'batched_output_token', 'quoted_surplus_token',
                               'exact_match', 'status', 'reason')} for s in r['samples']]}
         for r in result['routes']]
@@ -159,6 +175,8 @@ if __name__ == '__main__':
     parser.add_argument('--amounts', nargs='+', default=['1','2','5'])
     parser.add_argument('--routes', type=int, default=4, choices=range(1,13))
     parser.add_argument('--route-offset', type=int, default=0)
+    parser.add_argument('--diverse-starts', action='store_true',
+                        help='Interleave different first pools; offsets use this alternate ordering')
     parser.add_argument('--rpc-limit', type=int, default=160, choices=range(20,301))
     parser.add_argument('--out', type=Path)
     args = parser.parse_args()
