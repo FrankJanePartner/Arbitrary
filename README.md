@@ -49,6 +49,7 @@ Customer profits, operator gas funds and merchant revenue have separate addresse
 - [MVP specification and implementation plan](docs/MVP_IMPLEMENTATION_PLAN.md)
 - [Execution checklist](docs/EXECUTION_CHECKLIST.md)
 - [Integration evidence](docs/INTEGRATION_MATRIX.md)
+- [Bounded own-capital research and funding blockers](docs/OWN_CAPITAL_EXPANSION_2026-12-17.md)
 
 No private keys or RPC secrets belong in this repository. No profitability guarantee or independent security audit is claimed.
 

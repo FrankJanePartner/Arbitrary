@@ -1,0 +1,355 @@
+{
+  "schema": 1,
+  "reviewed_at": "2026-12-16",
+  "warning": "Documentary identity only. Runtime identity, liquidity, token behavior and simulation remain mandatory.",
+  "chains": {
+    "1": {
+      "tokens": [
+        {
+          "symbol": "DAI",
+          "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "decimals": 18,
+          "behavior": "standard_review_required",
+          "sources": [
+            "https://raw.githubusercontent.com/bgd-labs/aave-address-book/main/src/AaveV3Ethereum.sol"
+          ]
+        },
+        {
+          "symbol": "WBTC",
+          "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+          "decimals": 8,
+          "behavior": "standard_review_required",
+          "sources": [
+            "https://raw.githubusercontent.com/bgd-labs/aave-address-book/main/src/AaveV3Ethereum.sol"
+          ]
+        }
+      ],
+      "venues": [
+        {
+          "name": "SushiV2",
+          "kind": 0,
+          "factory": "0xC0AEe478e3658e2610c5F7A4A2E1777cE9e4f2Ac",
+          "router": "0xd9e1cE17f2641f24aE83637ab66a2cca9C378B9F",
+          "sources": [
+            "https://raw.githubusercontent.com/sushiswap/v2-core/master/deployments/ethereum/UniswapV2Factory.json",
+            "https://raw.githubusercontent.com/sushiswap/v2-core/master/deployments/ethereum/UniswapV2Router02.json"
+          ]
+        },
+        {
+          "name": "SushiV3",
+          "kind": 1,
+          "factory": "0xbACEB8eC6b9355Dfc0269C18bac9d6E2Bdc29C4F",
+          "router": "0x2E6cd2d30aa43f40aa81619ff4b6E0a41479B13F",
+          "quoter": "0x64e8802FE490fa7cc61d3463958199161Bb608A7",
+          "fee_tiers": [
+            100,
+            500,
+            3000,
+            10000
+          ],
+          "sources": [
+            "https://raw.githubusercontent.com/sushiswap/v3-core/master/deployments/ethereum/UniswapV3Factory.json",
+            "https://raw.githubusercontent.com/sushiswap/v3-periphery/master/deployments/ethereum/SwapRouter.json",
+            "https://raw.githubusercontent.com/sushiswap/v3-periphery/master/deployments/ethereum/QuoterV2.json"
+          ]
+        }
+      ]
+    },
+    "10": {
+      "tokens": [
+        {
+          "symbol": "DAI",
+          "address": "0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1",
+          "decimals": 18,
+          "behavior": "standard_review_required",
+          "sources": [
+            "https://raw.githubusercontent.com/bgd-labs/aave-address-book/main/src/AaveV3Optimism.sol"
+          ]
+        },
+        {
+          "symbol": "WBTC",
+          "address": "0x68f180fcCe6836688e9084f035309E29Bf0A2095",
+          "decimals": 8,
+          "behavior": "standard_review_required",
+          "sources": [
+            "https://raw.githubusercontent.com/bgd-labs/aave-address-book/main/src/AaveV3Optimism.sol"
+          ]
+        }
+      ],
+      "venues": [
+        {
+          "name": "SushiV2",
+          "kind": 0,
+          "factory": "0xFbc12984689e5f15626Bad03Ad60160Fe98B303C",
+          "router": "0x2ABf469074dc0b54d793850807E6eb5Faf2625b1",
+          "sources": [
+            "https://raw.githubusercontent.com/sushiswap/v2-core/master/deployments/optimism/UniswapV2Factory.json",
+            "https://raw.githubusercontent.com/sushiswap/v2-core/master/deployments/optimism/UniswapV2Router02.json"
+          ]
+        },
+        {
+          "name": "SushiV3",
+          "kind": 1,
+          "factory": "0x9c6522117e2ed1fE5bdb72bb0eD5E3f2bdE7DBe0",
+          "router": "0x8c32Fd078B89Eccb06B40289A539D84A4aA9FDA6",
+          "quoter": "0xb1E835Dc2785b52265711e17fCCb0fd018226a6e",
+          "fee_tiers": [
+            100,
+            500,
+            3000,
+            10000
+          ],
+          "sources": [
+            "https://raw.githubusercontent.com/sushiswap/v3-core/master/deployments/optimism/UniswapV3Factory.json",
+            "https://raw.githubusercontent.com/sushiswap/v3-periphery/master/deployments/optimism/SwapRouter.json",
+            "https://raw.githubusercontent.com/sushiswap/v3-periphery/master/deployments/optimism/QuoterV2.json"
+          ]
+        }
+      ]
+    },
+    "137": {
+      "tokens": [
+        {
+          "symbol": "DAI",
+          "address": "0x8f3Cf7ad23Cd3CaDbD9735AFf958023239c6A063",
+          "decimals": 18,
+          "behavior": "standard_review_required",
+          "sources": [
+            "https://raw.githubusercontent.com/bgd-labs/aave-address-book/main/src/AaveV3Polygon.sol"
+          ]
+        },
+        {
+          "symbol": "WBTC",
+          "address": "0x1BFD67037B42Cf73acF2047067bd4F2C47D9BfD6",
+          "decimals": 8,
+          "behavior": "standard_review_required",
+          "sources": [
+            "https://raw.githubusercontent.com/bgd-labs/aave-address-book/main/src/AaveV3Polygon.sol"
+          ]
+        }
+      ],
+      "venues": [
+        {
+          "name": "SushiV2",
+          "kind": 0,
+          "factory": "0xc35DADB65012eC5796536bD9864eD8773aBc74C4",
+          "router": "0x1b02dA8Cb0d097eB8D57A175b88c7D8b47997506",
+          "sources": [
+            "https://raw.githubusercontent.com/sushiswap/v2-core/master/deployments/matic/UniswapV2Factory.json",
+            "https://raw.githubusercontent.com/sushiswap/v2-core/master/deployments/matic/UniswapV2Router02.json"
+          ]
+        },
+        {
+          "name": "SushiV3",
+          "kind": 1,
+          "factory": "0x917933899c6a5F8E37F31E19f92CdBFF7e8FF0e2",
+          "router": "0x0aF89E1620b96170e2a9D0b68fEebb767eD044c3",
+          "quoter": "0xb1E835Dc2785b52265711e17fCCb0fd018226a6e",
+          "fee_tiers": [
+            100,
+            500,
+            3000,
+            10000
+          ],
+          "sources": [
+            "https://raw.githubusercontent.com/sushiswap/v3-core/master/deployments/polygon/UniswapV3Factory.json",
+            "https://raw.githubusercontent.com/sushiswap/v3-periphery/master/deployments/polygon/SwapRouter.json",
+            "https://raw.githubusercontent.com/sushiswap/v3-periphery/master/deployments/polygon/QuoterV2.json"
+          ]
+        }
+      ]
+    },
+    "43114": {
+      "tokens": [
+        {
+          "symbol": "DAI.e",
+          "address": "0xd586E7F844cEa2F87f50152665BCbc2C279D8d70",
+          "decimals": 18,
+          "behavior": "standard_review_required",
+          "sources": [
+            "https://raw.githubusercontent.com/bgd-labs/aave-address-book/main/src/AaveV3Avalanche.sol"
+          ]
+        },
+        {
+          "symbol": "BTC.b",
+          "address": "0x152b9d0FdC40C096757F570A51E494bd4b943E50",
+          "decimals": 8,
+          "behavior": "standard_review_required",
+          "sources": [
+            "https://raw.githubusercontent.com/bgd-labs/aave-address-book/main/src/AaveV3Avalanche.sol"
+          ]
+        }
+      ],
+      "venues": [
+        {
+          "name": "SushiV2",
+          "kind": 0,
+          "factory": "0xc35DADB65012eC5796536bD9864eD8773aBc74C4",
+          "router": "0x1b02dA8Cb0d097eB8D57A175b88c7D8b47997506",
+          "sources": [
+            "https://raw.githubusercontent.com/sushiswap/v2-core/master/deployments/avalanche/UniswapV2Factory.json",
+            "https://raw.githubusercontent.com/sushiswap/v2-core/master/deployments/avalanche/UniswapV2Router02.json"
+          ]
+        },
+        {
+          "name": "SushiV3",
+          "kind": 1,
+          "factory": "0x3e603C14aF37EBdaD31709C4f848Fc6aD5BEc715",
+          "router": "0x8E4638eefee96732C56291fBF48bBB98725c6b31",
+          "quoter": "0xb1E835Dc2785b52265711e17fCCb0fd018226a6e",
+          "fee_tiers": [
+            100,
+            500,
+            3000,
+            10000
+          ],
+          "sources": [
+            "https://raw.githubusercontent.com/sushiswap/v3-core/master/deployments/avalanche/UniswapV3Factory.json",
+            "https://raw.githubusercontent.com/sushiswap/v3-periphery/master/deployments/avalanche/SwapRouter.json",
+            "https://raw.githubusercontent.com/sushiswap/v3-periphery/master/deployments/avalanche/QuoterV2.json"
+          ]
+        }
+      ]
+    },
+    "8453": {
+      "tokens": [
+        {
+          "symbol": "DAI",
+          "address": "0x50c5725949A6F0c72E6C4a641F24049A917DB0Cb",
+          "decimals": 18,
+          "behavior": "standard_review_required",
+          "sources": [
+            "https://raw.githubusercontent.com/ethereum-optimism/ethereum-optimism.github.io/master/data/DAI/data.json"
+          ]
+        },
+        {
+          "symbol": "USDbC",
+          "address": "0xd9aAEc86B65D86f6A7B5B1b0c42FFA531710b6CA",
+          "decimals": 6,
+          "behavior": "standard_review_required",
+          "sources": [
+            "https://raw.githubusercontent.com/ethereum-optimism/ethereum-optimism.github.io/master/data/BridgedUSDC/data.json"
+          ]
+        }
+      ],
+      "venues": [
+        {
+          "name": "SushiV2",
+          "kind": 0,
+          "factory": "0x71524B4f93c58fcbF659783284E38825f0622859",
+          "router": "0x6BDED42c6DA8FBf0d2bA55B2fa120C5e0c8D7891",
+          "sources": [
+            "https://raw.githubusercontent.com/sushiswap/v2-core/master/deployments/base/UniswapV2Factory.json",
+            "https://raw.githubusercontent.com/sushiswap/v2-core/master/deployments/base/UniswapV2Router02.json"
+          ]
+        },
+        {
+          "name": "SushiV3",
+          "kind": 1,
+          "factory": "0xc35dadb65012ec5796536bd9864ed8773abc74c4",
+          "router": "0xFB7eF66a7e61224DD6FcD0D7d9C3be5C8B049b9f",
+          "quoter": "0xb1E835Dc2785b52265711e17fCCb0fd018226a6e",
+          "fee_tiers": [
+            100,
+            500,
+            3000,
+            10000
+          ],
+          "sources": [
+            "https://raw.githubusercontent.com/sushiswap/v3-core/master/deployments/base/UniswapV3Factory.json",
+            "https://raw.githubusercontent.com/sushiswap/v3-periphery/master/deployments/base/SwapRouter.json",
+            "https://raw.githubusercontent.com/sushiswap/v3-periphery/master/deployments/base/QuoterV2.json"
+          ]
+        },
+        {
+          "name": "PancakeV3",
+          "kind": 1,
+          "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+          "router": "0x1b81D678ffb9C0263b24A97847620C99d213eB14",
+          "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997",
+          "fee_tiers": [
+            100,
+            500,
+            2500,
+            10000
+          ],
+          "sources": [
+            "https://developer.pancakeswap.finance/contracts/v3/addresses",
+            "https://raw.githubusercontent.com/pancakeswap/pancake-v3-contracts/main/projects/v3-periphery/contracts/interfaces/ISwapRouter.sol",
+            "https://raw.githubusercontent.com/pancakeswap/pancake-v3-contracts/main/projects/v3-periphery/contracts/interfaces/IQuoterV2.sol"
+          ]
+        }
+      ]
+    },
+    "42161": {
+      "tokens": [
+        {
+          "symbol": "DAI",
+          "address": "0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1",
+          "decimals": 18,
+          "behavior": "standard_review_required",
+          "sources": [
+            "https://raw.githubusercontent.com/sushiswap/list/master/lists/token-lists/default-token-list/tokens/arbitrum.json"
+          ]
+        },
+        {
+          "symbol": "USDC.e",
+          "address": "0xFF970A61A04b1cA14834A43f5dE4533eBDDB5CC8",
+          "decimals": 6,
+          "behavior": "standard_review_required",
+          "sources": [
+            "https://raw.githubusercontent.com/sushiswap/list/master/lists/token-lists/default-token-list/tokens/arbitrum.json"
+          ]
+        }
+      ],
+      "venues": [
+        {
+          "name": "SushiV2",
+          "kind": 0,
+          "factory": "0xc35DADB65012eC5796536bD9864eD8773aBc74C4",
+          "router": "0x1b02dA8Cb0d097eB8D57A175b88c7D8b47997506",
+          "sources": [
+            "https://raw.githubusercontent.com/sushiswap/v2-core/master/deployments/arbitrum/UniswapV2Factory.json",
+            "https://raw.githubusercontent.com/sushiswap/v2-core/master/deployments/arbitrum/UniswapV2Router02.json"
+          ]
+        },
+        {
+          "name": "SushiV3",
+          "kind": 1,
+          "factory": "0x1af415a1eba07a4986a52b6f2e7de7003d82231e",
+          "router": "0x8A21F6768C1f8075791D08546Dadf6daA0bE820c",
+          "quoter": "0x0524E833cCD057e4d7A296e3aaAb9f7675964Ce1",
+          "fee_tiers": [
+            100,
+            500,
+            3000,
+            10000
+          ],
+          "sources": [
+            "https://raw.githubusercontent.com/sushiswap/v3-core/master/deployments/arbitrum/UniswapV3Factory.json",
+            "https://raw.githubusercontent.com/sushiswap/v3-periphery/master/deployments/arbitrum/SwapRouter.json",
+            "https://raw.githubusercontent.com/sushiswap/v3-periphery/master/deployments/arbitrum/QuoterV2.json"
+          ]
+        },
+        {
+          "name": "PancakeV3",
+          "kind": 1,
+          "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+          "router": "0x1b81D678ffb9C0263b24A97847620C99d213eB14",
+          "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997",
+          "fee_tiers": [
+            100,
+            500,
+            2500,
+            10000
+          ],
+          "sources": [
+            "https://developer.pancakeswap.finance/contracts/v3/addresses",
+            "https://raw.githubusercontent.com/pancakeswap/pancake-v3-contracts/main/projects/v3-periphery/contracts/interfaces/ISwapRouter.sol",
+            "https://raw.githubusercontent.com/pancakeswap/pancake-v3-contracts/main/projects/v3-periphery/contracts/interfaces/IQuoterV2.sol"
+          ]
+        }
+      ]
+    }
+  }
+}

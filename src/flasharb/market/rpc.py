@@ -67,8 +67,10 @@ class RpcClient:
         self.max_attempts = max_attempts
         self.session_call_limit = None
         self._session_calls = 0
-        # calls counts actual HTTP request attempts, including provider retries.
+        # calls counts JSON-RPC request items, including provider retries.
         self.calls = 0
+        self.http_attempts = 0
+        self.batch_http_attempts = 0
         self.successful_calls = 0
         self.failed_calls = 0
         self.retries = 0
@@ -115,7 +117,10 @@ class RpcClient:
             "limit": self.daily_calls,
             "remaining": max(0, self.daily_calls - used),
             "resets_at": self.quota_reset_timestamp(day),
-            "http_attempts": self.calls,
+            "http_attempts": self.http_attempts,
+            "request_units": self._session_calls,
+            "quota_unit": "JSON-RPC items, including retries",
+            "batch_http_attempts": self.batch_http_attempts,
             "successful": self.successful_calls,
             "failed": self.failed_calls,
             "retries": self.retries,
@@ -124,9 +129,11 @@ class RpcClient:
             "methods": dict(self.methods),
         }
 
-    async def _reserve_request(self, method):
+    async def _reserve_request(self, method, methods=None):
+        methods = methods or [method]
+        count = len(methods)
         async with self._lock:
-            if self.session_call_limit is not None and self._session_calls >= self.session_call_limit:
+            if self.session_call_limit is not None and self._session_calls + count > self.session_call_limit:
                 raise RpcQuotaExceeded("RPC session request limit reached")
             if self.store is not None:
                 cooldown = self.store.get_state(f"rpc-cooldown:{self.chain_id}", {})
@@ -148,16 +155,16 @@ class RpcClient:
                 with self.store.atomic():
                     key = f"rpc-quota:{self.chain_id}:{day}"
                     used = self.store.get_state(key, 0)
-                    if used >= self.daily_calls:
+                    if used + count > self.daily_calls:
                         raise RpcQuotaExceeded("RPC daily request limit reached")
-                    self.store.set_state(key, used + 1)
-            elif self.calls >= self.daily_calls:
+                    self.store.set_state(key, used + count)
+            elif self.calls + count > self.daily_calls:
                 raise RpcQuotaExceeded("RPC daily request limit reached")
             await asyncio.sleep(max(0, self._next - time.monotonic()))
-            self._next = time.monotonic() + 1 / self.rps
-            self.calls += 1
-            self._session_calls += 1
-            self.methods[method] += 1
+            self._next = time.monotonic() + count / self.rps
+            self.calls += count
+            self._session_calls += count
+            self.methods.update(methods)
 
     async def _backoff(self, delay):
         self.retries += 1
@@ -180,6 +187,7 @@ class RpcClient:
         for attempt in range(self.max_attempts):
             await self._reserve_request(method)
             try:
+                self.http_attempts += 1
                 response = await self.client.post(
                     self._url,
                     json={"jsonrpc": "2.0", "id": self.calls, "method": method, "params": params},
@@ -268,6 +276,65 @@ class RpcClient:
                     self.last_error = "provider_transport_or_response_error"
                     raise RpcError(f"{method} unavailable after {self.max_attempts} attempts") from None
                 await self._backoff(_retry_delay(attempt))
+
+    async def batch_calls(self, requests):
+        """Opt-in bounded read batch. Every item consumes quota; no implicit retry/fallback."""
+        allowed = {"eth_chainId", "eth_blockNumber", "eth_getBlockByNumber", "eth_getBlockByHash",
+                   "eth_getCode", "eth_getBalance", "eth_getStorageAt", "eth_call",
+                   "eth_estimateGas", "eth_getTransactionCount", "eth_gasPrice",
+                   "eth_maxPriorityFeePerGas", "eth_getTransactionReceipt"}
+        if not 1 <= len(requests) <= 20 or any(m not in allowed for m, _ in requests):
+            raise ValueError("batch requires one to twenty allowlisted read methods")
+        await self._reserve_request("batch", [method for method, _ in requests])
+        self.http_attempts += 1
+        self.batch_http_attempts += 1
+        payload = [{"jsonrpc": "2.0", "id": i, "method": method, "params": params}
+                   for i, (method, params) in enumerate(requests)]
+        try:
+            response = await self.client.post(self._url, json=payload)
+            try:
+                body = response.json()
+            except ValueError:
+                if response.status_code != 429:
+                    raise
+                body = {}
+            errors = [x.get("error", {}) for x in (body if isinstance(body, list) else [body])
+                      if isinstance(x, dict) and isinstance(x.get("error"), dict)]
+            for error in errors:
+                message = str(error.get("message", "")).lower()
+                if any(s in message for s in ("daily", "monthly", "quota", "credits exhausted",
+                        "credits exceeded", "request limit reached", "request limit exceeded",
+                        "compute units exceeded")):
+                    delay = max(3600, _retry_delay(0, response.headers))
+                    self._cooldown(delay, quota=True)
+                    raise RpcProviderQuotaExceeded("RPC provider quota exhausted", delay)
+            if response.status_code == 429 or any(
+                x.get("code") in (-32005, -32016, 429) or "rate limit" in str(x.get("message", "")).lower()
+                for x in errors
+            ):
+                self.rate_limited_calls += len(requests)
+                delay = max(30, _retry_delay(0, response.headers))
+                self._cooldown(delay)
+                raise RpcRateLimited("RPC read batch rate limited", delay)
+            if response.status_code != 200:
+                raise RpcError(f"RPC batch rejected (HTTP {response.status_code})")
+            if not isinstance(body, list) or len(body) != len(payload):
+                raise RpcError("RPC batch response shape mismatch")
+            by_id = {}
+            for item in body:
+                if (not isinstance(item, dict) or type(item.get("id")) is not int
+                        or item["id"] not in range(len(payload)) or item["id"] in by_id
+                        or "error" in item or "result" not in item):
+                    raise RpcError("RPC batch result rejected or IDs mismatch")
+                by_id[item["id"]] = item["result"]
+            self.successful_calls += len(requests)
+            return [by_id[i] for i in range(len(payload))]
+        except RpcError:
+            self.failed_calls += len(requests)
+            raise
+        except (httpx.HTTPError, ValueError, KeyError, TypeError):
+            self.failed_calls += len(requests)
+            raise RpcError("RPC batch transport or response failure") from None
 
     async def contract_call(self, to, signature, types, args, outputs, block="latest"):
         data = Web3.keccak(text=signature)[:4] + encode(types, args)

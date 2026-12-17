@@ -1,6 +1,16 @@
 from math import isqrt
+from decimal import Decimal
 
 from ..strategy.economics import evaluate_profit
+
+
+def validate_lab_policy(policy):
+    if (policy.min_profit_usd < Decimal("0.25")
+            or policy.safety_buffer_usd < Decimal("0.10")
+            or policy.max_tx_usd > Decimal("0.10")
+            or policy.daily_usd > Decimal("1")
+            or policy.global_daily_usd > Decimal("1")):
+        raise ValueError("laboratory_policy_safeguards_weakened")
 
 
 def available_sizes(balance, reserved, max_trade, min_trade):

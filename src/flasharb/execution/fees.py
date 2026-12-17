@@ -13,13 +13,15 @@ def budget_native_usd(metadata):
     return max(point, upper)
 
 
-async def estimate_fees(tx, chain, rpc, block="latest"):
+async def estimate_fees(tx, chain, rpc, block="latest", fee_snapshot=None):
     gas = int(
         await rpc.call("eth_estimateGas", [tx, hex(block) if isinstance(block, int) else block]), 16
     )
     gas = (gas * 125 + 99) // 100
-    price = int(await rpc.call("eth_gasPrice", []), 16)
-    tip = int(await rpc.call("eth_maxPriorityFeePerGas", []), 16)
+    price = (fee_snapshot["price"] if fee_snapshot is not None
+             else int(await rpc.call("eth_gasPrice", []), 16))
+    tip = (fee_snapshot["tip"] if fee_snapshot is not None
+           else int(await rpc.call("eth_maxPriorityFeePerGas", []), 16))
     max_fee = max(1, price * 2 + tip)
     components = {"execution_max": gas * max_fee}
     # Arbitrum eth_estimateGas already includes the L1 posting charge in gas units.

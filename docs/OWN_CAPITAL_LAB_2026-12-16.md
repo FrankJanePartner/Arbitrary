@@ -1,5 +1,9 @@
 # Own-capital laboratory — 16 December 2026
 
+The [17 December expansion](OWN_CAPITAL_EXPANSION_2026-12-17.md) adds a separate
+reviewed market catalog, bounded multi-network observation and unsigned real-state
+candidate validation. The original evidence below remains unchanged.
+
 This branch extends the December 14 quote-evidence work. It is a local testing
 laboratory, not a deployed or ready-to-run self-funded trading service. No secrets,
 production data, deployed flash-loan executors or VPS processes were changed.
