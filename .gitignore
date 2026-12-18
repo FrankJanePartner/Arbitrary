@@ -8,6 +8,8 @@ __pycache__/
 node_modules/
 contracts/out/
 contracts/cache/
+contracts/out-fork/
+contracts/cache-fork/
 data/
 *.db*
 *.keystore.json

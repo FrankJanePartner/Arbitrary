@@ -1,0 +1,22 @@
+{
+  "chain_id": 43114,
+  "status": "ADMINISTRATIVE_FORK_PASS",
+  "signed": false,
+  "broadcast": false,
+  "synthetic_funding": true,
+  "market_prices_modified": false,
+  "trade_executed": false,
+  "live_ready": false,
+  "trade_blocker": "administrative_check_only_no_positive_route_supplied",
+  "security_review_required": true,
+  "historical": false,
+  "cases": [
+    "[PASS] testForkAdministrativeReadiness()"
+  ],
+  "block": 103376429,
+  "block_hash": "0xce9bdb6ecb2e789a24626891b8215a7ae1949ed5fcd6728a5563be96dd538bf0",
+  "checked_at": 1797522509,
+  "canonical_unchanged": true,
+  "requests": 45,
+  "request_limit": 200
+}

@@ -60,7 +60,7 @@ class RpcSettings(Model):
 
 class Venue(Model):
     name: str
-    kind: Literal[0, 1, 2]  # 0=V2, 1=V3 original router, 2=V3 SwapRouter02
+    kind: Literal[0, 1, 2, 3]  # 3=own-capital Base Aerodrome classic only
     factory: str
     router: str
     quoter: str | None = None
@@ -133,7 +133,7 @@ class AppConfig(Model):
 
 
 class Hop(Model):
-    kind: Literal[0, 1, 2]
+    kind: Literal[0, 1, 2, 3]
     router: str
     pool: str
     token_in: str

@@ -1,0 +1,30 @@
+{
+  "chain_id": 8453,
+  "status": "AERODROME_FORK_PASS",
+  "signed": false,
+  "broadcast": false,
+  "router": "0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43",
+  "factory": "0x420DD381b31aEf6683db6B902084cB0FFECe40Da",
+  "route": "native_USDC_WETH_native_USDC_volatile",
+  "input_usdc_units": 1000000,
+  "synthetic_funding": true,
+  "market_prices_modified": false,
+  "trade_executed": false,
+  "live_ready": false,
+  "trade_blocker": "no_positive_profitability_claim",
+  "security_review_required": true,
+  "historical": true,
+  "cases": [
+    "[PASS] testRealClassicSwapAndUnprofitableExecutorRollback()"
+  ],
+  "block": 71662726,
+  "block_hash": "0xba58c16ad7282527883e1958fb00bb0e6b32e6f8b4108a8286a4b2b0c5f20eaa",
+  "checked_at": 1797523521,
+  "synthetic_funding_source": "0x4e65fe4dba92790696d040ac24aa414708f5c0ab",
+  "canonical_unchanged": true,
+  "fork_swaps_executed": true,
+  "liquidity_verified_at_block": true,
+  "profitable_execution": false,
+  "requests": 11,
+  "request_limit": 200
+}

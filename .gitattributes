@@ -2,3 +2,4 @@
 config/chains/*.yaml text eol=lf
 config/oracle-feeds.yaml text eol=lf
 config/registry.lock.json text eol=lf
+config/lab/*.json text eol=lf
