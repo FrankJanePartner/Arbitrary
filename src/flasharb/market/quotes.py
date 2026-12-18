@@ -47,7 +47,20 @@ class QuoteService:
         if cacheable and key in self._search_cache:
             self.segment_cache_hits += 1
             return self._search_cache[key]
-        if segment[0].kind == 0:
+        if segment[0].kind == 3:
+            if self.config.chain_id != 8453 or any(h.fee not in (0,1) for h in segment):
+                raise ValueError("unsupported Aerodrome route")
+            from ..own_capital.market import validate_aerodrome
+            validate_aerodrome(self.config.chain_id,venue.router,venue.factory)
+            result = await self.rpc.contract_call(venue.router,
+                "getAmountsOut(uint256,(address,address,bool,address)[])",
+                ["uint256","(address,address,bool,address)[]"],
+                [current,[(h.token_in,h.token_out,bool(h.fee),venue.factory) for h in segment]],
+                ["uint256[]"],block)
+            if len(result[0]) != len(segment)+1 or result[0][0] != current:
+                raise ValueError("malformed Aerodrome quote")
+            output = result[0][-1]
+        elif segment[0].kind == 0:
             result = await self.rpc.contract_call(
                 venue.router, "getAmountsOut(uint256,address[])",
                 ["uint256", "address[]"],
@@ -84,7 +97,9 @@ class QuoteService:
         outputs = []
         for hop in route.hops:
             venue = next(v for v in self.config.venues if v.router.lower() == hop.router.lower())
-            if venue.kind:
+            if venue.kind == 3:
+                current = await self._search_segment(venue,[hop],current,block)
+            elif venue.kind:
                 if not venue.quoter:
                     raise ValueError("missing verified quoter")
                 result = await self.rpc.contract_call(

@@ -1,0 +1,1943 @@
+{
+  "requests": 188,
+  "samples": 32,
+  "cap": 360,
+  "broadcast": false,
+  "chains": [
+    {
+      "source_commit": "6e81404",
+      "source_file": "data/own-capital-lab/1797506654139071615-8453-cycle-0-ea81ed0f.json",
+      "chain_id": 8453,
+      "network": "Base",
+      "broadcast": false,
+      "live_ready": false,
+      "realized_profitable": false,
+      "status": "COMPLETED",
+      "pools": [
+        {
+          "address": "0x7b0167b54294f8fe6b14aaf70cc934d0d4f3f8db",
+          "token0": "0x50c5725949a6f0c72e6c4a641f24049a917db0cb",
+          "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "venue": {
+            "name": "SushiV3",
+            "kind": 1,
+            "factory": "0xc35DADB65012eC5796536bD9864eD8773aBc74C4",
+            "router": "0xFB7eF66a7e61224DD6FcD0D7d9C3be5C8B049b9f",
+            "quoter": "0xb1E835Dc2785b52265711e17fCCb0fd018226a6e",
+            "fee_tiers": [
+              100,
+              500,
+              3000,
+              10000
+            ]
+          },
+          "fee": 500
+        },
+        {
+          "address": "0xe63174bc0ee37b76d28956b680af6ba4c508f48a",
+          "token0": "0x50c5725949a6f0c72e6c4a641f24049a917db0cb",
+          "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "venue": {
+            "name": "Uniswap V3",
+            "kind": 2,
+            "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+            "router": "0x2626664c2603336E57B271c5C0b26F421741e481",
+            "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a",
+            "fee_tiers": [
+              100,
+              500,
+              3000,
+              10000
+            ]
+          },
+          "fee": 3000
+        },
+        {
+          "address": "0xf336d4b2cae611133bb72ba6f68f73d12b160a48",
+          "token0": "0x50c5725949a6f0c72e6c4a641f24049a917db0cb",
+          "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "venue": {
+            "name": "SushiV3",
+            "kind": 1,
+            "factory": "0xc35DADB65012eC5796536bD9864eD8773aBc74C4",
+            "router": "0xFB7eF66a7e61224DD6FcD0D7d9C3be5C8B049b9f",
+            "quoter": "0xb1E835Dc2785b52265711e17fCCb0fd018226a6e",
+            "fee_tiers": [
+              100,
+              500,
+              3000,
+              10000
+            ]
+          },
+          "fee": 3000
+        }
+      ],
+      "pool_outcomes": [
+        {
+          "venue": "SushiV3",
+          "token0": "USDC",
+          "token1": "DAI",
+          "fee": 500,
+          "outcome": "ACCEPTED",
+          "reason": "verified"
+        },
+        {
+          "venue": "PancakeV3",
+          "token0": "USDC",
+          "token1": "DAI",
+          "fee": 500,
+          "outcome": "FILTERED",
+          "reason": "no_active_liquidity_or_locked"
+        },
+        {
+          "venue": "Uniswap V3",
+          "token0": "USDC",
+          "token1": "DAI",
+          "fee": 3000,
+          "outcome": "ACCEPTED",
+          "reason": "verified"
+        },
+        {
+          "venue": "SushiV3",
+          "token0": "USDC",
+          "token1": "DAI",
+          "fee": 3000,
+          "outcome": "ACCEPTED",
+          "reason": "verified"
+        },
+        {
+          "venue": "PancakeV3",
+          "token0": "USDC",
+          "token1": "DAI",
+          "fee": 2500,
+          "outcome": "FILTERED",
+          "reason": "pool_absent"
+        },
+        {
+          "venue": "Uniswap V3",
+          "token0": "USDC",
+          "token1": "DAI",
+          "fee": 10000,
+          "outcome": "FILTERED",
+          "reason": "no_active_liquidity_or_locked"
+        }
+      ],
+      "routes": [
+        {
+          "route_id": "b860bb62d9d2818f8b393e4c3cc915829ef7e17f85e0b438e976146d0a2f9e02",
+          "route": {
+            "chain_id": 8453,
+            "hops": [
+              {
+                "kind": 1,
+                "router": "0xFB7eF66a7e61224DD6FcD0D7d9C3be5C8B049b9f",
+                "pool": "0x7b0167b54294f8fe6b14aaf70cc934d0d4f3f8db",
+                "token_in": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                "token_out": "0x50c5725949a6f0c72e6c4a641f24049a917db0cb",
+                "fee": 500,
+                "min_out": 0
+              },
+              {
+                "kind": 2,
+                "router": "0x2626664c2603336E57B271c5C0b26F421741e481",
+                "pool": "0xe63174bc0ee37b76d28956b680af6ba4c508f48a",
+                "token_in": "0x50c5725949a6f0c72e6c4a641f24049a917db0cb",
+                "token_out": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                "fee": 3000,
+                "min_out": 0
+              }
+            ]
+          },
+          "samples": [
+            {
+              "amount_in_raw": "1000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "82290",
+              "surplus_token": "-0.91771",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-1.0637740877436411705652",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388262,
+                "expected_net_usd": "-1.0637740877436411705652",
+                "gas_usd": "1.4660052E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-0.9175513095868",
+                "flash_loan_fee_usd": "0E-8",
+                "merchant_fee_usd": "0E-8",
+                "slippage_allowance_usd": "0.00034521267749970456",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1408.5148",
+                  "native_usd_upper": "1466.0052",
+                  "loan_usd_lower": "0.9498357260",
+                  "loan_usd_upper": "1.0498184340"
+                },
+                "oracle_uncertainty_usd": "0.04587756547934",
+                "gas_valuation_buffer_usd": "2.87452E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "5000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "88112",
+              "surplus_token": "-4.911888",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-5.2569602045444124715732",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388288,
+                "expected_net_usd": "-5.2569602045444124715732",
+                "gas_usd": "1.4660052E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-4.91103863632704",
+                "flash_loan_fee_usd": "0E-8",
+                "merchant_fee_usd": "0E-8",
+                "slippage_allowance_usd": "0.000369636401019005568",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1408.5148",
+                  "native_usd_upper": "1466.0052",
+                  "loan_usd_lower": "0.9498357260",
+                  "loan_usd_upper": "1.0498184340"
+                },
+                "oracle_uncertainty_usd": "0.245551931816352",
+                "gas_valuation_buffer_usd": "2.87452E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "10000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "88898",
+              "surplus_token": "-9.911102",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-10.5052305145838158110772",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388292,
+                "expected_net_usd": "-10.5052305145838158110772",
+                "gas_usd": "1.4660052E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-9.90938817224216",
+                "flash_loan_fee_usd": "0E-8",
+                "merchant_fee_usd": "0E-8",
+                "slippage_allowance_usd": "0.000372933729546345072",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1408.5148",
+                  "native_usd_upper": "1466.0052",
+                  "loan_usd_lower": "0.9498357260",
+                  "loan_usd_upper": "1.0498184340"
+                },
+                "oracle_uncertainty_usd": "0.495469408612108",
+                "gas_valuation_buffer_usd": "2.87452E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "25000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "89377",
+              "surplus_token": "-24.910623",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-26.2520061709945972355332",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388294,
+                "expected_net_usd": "-26.2520061709945972355332",
+                "gas_usd": "1.4660052E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-24.90631545507084",
+                "flash_loan_fee_usd": "0E-8",
+                "merchant_fee_usd": "0E-8",
+                "slippage_allowance_usd": "0.000374943170213769528",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1408.5148",
+                  "native_usd_upper": "1466.0052",
+                  "loan_usd_lower": "0.9498357260",
+                  "loan_usd_upper": "1.0498184340"
+                },
+                "oracle_uncertainty_usd": "1.245315772753542",
+                "gas_valuation_buffer_usd": "2.87452E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "50000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "89537",
+              "surplus_token": "-49.910463",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-52.4972997212570711977732",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388295,
+                "expected_net_usd": "-52.4972997212570711977732",
+                "gas_usd": "1.4660052E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-49.90183248273804",
+                "flash_loan_fee_usd": "0E-8",
+                "merchant_fee_usd": "0E-8",
+                "slippage_allowance_usd": "0.000375614382127731768",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1408.5148",
+                  "native_usd_upper": "1466.0052",
+                  "loan_usd_lower": "0.9498357260",
+                  "loan_usd_upper": "1.0498184340"
+                },
+                "oracle_uncertainty_usd": "2.495091624136902",
+                "gas_valuation_buffer_usd": "2.87452E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "100000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "89618",
+              "surplus_token": "-99.910382",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-104.9881367257649486411572",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388295,
+                "expected_net_usd": "-104.9881367257649486411572",
+                "gas_usd": "1.4660052E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-99.89310549674456",
+                "flash_loan_fee_usd": "0E-8",
+                "merchant_fee_usd": "0E-8",
+                "slippage_allowance_usd": "0.000375954183159175152",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1408.5148",
+                  "native_usd_upper": "1466.0052",
+                  "loan_usd_lower": "0.9498357260",
+                  "loan_usd_upper": "1.0498184340"
+                },
+                "oracle_uncertainty_usd": "4.994655274837228",
+                "gas_valuation_buffer_usd": "2.87452E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "250000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "89666",
+              "surplus_token": "-249.910334",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-262.4608516358436908298292",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388295,
+                "expected_net_usd": "-262.4608516358436908298292",
+                "gas_usd": "1.4660052E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-249.86711950504472",
+                "flash_loan_fee_usd": "0E-8",
+                "merchant_fee_usd": "0E-8",
+                "slippage_allowance_usd": "0.000376155546733363824",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1408.5148",
+                  "native_usd_upper": "1466.0052",
+                  "loan_usd_lower": "0.9498357260",
+                  "loan_usd_upper": "1.0498184340"
+                },
+                "oracle_uncertainty_usd": "12.493355975252236",
+                "gas_valuation_buffer_usd": "2.87452E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "500000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "89682",
+              "surplus_token": "-499.910318",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-524.9154434058699382260532",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388295,
+                "expected_net_usd": "-524.9154434058699382260532",
+                "gas_usd": "1.4660052E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-499.82387350781144",
+                "flash_loan_fee_usd": "0E-8",
+                "merchant_fee_usd": "0E-8",
+                "slippage_allowance_usd": "0.000376222667924760048",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1408.5148",
+                  "native_usd_upper": "1466.0052",
+                  "loan_usd_lower": "0.9498357260",
+                  "loan_usd_upper": "1.0498184340"
+                },
+                "oracle_uncertainty_usd": "24.991193675390572",
+                "gas_valuation_buffer_usd": "2.87452E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            }
+          ]
+        },
+        {
+          "route_id": "539111284232abe9267f1d44b9f1e3ebeb064829e174ad3f5f278ef38a17c98d",
+          "route": {
+            "chain_id": 8453,
+            "hops": [
+              {
+                "kind": 2,
+                "router": "0x2626664c2603336E57B271c5C0b26F421741e481",
+                "pool": "0xe63174bc0ee37b76d28956b680af6ba4c508f48a",
+                "token_in": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                "token_out": "0x50c5725949a6f0c72e6c4a641f24049a917db0cb",
+                "fee": 3000,
+                "min_out": 0
+              },
+              {
+                "kind": 1,
+                "router": "0xFB7eF66a7e61224DD6FcD0D7d9C3be5C8B049b9f",
+                "pool": "0x7b0167b54294f8fe6b14aaf70cc934d0d4f3f8db",
+                "token_in": "0x50c5725949a6f0c72e6c4a641f24049a917db0cb",
+                "token_out": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                "fee": 500,
+                "min_out": 0
+              }
+            ]
+          },
+          "samples": [
+            {
+              "amount_in_raw": "1000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "82521",
+              "surplus_token": "-0.917479",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-1.0635325487475879535492",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388263,
+                "expected_net_usd": "-1.0635325487475879535492",
+                "gas_usd": "1.4660052E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-0.91732034953132",
+                "flash_loan_fee_usd": "0E-8",
+                "merchant_fee_usd": "0E-8",
+                "slippage_allowance_usd": "0.000346181739700487544",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1408.5148",
+                  "native_usd_upper": "1466.0052",
+                  "loan_usd_lower": "0.9498357260",
+                  "loan_usd_upper": "1.0498184340"
+                },
+                "oracle_uncertainty_usd": "0.045866017476566",
+                "gas_valuation_buffer_usd": "2.87452E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "5000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "88230",
+              "surplus_token": "-4.91177",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-5.2568368209879870187252",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388289,
+                "expected_net_usd": "-5.2568368209879870187252",
+                "gas_usd": "1.4660052E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-4.9109206567316",
+                "flash_loan_fee_usd": "0E-8",
+                "merchant_fee_usd": "0E-8",
+                "slippage_allowance_usd": "0.00037013141980555272",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1408.5148",
+                  "native_usd_upper": "1466.0052",
+                  "loan_usd_lower": "0.9498357260",
+                  "loan_usd_upper": "1.0498184340"
+                },
+                "oracle_uncertainty_usd": "0.24554603283658",
+                "gas_valuation_buffer_usd": "2.87452E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "10000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "88965",
+              "surplus_token": "-9.911035",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-10.5051604578187267827652",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388292,
+                "expected_net_usd": "-10.5051604578187267827652",
+                "gas_usd": "1.4660052E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-9.9093211838278",
+                "flash_loan_fee_usd": "0E-8",
+                "merchant_fee_usd": "0E-8",
+                "slippage_allowance_usd": "0.00037321479953531676",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1408.5148",
+                  "native_usd_upper": "1466.0052",
+                  "loan_usd_lower": "0.9498357260",
+                  "loan_usd_upper": "1.0498184340"
+                },
+                "oracle_uncertainty_usd": "0.49546605919139",
+                "gas_valuation_buffer_usd": "2.87452E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "25000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "89093",
+              "surplus_token": "-24.910907",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-26.2523031280287059525572",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388293,
+                "expected_net_usd": "-26.2523031280287059525572",
+                "gas_usd": "1.4660052E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-24.90659940596156",
+                "flash_loan_fee_usd": "0E-8",
+                "merchant_fee_usd": "0E-8",
+                "slippage_allowance_usd": "0.000373751769066486552",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1408.5148",
+                  "native_usd_upper": "1466.0052",
+                  "loan_usd_lower": "0.9498357260",
+                  "loan_usd_upper": "1.0498184340"
+                },
+                "oracle_uncertainty_usd": "1.245329970298078",
+                "gas_valuation_buffer_usd": "2.87452E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "50000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "89093",
+              "surplus_token": "-49.910907",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-52.4977639780287059525572",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388293,
+                "expected_net_usd": "-52.4977639780287059525572",
+                "gas_usd": "1.4660052E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-49.90227640596156",
+                "flash_loan_fee_usd": "0E-8",
+                "merchant_fee_usd": "0E-8",
+                "slippage_allowance_usd": "0.000373751769066486552",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1408.5148",
+                  "native_usd_upper": "1466.0052",
+                  "loan_usd_lower": "0.9498357260",
+                  "loan_usd_upper": "1.0498184340"
+                },
+                "oracle_uncertainty_usd": "2.495113820298078",
+                "gas_valuation_buffer_usd": "2.87452E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "100000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "89093",
+              "surplus_token": "-99.910907",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-104.9886856780287059525572",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388293,
+                "expected_net_usd": "-104.9886856780287059525572",
+                "gas_usd": "1.4660052E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-99.89363040596156",
+                "flash_loan_fee_usd": "0E-8",
+                "merchant_fee_usd": "0E-8",
+                "slippage_allowance_usd": "0.000373751769066486552",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1408.5148",
+                  "native_usd_upper": "1466.0052",
+                  "loan_usd_lower": "0.9498357260",
+                  "loan_usd_upper": "1.0498184340"
+                },
+                "oracle_uncertainty_usd": "4.994681520298078",
+                "gas_valuation_buffer_usd": "2.87452E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "250000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "89093",
+              "surplus_token": "-249.910907",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-262.4614507780287059525572",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388293,
+                "expected_net_usd": "-262.4614507780287059525572",
+                "gas_usd": "1.4660052E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-249.86769240596156",
+                "flash_loan_fee_usd": "0E-8",
+                "merchant_fee_usd": "0E-8",
+                "slippage_allowance_usd": "0.000373751769066486552",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1408.5148",
+                  "native_usd_upper": "1466.0052",
+                  "loan_usd_lower": "0.9498357260",
+                  "loan_usd_upper": "1.0498184340"
+                },
+                "oracle_uncertainty_usd": "12.493384620298078",
+                "gas_valuation_buffer_usd": "2.87452E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "500000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "89093",
+              "surplus_token": "-499.910907",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-524.9160592780287059525572",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388293,
+                "expected_net_usd": "-524.9160592780287059525572",
+                "gas_usd": "1.4660052E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-499.82446240596156",
+                "flash_loan_fee_usd": "0E-8",
+                "merchant_fee_usd": "0E-8",
+                "slippage_allowance_usd": "0.000373751769066486552",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1408.5148",
+                  "native_usd_upper": "1466.0052",
+                  "loan_usd_lower": "0.9498357260",
+                  "loan_usd_upper": "1.0498184340"
+                },
+                "oracle_uncertainty_usd": "24.991223120298078",
+                "gas_valuation_buffer_usd": "2.87452E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            }
+          ]
+        }
+      ],
+      "snapshot_valid": true,
+      "funding_approved": false,
+      "execution_blocker": "own_capital_deployment_manifest_required_for_simulation",
+      "research_amounts_raw": [
+        "1000000",
+        "5000000",
+        "10000000",
+        "25000000",
+        "50000000",
+        "100000000",
+        "250000000",
+        "500000000"
+      ],
+      "block": 71581284,
+      "block_hash": "0xa6f17593fe73ea37abfb6535b79428cb4863e811653b2c22b302de2ccee2b4d9",
+      "block_timestamp": 1797506632,
+      "oracle": {
+        "feeds": {
+          "native": {
+            "token": "WETH",
+            "feed": "0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70",
+            "updated_at": 1797506580,
+            "max_age_seconds": 1200,
+            "uncertainty_bps": 200,
+            "round_id": "55340232221128679758",
+            "answered_in_round": "55340232221128679758",
+            "decimals": 8,
+            "limit_source": "reviewed_feed_policy",
+            "age_seconds": 52,
+            "valid_until": 1797507780
+          },
+          "loan": {
+            "token": "USDC",
+            "feed": "0x7e860098F58bBFC8648a4311b374B1D669a2bc6B",
+            "updated_at": 1797426592,
+            "max_age_seconds": 86400,
+            "uncertainty_bps": 500,
+            "round_id": "55340232221128654967",
+            "answered_in_round": "55340232221128654967",
+            "decimals": 8,
+            "limit_source": "reviewed_feed_policy",
+            "age_seconds": 80040,
+            "valid_until": 1797512992
+          }
+        },
+        "valid_until": 1797507780,
+        "valuation": {
+          "native_usd_lower": "1408.5148",
+          "native_usd_upper": "1466.0052",
+          "loan_usd_lower": "0.9498357260",
+          "loan_usd_upper": "1.0498184340"
+        },
+        "warning": "Configured uncertainty allowances are not guaranteed market-price bounds"
+      },
+      "pool_tasks_total": 84,
+      "pool_task_offset": 20,
+      "next_pool_offset": 26,
+      "graph": {
+        "expansions": 12,
+        "bounded": false
+      },
+      "routes_found": 6,
+      "pools_found": 3,
+      "segment_cache_hits": 0,
+      "rpc_usage": {
+        "scope": "local_per_chain_utc_day",
+        "day_utc": "2026-12-17",
+        "used": 702,
+        "limit": 10000,
+        "remaining": 9298,
+        "resets_at": "2026-12-18T00:00:00+00:00",
+        "http_attempts": 110,
+        "request_units": 110,
+        "quota_unit": "JSON-RPC items, including retries",
+        "batch_http_attempts": 0,
+        "successful": 110,
+        "failed": 0,
+        "retries": 0,
+        "provider_rate_limits": 0,
+        "cached_reads": 0,
+        "methods": {
+          "eth_chainId": 1,
+          "eth_getBlockByNumber": 2,
+          "eth_call": 89,
+          "eth_getCode": 18
+        }
+      },
+      "summary": {
+        "samples": 16,
+        "quote_positive": 0,
+        "promising": 0,
+        "simulation_positive": 0,
+        "economically_eligible": 0,
+        "live_ready": 0,
+        "realized_profitable": 0
+      }
+    },
+    {
+      "source_commit": "6e81404",
+      "source_file": "data/own-capital-lab/1797506670405592215-42161-cycle-0-75baf576.json",
+      "chain_id": 42161,
+      "network": "Arbitrum One",
+      "broadcast": false,
+      "live_ready": false,
+      "realized_profitable": false,
+      "status": "COMPLETED",
+      "pools": [
+        {
+          "address": "0xd46c8a1940113ae64f960b7aa12ef5dcab0ffe0e",
+          "token0": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "token1": "0xda10009cbd5d07dd0cecc66161fc93d7c9000da1",
+          "venue": {
+            "name": "Uniswap V3",
+            "kind": 2,
+            "factory": "0x1F98431c8aD98523631AE4a59f267346ea31F984",
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "quoter": "0x61fFE014bA17989E743c5F6cB21bF9697530B21e",
+            "fee_tiers": [
+              100,
+              500,
+              3000,
+              10000
+            ]
+          },
+          "fee": 3000
+        },
+        {
+          "address": "0xbff936a43e6fe6f891789be66043bcc8effee938",
+          "token0": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "token1": "0xda10009cbd5d07dd0cecc66161fc93d7c9000da1",
+          "venue": {
+            "name": "Uniswap V3",
+            "kind": 2,
+            "factory": "0x1F98431c8aD98523631AE4a59f267346ea31F984",
+            "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+            "quoter": "0x61fFE014bA17989E743c5F6cB21bF9697530B21e",
+            "fee_tiers": [
+              100,
+              500,
+              3000,
+              10000
+            ]
+          },
+          "fee": 10000
+        }
+      ],
+      "pool_outcomes": [
+        {
+          "venue": "SushiV3",
+          "token0": "USDC",
+          "token1": "DAI",
+          "fee": 500,
+          "outcome": "FILTERED",
+          "reason": "pool_absent"
+        },
+        {
+          "venue": "PancakeV3",
+          "token0": "USDC",
+          "token1": "DAI",
+          "fee": 500,
+          "outcome": "FILTERED",
+          "reason": "no_active_liquidity_or_locked"
+        },
+        {
+          "venue": "Uniswap V3",
+          "token0": "USDC",
+          "token1": "DAI",
+          "fee": 3000,
+          "outcome": "ACCEPTED",
+          "reason": "verified"
+        },
+        {
+          "venue": "SushiV3",
+          "token0": "USDC",
+          "token1": "DAI",
+          "fee": 3000,
+          "outcome": "FILTERED",
+          "reason": "pool_absent"
+        },
+        {
+          "venue": "PancakeV3",
+          "token0": "USDC",
+          "token1": "DAI",
+          "fee": 2500,
+          "outcome": "FILTERED",
+          "reason": "pool_absent"
+        },
+        {
+          "venue": "Uniswap V3",
+          "token0": "USDC",
+          "token1": "DAI",
+          "fee": 10000,
+          "outcome": "ACCEPTED",
+          "reason": "verified"
+        }
+      ],
+      "routes": [
+        {
+          "route_id": "c6c57c73823afcd3f50a48f427a33bf4fdae1447e2adaa95bbcadcfa977be804",
+          "route": {
+            "chain_id": 42161,
+            "hops": [
+              {
+                "kind": 2,
+                "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+                "pool": "0xd46c8a1940113ae64f960b7aa12ef5dcab0ffe0e",
+                "token_in": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+                "token_out": "0xda10009cbd5d07dd0cecc66161fc93d7c9000da1",
+                "fee": 3000,
+                "min_out": 0
+              },
+              {
+                "kind": 2,
+                "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+                "pool": "0xbff936a43e6fe6f891789be66043bcc8effee938",
+                "token_in": "0xda10009cbd5d07dd0cecc66161fc93d7c9000da1",
+                "token_out": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+                "fee": 10000,
+                "min_out": 0
+              }
+            ]
+          },
+          "samples": [
+            {
+              "amount_in_raw": "1000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "987581",
+              "surplus_token": "-0.012419",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-0.1166896764669145514404965256",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 380331,
+                "expected_net_usd": "-0.1166896764669145514404965256",
+                "gas_usd": "1.4650404965256E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-0.01241676458",
+                "flash_loan_fee_usd": "0.00000",
+                "merchant_fee_usd": "0.00000",
+                "slippage_allowance_usd": "0.0040245765953130864",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1407.5879280344",
+                  "native_usd_upper": "1465.0404965256",
+                  "loan_usd_lower": "0.9798236",
+                  "loan_usd_upper": "1.0198164"
+                },
+                "oracle_uncertainty_usd": "0.0002483352916",
+                "gas_valuation_buffer_usd": "2.87262842456E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "5000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "2800817",
+              "surplus_token": "-2.199183",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-2.354176741164756669840496526",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388270,
+                "expected_net_usd": "-2.354176741164756669840496526",
+                "gas_usd": "1.4650404965256E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-2.19878714706",
+                "flash_loan_fee_usd": "0.00000",
+                "merchant_fee_usd": "0.00000",
+                "slippage_allowance_usd": "0.0114138511635552048",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1407.5879280344",
+                  "native_usd_upper": "1465.0404965256",
+                  "loan_usd_lower": "0.9798236",
+                  "loan_usd_upper": "1.0198164"
+                },
+                "oracle_uncertainty_usd": "0.0439757429412",
+                "gas_valuation_buffer_usd": "2.87262842456E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "10000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "2851219",
+              "surplus_token": "-7.148781",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-7.402063352513583098640496526",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388490,
+                "expected_net_usd": "-7.402063352513583098640496526",
+                "gas_usd": "1.4650404965256E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-7.14749421942",
+                "flash_loan_fee_usd": "0.00000",
+                "merchant_fee_usd": "0.00000",
+                "slippage_allowance_usd": "0.0116192487051816336",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1407.5879280344",
+                  "native_usd_upper": "1465.0404965256",
+                  "loan_usd_lower": "0.9798236",
+                  "loan_usd_upper": "1.0198164"
+                },
+                "oracle_uncertainty_usd": "0.1429498843884",
+                "gas_valuation_buffer_usd": "2.87262842456E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "25000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "2867605",
+              "surplus_token": "-22.132395",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-22.68266541698645857704049653",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388562,
+                "expected_net_usd": "-22.68266541698645857704049653",
+                "gas_usd": "1.4650404965256E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-22.1284111689",
+                "flash_loan_fee_usd": "0.00000",
+                "merchant_fee_usd": "0.00000",
+                "slippage_allowance_usd": "0.011686024708457112",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1407.5879280344",
+                  "native_usd_upper": "1465.0404965256",
+                  "loan_usd_lower": "0.9798236",
+                  "loan_usd_upper": "1.0198164"
+                },
+                "oracle_uncertainty_usd": "0.442568223378",
+                "gas_valuation_buffer_usd": "2.87262842456E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "50000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "2871883",
+              "surplus_token": "-47.128117",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-48.17373007607439714024049653",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388581,
+                "expected_net_usd": "-48.17373007607439714024049653",
+                "gas_usd": "1.4650404965256E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-47.11963393894",
+                "flash_loan_fee_usd": "0.00000",
+                "merchant_fee_usd": "0.00000",
+                "slippage_allowance_usd": "0.0117034583555956752",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1407.5879280344",
+                  "native_usd_upper": "1465.0404965256",
+                  "loan_usd_lower": "0.9798236",
+                  "loan_usd_upper": "1.0198164"
+                },
+                "oracle_uncertainty_usd": "0.9423926787788",
+                "gas_valuation_buffer_usd": "2.87262842456E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "100000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "2873853",
+              "surplus_token": "-97.126147",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-99.16254906588347590824049653",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388589,
+                "expected_net_usd": "-99.16254906588347590824049653",
+                "gas_usd": "1.4650404965256E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-97.10866429354",
+                "flash_loan_fee_usd": "0.00000",
+                "merchant_fee_usd": "0.00000",
+                "slippage_allowance_usd": "0.0117114864726744432",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1407.5879280344",
+                  "native_usd_upper": "1465.0404965256",
+                  "loan_usd_lower": "0.9798236",
+                  "loan_usd_upper": "1.0198164"
+                },
+                "oracle_uncertainty_usd": "1.9421732858708",
+                "gas_valuation_buffer_usd": "2.87262842456E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "250000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "2874986",
+              "surplus_token": "-247.125014",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-252.1338582310883927834404965",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388594,
+                "expected_net_usd": "-252.1338582310883927834404965",
+                "gas_usd": "1.4650404965256E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-247.08053149748",
+                "flash_loan_fee_usd": "0.00000",
+                "merchant_fee_usd": "0.00000",
+                "slippage_allowance_usd": "0.0117161036587913184",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1407.5879280344",
+                  "native_usd_upper": "1465.0404965256",
+                  "loan_usd_lower": "0.9798236",
+                  "loan_usd_upper": "1.0198164"
+                },
+                "oracle_uncertainty_usd": "4.9416106299496",
+                "gas_valuation_buffer_usd": "2.87262842456E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "500000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "2875356",
+              "surplus_token": "-497.124644",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-507.0875824068393365114404965",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 388596,
+                "expected_net_usd": "-507.0875824068393365114404965",
+                "gas_usd": "1.4650404965256E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-497.03516156408",
+                "flash_loan_fee_usd": "0.00000",
+                "merchant_fee_usd": "0.00000",
+                "slippage_allowance_usd": "0.0117176114777350464",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1407.5879280344",
+                  "native_usd_upper": "1465.0404965256",
+                  "loan_usd_lower": "0.9798236",
+                  "loan_usd_upper": "1.0198164"
+                },
+                "oracle_uncertainty_usd": "9.9407032312816",
+                "gas_valuation_buffer_usd": "2.87262842456E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            }
+          ]
+        },
+        {
+          "route_id": "dbc3d9868a25a8607c7e744c5696b1812f76eec5ca382482eddc1258d3952b62",
+          "route": {
+            "chain_id": 42161,
+            "hops": [
+              {
+                "kind": 2,
+                "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+                "pool": "0xbff936a43e6fe6f891789be66043bcc8effee938",
+                "token_in": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+                "token_out": "0xda10009cbd5d07dd0cecc66161fc93d7c9000da1",
+                "fee": 10000,
+                "min_out": 0
+              },
+              {
+                "kind": 2,
+                "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+                "pool": "0xd46c8a1940113ae64f960b7aa12ef5dcab0ffe0e",
+                "token_in": "0xda10009cbd5d07dd0cecc66161fc93d7c9000da1",
+                "token_out": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+                "fee": 3000,
+                "min_out": 0
+              }
+            ]
+          },
+          "samples": [
+            {
+              "amount_in_raw": "1000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "954499",
+              "surplus_token": "-0.045501",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-0.1502924272973999306404965256",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 380187,
+                "expected_net_usd": "-0.1502924272973999306404965256",
+                "gas_usd": "1.4650404965256E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-0.04549280982",
+                "flash_loan_fee_usd": "0.00000",
+                "merchant_fee_usd": "0.00000",
+                "slippage_allowance_usd": "0.0038897612809984656",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1407.5879280344",
+                  "native_usd_upper": "1465.0404965256",
+                  "loan_usd_lower": "0.9798236",
+                  "loan_usd_upper": "1.0198164"
+                },
+                "oracle_uncertainty_usd": "0.0009098561964",
+                "gas_valuation_buffer_usd": "2.87262842456E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "5000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "4255587",
+              "surplus_token": "-0.744413",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-0.8765068957604517578404965256",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 394638,
+                "expected_net_usd": "-0.8765068957604517578404965256",
+                "gas_usd": "1.4650404965256E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-0.74427900566",
+                "flash_loan_fee_usd": "0.00000",
+                "merchant_fee_usd": "0.00000",
+                "slippage_allowance_usd": "0.0173423099872502928",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1407.5879280344",
+                  "native_usd_upper": "1465.0404965256",
+                  "loan_usd_lower": "0.9798236",
+                  "loan_usd_upper": "1.0198164"
+                },
+                "oracle_uncertainty_usd": "0.0148855801132",
+                "gas_valuation_buffer_usd": "2.87262842456E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "10000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "5542676",
+              "surplus_token": "-4.457324",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-4.668239552804808319440496526",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 400273,
+                "expected_net_usd": "-4.668239552804808319440496526",
+                "gas_usd": "1.4650404965256E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-4.45652168168",
+                "flash_loan_fee_usd": "0.00000",
+                "merchant_fee_usd": "0.00000",
+                "slippage_allowance_usd": "0.0225874374912068544",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1407.5879280344",
+                  "native_usd_upper": "1465.0404965256",
+                  "loan_usd_lower": "0.9798236",
+                  "loan_usd_upper": "1.0198164"
+                },
+                "oracle_uncertainty_usd": "0.0891304336336",
+                "gas_valuation_buffer_usd": "2.87262842456E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "25000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "5583823",
+              "surplus_token": "-19.416177",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-19.92369084908610987624049653",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 400453,
+                "expected_net_usd": "-19.92369084908610987624049653",
+                "gas_usd": "1.4650404965256E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-19.41268208814",
+                "flash_loan_fee_usd": "0.00000",
+                "merchant_fee_usd": "0.00000",
+                "slippage_allowance_usd": "0.0227551191833084112",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1407.5879280344",
+                  "native_usd_upper": "1465.0404965256",
+                  "loan_usd_lower": "0.9798236",
+                  "loan_usd_upper": "1.0198164"
+                },
+                "oracle_uncertainty_usd": "0.3882536417628",
+                "gas_valuation_buffer_usd": "2.87262842456E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "50000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "5583823",
+              "surplus_token": "-44.416177",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-45.41910084908610987624049653",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 400453,
+                "expected_net_usd": "-45.41910084908610987624049653",
+                "gas_usd": "1.4650404965256E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-44.40818208814",
+                "flash_loan_fee_usd": "0.00000",
+                "merchant_fee_usd": "0.00000",
+                "slippage_allowance_usd": "0.0227551191833084112",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1407.5879280344",
+                  "native_usd_upper": "1465.0404965256",
+                  "loan_usd_lower": "0.9798236",
+                  "loan_usd_upper": "1.0198164"
+                },
+                "oracle_uncertainty_usd": "0.8881636417628",
+                "gas_valuation_buffer_usd": "2.87262842456E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "100000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "5583823",
+              "surplus_token": "-94.416177",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-96.40992084908610987624049653",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 400453,
+                "expected_net_usd": "-96.40992084908610987624049653",
+                "gas_usd": "1.4650404965256E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-94.39918208814",
+                "flash_loan_fee_usd": "0.00000",
+                "merchant_fee_usd": "0.00000",
+                "slippage_allowance_usd": "0.0227551191833084112",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1407.5879280344",
+                  "native_usd_upper": "1465.0404965256",
+                  "loan_usd_lower": "0.9798236",
+                  "loan_usd_upper": "1.0198164"
+                },
+                "oracle_uncertainty_usd": "1.8879836417628",
+                "gas_valuation_buffer_usd": "2.87262842456E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "250000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "5583823",
+              "surplus_token": "-244.416177",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-249.3823808490861098762404965",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 400453,
+                "expected_net_usd": "-249.3823808490861098762404965",
+                "gas_usd": "1.4650404965256E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-244.37218208814",
+                "flash_loan_fee_usd": "0.00000",
+                "merchant_fee_usd": "0.00000",
+                "slippage_allowance_usd": "0.0227551191833084112",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1407.5879280344",
+                  "native_usd_upper": "1465.0404965256",
+                  "loan_usd_lower": "0.9798236",
+                  "loan_usd_upper": "1.0198164"
+                },
+                "oracle_uncertainty_usd": "4.8874436417628",
+                "gas_valuation_buffer_usd": "2.87262842456E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            },
+            {
+              "amount_in_raw": "500000000",
+              "adaptive": false,
+              "quote_positive": false,
+              "simulation_positive": false,
+              "economically_eligible": false,
+              "live_ready": false,
+              "executor_simulated": false,
+              "realized_profitable": false,
+              "amount_out_raw": "5583823",
+              "surplus_token": "-494.416177",
+              "outcome": "QUOTED",
+              "net_usd_upper_bound_before_real_gas": "-504.3364808490861098762404965",
+              "costs": {
+                "eligible": false,
+                "min_profit_token": 400453,
+                "expected_net_usd": "-504.3364808490861098762404965",
+                "gas_usd": "1.4650404965256E-15",
+                "reasons": [
+                  "insufficient_profit"
+                ],
+                "gross_usd": "-494.32718208814",
+                "flash_loan_fee_usd": "0.00000",
+                "merchant_fee_usd": "0.00000",
+                "slippage_allowance_usd": "0.0227551191833084112",
+                "safety_buffer_usd": "0.10",
+                "min_profit_usd": "0.25",
+                "slippage_tolerance_bps": 20,
+                "valuation": {
+                  "native_usd_lower": "1407.5879280344",
+                  "native_usd_upper": "1465.0404965256",
+                  "loan_usd_lower": "0.9798236",
+                  "loan_usd_upper": "1.0198164"
+                },
+                "oracle_uncertainty_usd": "9.8865436417628",
+                "gas_valuation_buffer_usd": "2.87262842456E-17"
+              },
+              "real_gas_estimated": false,
+              "promising": false,
+              "reasons": [
+                "insufficient_profit",
+                "fails_optimistic_cost_bound"
+              ]
+            }
+          ]
+        }
+      ],
+      "snapshot_valid": true,
+      "funding_approved": false,
+      "execution_blocker": "own_capital_deployment_manifest_required_for_simulation",
+      "research_amounts_raw": [
+        "1000000",
+        "5000000",
+        "10000000",
+        "25000000",
+        "50000000",
+        "100000000",
+        "250000000",
+        "500000000"
+      ],
+      "block": 534137647,
+      "block_hash": "0x493afa436638e277c15cfed7dfd2e253095cc7e9fe517bcf20c64049d5a3cb1b",
+      "block_timestamp": 1797506655,
+      "oracle": {
+        "feeds": {
+          "native": {
+            "token": "WETH",
+            "feed": "0x639Fe6ab55C921f74e7fac1ee960C0B6293ba612",
+            "updated_at": 1797506641,
+            "max_age_seconds": 1755,
+            "uncertainty_bps": 200,
+            "round_id": "36893488147419297876",
+            "answered_in_round": "36893488147419297876",
+            "decimals": 8,
+            "limit_source": "reviewed_feed_policy",
+            "age_seconds": 14,
+            "valid_until": 1797508396
+          },
+          "loan": {
+            "token": "USDC",
+            "feed": "0x50834F3163758fcC1Df9973b6e91f0F0F0434aD3",
+            "updated_at": 1797506424,
+            "max_age_seconds": 300,
+            "uncertainty_bps": 200,
+            "round_id": "55340232221128692797",
+            "answered_in_round": "55340232221128692797",
+            "decimals": 8,
+            "limit_source": "reviewed_feed_policy",
+            "age_seconds": 231,
+            "valid_until": 1797506724
+          }
+        },
+        "valid_until": 1797506724,
+        "valuation": {
+          "native_usd_lower": "1407.5879280344",
+          "native_usd_upper": "1465.0404965256",
+          "loan_usd_lower": "0.9798236",
+          "loan_usd_upper": "1.0198164"
+        },
+        "warning": "Configured uncertainty allowances are not guaranteed market-price bounds"
+      },
+      "pool_tasks_total": 84,
+      "pool_task_offset": 20,
+      "next_pool_offset": 26,
+      "graph": {
+        "expansions": 6,
+        "bounded": false
+      },
+      "routes_found": 2,
+      "pools_found": 2,
+      "segment_cache_hits": 0,
+      "rpc_usage": {
+        "scope": "local_per_chain_utc_day",
+        "day_utc": "2026-12-17",
+        "used": 622,
+        "limit": 10000,
+        "remaining": 9378,
+        "resets_at": "2026-12-18T00:00:00+00:00",
+        "http_attempts": 78,
+        "request_units": 78,
+        "quota_unit": "JSON-RPC items, including retries",
+        "batch_http_attempts": 0,
+        "successful": 78,
+        "failed": 0,
+        "retries": 0,
+        "provider_rate_limits": 0,
+        "cached_reads": 0,
+        "methods": {
+          "eth_chainId": 1,
+          "eth_getBlockByNumber": 2,
+          "eth_call": 59,
+          "eth_getCode": 16
+        }
+      },
+      "summary": {
+        "samples": 16,
+        "quote_positive": 0,
+        "promising": 0,
+        "simulation_positive": 0,
+        "economically_eligible": 0,
+        "live_ready": 0,
+        "realized_profitable": 0
+      }
+    }
+  ]
+}

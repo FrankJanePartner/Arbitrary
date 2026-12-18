@@ -1,5 +1,10 @@
 # Expanded own-capital laboratory — 17 December 2026
 
+The [execution lifecycle supplement](OWN_CAPITAL_LIFECYCLE_2026-12-17.md) adds the
+disabled-by-default signer/journal/reconciliation path, deployment preparation and
+restricted Aerodrome support. Its current blockers and updated commands supersede
+the earlier engineering blockers below; historical scan evidence stays unchanged.
+
 Continue from `c5b7cec` on `codex/own-capital-lab-20261216`. This supplements
 [the original laboratory report](OWN_CAPITAL_LAB_2026-12-16.md); previous evidence
 and the flash-loan production configuration remain intact. Nothing here enables

@@ -278,6 +278,21 @@
             "https://raw.githubusercontent.com/pancakeswap/pancake-v3-contracts/main/projects/v3-periphery/contracts/interfaces/ISwapRouter.sol",
             "https://raw.githubusercontent.com/pancakeswap/pancake-v3-contracts/main/projects/v3-periphery/contracts/interfaces/IQuoterV2.sol"
           ]
+        },
+        {
+          "name": "Aerodrome classic",
+          "kind": 3,
+          "factory": "0x420DD381b31aEf6683db6B902084cB0FFECe40Da",
+          "router": "0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43",
+          "fee_tiers": [
+            0,
+            1
+          ],
+          "sources": [
+            "https://github.com/aerodrome-finance/contracts/blob/main/README.md",
+            "https://github.com/aerodrome-finance/contracts/blob/main/contracts/interfaces/IRouter.sol",
+            "https://github.com/aerodrome-finance/contracts/blob/main/contracts/interfaces/IPool.sol"
+          ]
         }
       ]
     },

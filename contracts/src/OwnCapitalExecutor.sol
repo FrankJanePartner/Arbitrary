@@ -7,6 +7,7 @@ import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {Ownable2Step} from "@openzeppelin/contracts/access/Ownable2Step.sol";
 import {V2Adapter} from "./adapters/V2Adapter.sol";
 import {V3Adapter} from "./adapters/V3Adapter.sol";
+import {AerodromeAdapter} from "./adapters/AerodromeAdapter.sol";
 
 /// @notice Separate self-funded executor. Not an Aave receiver or flash-loan replacement.
 /// @dev Standard non-rebasing ERC20s only. Token profit does not guarantee profit after gas.
@@ -70,7 +71,8 @@ contract OwnCapitalExecutor is Ownable2Step {
         emit ConfigurationChanged("token", token, cap);
     }
     function setRouter(address router, uint8 kind, bool allowed) external onlyOwner idle {
-        if (router.code.length == 0 || kind > 2) revert Invalid();
+        if (router.code.length == 0 || kind > 3) revert Invalid();
+        if (allowed && kind == 3) AerodromeAdapter.validate(router);
         routerKind[router] = allowed ? kind + 1 : 0;
         emit ConfigurationChanged("router", router, allowed ? kind + 1 : 0);
     }
@@ -89,7 +91,7 @@ contract OwnCapitalExecutor is Ownable2Step {
         address previous = asset;
         for (uint256 i; i < route.length; ++i) {
             Hop calldata h = route[i];
-            if (h.kind > 2 || h.tokenIn != previous || h.tokenIn == h.tokenOut
+            if (h.kind > 3 || (h.kind == 3 && h.fee > 1) || h.tokenIn != previous || h.tokenIn == h.tokenOut
                 || !tokens[h.tokenIn] || !tokens[h.tokenOut] || h.minOut == 0
                 || routerKind[h.router] != h.kind + 1) revert Invalid();
             previous = h.tokenOut;
@@ -110,6 +112,9 @@ contract OwnCapitalExecutor is Ownable2Step {
             IERC20(h.tokenIn).forceApprove(h.router, current);
             if (h.kind == 0) {
                 V2Adapter.swap(h.router, h.tokenIn, h.tokenOut, current, h.minOut, deadline);
+            } else if (h.kind == 3) {
+                AerodromeAdapter.swap(h.router, h.tokenIn, h.tokenOut, h.fee,
+                                      current, h.minOut, deadline);
             } else {
                 V3Adapter.swap(h.kind, h.router, h.tokenIn, h.tokenOut, h.fee,
                                current, h.minOut, deadline);

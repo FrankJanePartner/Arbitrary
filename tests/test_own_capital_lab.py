@@ -54,7 +54,7 @@ def test_lab_manifest_tampering_rejected(tmp_path, chain):
         laboratory_chain(chain, tmp_path)
 
 
-@pytest.mark.parametrize("field,value", [("kind",3), ("sources",[])])
+@pytest.mark.parametrize("field,value", [("kind",4), ("sources",[])])
 def test_catalog_refuses_unsupported_or_unsourced_venues(tmp_path, chain, field, value):
     registry = json.loads(Path("config/lab/markets.json").read_text())
     registry["chains"][str(chain.chain_id)]["venues"][0][field] = value

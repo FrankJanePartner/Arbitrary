@@ -8,6 +8,13 @@ from ..models import Pool
 
 
 ZERO = "0x" + "0" * 40
+AERO_ROUTER = "0xcf77a3ba9a5ca399b7c97c74d54e5b1beb874e43"
+AERO_FACTORY = "0x420DD381b31aEf6683db6B902084cB0FFECe40Da".lower()
+
+
+def validate_aerodrome(chain_id,router,factory):
+    if chain_id != 8453 or router.lower() != AERO_ROUTER or factory.lower() != AERO_FACTORY:
+        raise ValueError("unsupported Aerodrome chain or deployment")
 
 
 async def reads(rpc, calls, block, batch=False):
@@ -40,10 +47,11 @@ async def verify_venue(venue, rpc, block):
     for address in {venue.factory, venue.router, venue.quoter} - {None}:
         if await rpc.call("eth_getCode", [address, hex(block)]) in ("0x", "0x0"):
             raise ValueError("venue_has_no_code")
-    for address in (venue.router, venue.quoter) if venue.kind else (venue.router,):
+    for address in (venue.router, venue.quoter) if venue.kind in (1,2) else (venue.router,):
         # SwapRouter02 inherits v3-periphery's factory() getter. Its constructor
         # parameter is named factoryV3, but that is not an exposed getter.
-        factory = (await rpc.contract_call(address, "factory()", [], [], ["address"], block))[0]
+        signature = "defaultFactory()" if venue.kind == 3 else "factory()"
+        factory = (await rpc.contract_call(address, signature, [], [], ["address"], block))[0]
         if factory.lower() != venue.factory.lower():
             raise ValueError("venue_factory_mismatch")
 
@@ -52,6 +60,12 @@ async def verify_pool(venue, a, b, fee, rpc, block, min_reserve="1", batch=False
     signature = "getPool(address,address,uint24)" if venue.kind else "getPair(address,address)"
     types = ["address", "address", "uint24"] if venue.kind else ["address", "address"]
     args = [a.address, b.address, fee] if venue.kind else [a.address, b.address]
+    if venue.kind == 3:
+        if fee not in (0,1):
+            raise ValueError("invalid stable selector")
+        signature,types,args = "getPool(address,address,bool)",["address","address","bool"],[a.address,b.address,bool(fee)]
+        if (await rpc.contract_call(venue.factory,"isPaused()",[],[],["bool"],block))[0]:
+            return None,"factory_paused"
     address = (await rpc.contract_call(venue.factory, signature, types, args, ["address"], block))[0]
     if address.lower() == ZERO:
         return None, "pool_absent"
@@ -64,7 +78,15 @@ async def verify_pool(venue, a, b, fee, rpc, block, min_reserve="1", batch=False
         raise ValueError("pool_factory_mismatch")
     if await rpc.call("eth_getCode", [address, hex(block)]) in ("0x", "0x0"):
         raise ValueError("pool_has_no_code")
-    if venue.kind:
+    if venue.kind == 3:
+        stable,member = await reads(rpc,[(address,"stable()",[],[],["bool"]),
+            (venue.factory,"isPool(address)",["address"],[address],["bool"])],block,batch)
+        if stable[0] != bool(fee) or not member[0]:
+            raise ValueError("Aerodrome pool identity mismatch")
+        reserves = await rpc.contract_call(address,"getReserves()",[],[],["uint256"]*3,block)
+        if min(reserves[:2]) <= 0:
+            return None,"empty_reserves"
+    elif venue.kind:
         state = await reads(rpc, [(address, "fee()", [], [], ["uint24"]),
             (address, "liquidity()", [], [], ["uint128"]),
             (address, "slot0()", [], [], ["uint160", "int24", "uint16", "uint16", "uint16", "uint32", "bool"])], block, batch)

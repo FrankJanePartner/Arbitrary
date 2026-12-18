@@ -26,8 +26,11 @@ def laboratory_chain(chain, directory=Path("config/lab")):
         known.add(record["address"].lower())
     routers = {v.router.lower() for v in result.venues}
     for record in entry["venues"]:
-        if not record["sources"] or record["kind"] not in (0, 1, 2):
+        if not record["sources"] or record["kind"] not in (0, 1, 2, 3):
             raise ValueError("unsupported laboratory adapter")
+        if record["kind"] == 3:
+            from .market import validate_aerodrome
+            validate_aerodrome(chain.chain_id, record["router"], record["factory"])
         if record["router"].lower() in routers:
             continue
         fields = {k: v for k, v in record.items() if k != "sources"}

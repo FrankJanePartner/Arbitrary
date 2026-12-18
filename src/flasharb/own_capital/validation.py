@@ -62,10 +62,11 @@ def execution_tx(deployment, route, amount, outputs, minimum, deadline, intent):
 
 def funding_gate(validation, deployment=None):
     # No own-capital signer/journal integration is approved by this laboratory.
-    blockers = ["own_capital_signer_and_nonce_journal_not_integrated",
-        "dedicated_wallet_and_token_behavior_review_required",
-        "daily_loss_reservations_and_receipt_pnl_reconciliation_required",
-        "explicit_operator_funding_and_live_enable_approval_required"]
+    blockers = ["independent_security_review_and_production_release_required",
+        "dedicated_wallet_token_behavior_and_fee_cap_attestations_required",
+        "two_party_one_trade_authorization_required",
+        "own_capital_signing_disabled_by_default",
+        "reconciled_journal_and_final_pre_signing_validation_required"]
     if not validation.get("economically_eligible") or not validation.get("snapshot_valid"):
         blockers.append("fresh_economically_eligible_validation_required")
     if deployment is None or deployment.approved_principal_raw <= 0:
@@ -75,7 +76,7 @@ def funding_gate(validation, deployment=None):
     return {"live_ready": False, "funding_allowed": False, "blockers": blockers}
 
 
-async def validate_candidate(chain, policy, rpc, candidate, deployment, artifact=None):
+async def validate_candidate(chain, policy, rpc, candidate, deployment, artifact=None, intent_id=None):
     result = {"chain_id": chain.chain_id, "broadcast": False, "status": "BLOCKED",
               "quote_positive": False, "simulation_positive": False,
               "economically_eligible": False, "live_ready": False,
@@ -160,14 +161,17 @@ async def validate_candidate(chain, policy, rpc, candidate, deployment, artifact
         search = await quotes.quote_route(route, amount, block, detailed=False)
         quote = await quotes.quote_route(route, amount, block, detailed=True)
         result.update(quote_positive=quote.amount_out > amount, amount_in_raw=str(amount),
-                      amount_out_raw=str(quote.amount_out))
+                      amount_out_raw=str(quote.amount_out), quote=quote.model_dump(mode="json"))
         if quote.amount_out != search.amount_out:
             raise ValidationFailure("detailed_quote_mismatch")
         # Compound per-hop bounds: later minimums also allow earlier hop slippage.
         outputs = [out * (10000 - policy.slippage_bps)**(i + 1) // 10000**(i + 1)
                    for i, out in enumerate(quote.hop_outputs)]
         deadline = timestamp + policy.deadline_seconds
-        intent = Web3.keccak(text=f"own-lab:{chain.chain_id}:{head['hash']}:{route.model_dump_json()}:{amount}:{deployment.executor}")
+        intent = (Web3.to_bytes(hexstr=intent_id) if intent_id else
+                  Web3.keccak(text=f"own-lab:{chain.chain_id}:{head['hash']}:{route.model_dump_json()}:{amount}:{deployment.executor}"))
+        if len(intent) != 32 or not any(intent):
+            raise ValidationFailure("invalid_intent_id")
         if await read(deployment.executor, "usedIntents(bytes32)", ["bytes32"], [intent], ["bool"]):
             raise ValidationFailure("intent_already_used")
         history = await rpc.call("eth_feeHistory", ["0x1", hex(block), [50]])
@@ -217,6 +221,10 @@ async def validate_candidate(chain, policy, rpc, candidate, deployment, artifact
         if now >= deadline:
             raise ValidationFailure("execution_deadline_expired")
         result["status"] = "VALIDATED" if result["economically_eligible"] else "REJECTED"
+        if result["economically_eligible"]:
+            result["execution"] = {"transaction":tx,"intent_id":"0x"+intent.hex(),
+                "deadline":deadline,"customer_minimum_raw":str(minimum),
+                "prices":conversion.model_dump(mode="json")}
     except Exception as error:
         result["economically_eligible"] = False
         result["snapshot_valid"] = False
